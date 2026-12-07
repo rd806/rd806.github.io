@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="知识表示">
+<title>人工智能基础</title>
+
+
+<link rel="canonical" href="https://rd806.github.io/passage/cs/ai_basic/knowledge/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+
+
+<link rel="stylesheet" href="/scss/style.min.67c627cd73f6e1901e9e015254fa12819d138e93c4dbde906603159bd5c756fe.css"><meta property='og:title' content="人工智能基础">
+<meta property='og:description' content="知识表示">
+<meta property='og:url' content='https://rd806.github.io/passage/cs/ai_basic/knowledge/'>
+<meta property='og:site_name' content='RunicDolphin806'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-12-04T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-04T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="人工智能基础">
+<meta name="twitter:description" content="知识表示">
+    <link rel="shortcut icon" href="/img/RunicDolphin806.png" />
+<style>
+     
+    @media print {
+         
+        body {
+            width: 100%;
+            max-width: 1200px;  
+            margin: 0 auto;
+        }
+
+         
+        .menu, .footer, .sidebar.right-sidebar {
+            display: none !important;
+        }
+
+         
+        .main-container {
+            display: block !important;
+            width: 100% !important;
+        }
+    }
+</style>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/RunicDolphin806.png" 
+                        width="1080"
+                        height="1080"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+                    <span class="emoji">🤔</span>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">RunicDolphin806</a></h1>
+            <h2 class="site-description">技术备忘录</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://space.bilibili.com/1102225810'
+                        
+                        title="bilibili"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-bilibili"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 10a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-6z" /><path d="M8 3l2 3" /><path d="M16 3l-2 3" /><path d="M9 13v-2" /><path d="M15 11v2" /></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/rd806'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://rd806.github.io/index.xml'
+                        
+                        title="rss"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/about/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>链接</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/exercises/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-text-scan-2"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 8v-2a2 2 0 0 1 2 -2h2" /><path d="M4 16v2a2 2 0 0 0 2 2h2" /><path d="M16 4h2a2 2 0 0 1 2 2v2" /><path d="M16 20h2a2 2 0 0 0 2 -2v-2" /><path d="M8 12h8" /><path d="M8 9h6" /><path d="M8 15h4" /></svg>
+                
+                <span>壹题</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/passage/cs/ai_basic/knowledge/" selected>简体中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    
+    <button id="toggle-toc" class="mobile-only">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list-letters"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M11 6h9" /><path d="M11 12h9" /><path d="M11 18h9" /><path d="M4 10v-4.5a1.5 1.5 0 0 1 3 0v4.5" /><path d="M4 8h3" /><path d="M4 20h1.5a1.5 1.5 0 0 0 0 -3h-1.5h1.5a1.5 1.5 0 0 0 0 -3h-1.5v6" /></svg>
+    </button>
+
+    <section class="widget archives" id="toc-container">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#知识与知识表示">知识与知识表示</a>
+      <ol>
+        <li><a href="#知识">知识</a></li>
+        <li><a href="#知识的表示">知识的表示</a></li>
+      </ol>
+    </li>
+    <li><a href="#一阶谓词逻辑表示法">一阶谓词逻辑表示法</a>
+      <ol>
+        <li><a href="#命题">命题</a></li>
+        <li><a href="#谓词与谓词公式">谓词与谓词公式</a></li>
+        <li><a href="#一阶谓词逻辑表示知识">一阶谓词逻辑表示知识</a></li>
+      </ol>
+    </li>
+    <li><a href="#产生式表示法">产生式表示法</a>
+      <ol>
+        <li><a href="#产生式的概念">产生式的概念</a></li>
+        <li><a href="#产生式系统">产生式系统</a></li>
+      </ol>
+    </li>
+    <li><a href="#框架表示法">框架表示法</a>
+      <ol>
+        <li><a href="#一般结构">一般结构</a></li>
+        <li><a href="#特点">特点</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+
+<style>
+    .container {
+        .right-sidebar {
+             
+            display: flex;
+        }
+    }
+
+     
+    .mobile-only {
+        display: none !important;
+    }
+
+    #toc-container {
+         
+         
+        position: fixed;
+         
+        bottom: 21%;
+         
+        right: 60px;
+         
+        background-color: var(--card-background);
+         
+        padding: 10px;
+         
+        border: 1px solid #96979a50;
+        border-radius: var(--card-border-radius);
+         
+        box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px, rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+         
+        z-index: 9998 !important;
+         
+        max-height: 75vh;
+        overflow-y: auto;
+         
+        width: auto;
+        max-width: 290px;
+    }
+
+    #toggle-toc {
+        position: fixed;
+        bottom: 22%;
+        right: 20px;
+        padding: 10px 10px;
+        z-index: 9998 !important;
+        border: 1px solid #96979a50;
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        background-color: #00640010;
+        color: var(--card-text-color-main);
+         
+        display: none;       
+        margin-bottom: -20px;
+        cursor: pointer;
+    }
+
+    #toggle-toc svg {
+         
+        pointer-events: none;
+    }
+
+    @media screen and (max-width: 768px) {
+        .mobile-only {
+            display: block !important;  
+        }
+
+        #toc-container {
+            display: none;  
+        }
+
+        #toggle-toc {
+            display: block;  
+            bottom: 100px;  
+        }
+    }
+
+     
+    @media screen and (min-width: 769px) {
+        #toc-container {
+            display: block !important;  
+            position: static;  
+            border: none;  
+            box-shadow: none;  
+            max-height: none;  
+            overflow-y: visible;  
+            margin-top: 20px;  
+            right: auto;  
+            bottom: auto;  
+            width: auto;  
+            max-width: 100%;  
+            background-color: transparent;  
+            padding: 0;  
+        }
+        #toggle-toc {
+            display: none !important;  
+        }
+    }
+</style>
+
+<script>
+    var toggleButton = document.getElementById('toggle-toc');
+    var tocContainer = document.getElementById('toc-container');
+
+    
+    toggleButton.addEventListener('click', function() {
+        if (tocContainer.style.display === 'none' || tocContainer.style.display === '') {
+            tocContainer.style.display = 'block';
+        } else {
+            tocContainer.style.display = 'none';
+        }
+    });
+
+    
+    toggleButton.addEventListener('mouseover', function() {
+        
+            tocContainer.style.display = 'block';
+        
+    });
+
+    
+    document.addEventListener('click', function(event) {
+        if (window.innerWidth <= 768) { 
+            
+            if (!tocContainer.contains(event.target) && event.target !== toggleButton) {
+                
+                tocContainer.style.display = 'none';
+            }
+        }
+    });
+</script>
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    
+     
+    
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/exam/" style="background-color: #2a9d8f; color: #fff;">
+                期末速通
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/passage/cs/ai_basic/knowledge/">人工智能基础</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            知识表示
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-04T00:00:00Z'>2026年12月4日星期五</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 8 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#知识与知识表示">知识与知识表示</a>
+      <ol>
+        <li><a href="#知识">知识</a></li>
+        <li><a href="#知识的表示">知识的表示</a></li>
+      </ol>
+    </li>
+    <li><a href="#一阶谓词逻辑表示法">一阶谓词逻辑表示法</a>
+      <ol>
+        <li><a href="#命题">命题</a></li>
+        <li><a href="#谓词与谓词公式">谓词与谓词公式</a></li>
+        <li><a href="#一阶谓词逻辑表示知识">一阶谓词逻辑表示知识</a></li>
+      </ol>
+    </li>
+    <li><a href="#产生式表示法">产生式表示法</a>
+      <ol>
+        <li><a href="#产生式的概念">产生式的概念</a></li>
+        <li><a href="#产生式系统">产生式系统</a></li>
+      </ol>
+    </li>
+    <li><a href="#框架表示法">框架表示法</a>
+      <ol>
+        <li><a href="#一般结构">一般结构</a></li>
+        <li><a href="#特点">特点</a></li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>人类的智能活动主要是获得并运用知识。知识是智能的基础。为了使计算机具有智能，能模拟人类的智能行为，就必须使它具有知识。但知识需要用适当的模式表示出来才能存储到计算机中去，因此，知识的表示成为人工智能中一个十分重要的研究课题。</p>
+<h2 id="知识与知识表示">知识与知识表示
+</h2><h3 id="知识">知识
+</h3><p>知识：在长期的生活及社会实践中、在科学研究及实验中积累起来的对客观世界的认识与经验。把有关信号、关联在一起所形成的信息结构。</p>
+<p>知识的特性</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>特性</th>
+          <th>内容</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>相对正确性</td>
+          <td>任何知识都是在一定的条件及环境下产生的，在这种条件及环境下才是正确的</td>
+      </tr>
+      <tr>
+          <td>不确定性</td>
+          <td>随机性引起的不确定性、模糊性引起的不确定性、经验性引起的不确定性</td>
+      </tr>
+      <tr>
+          <td>可表示性与可利用性</td>
+          <td>知识可以用适当形式表示出来，如用语言、文字、图形、神经网络等；知识可以被利用</td>
+      </tr>
+  </tbody>
+</table></div>
+<h3 id="知识的表示">知识的表示
+</h3><p>知识表示：将人类知识形式化或者模型化。知识表示是对知识的一种描述，或者说是一组约定，一种计算机可以接受的用于描述知识的数据结构。</p>
+<p>选择知识表示方法的原则：</p>
+<ul>
+<li>充分表示领域知识。</li>
+<li>有利于对知识的利用。</li>
+<li>便于对知识的组织、维护与管理。</li>
+<li>便于理解与实现</li>
+</ul>
+<h2 id="一阶谓词逻辑表示法">一阶谓词逻辑表示法
+</h2><h3 id="命题">命题
+</h3><p>命题是一段非真即假的陈述句。</p>
+<ul>
+<li>若命题的意义为真，称它的真值为真，记为 $T$。</li>
+<li>若命题的意义为假，称它的真值为假，记为 $F$。</li>
+</ul>
+<p>命题逻辑：研究命题及命题之间关系的符号逻辑系统。</p>
+<p>命题逻辑表示法的缺点：无法把它所描述的事物结构及逻辑特征反映出来，也不能把不同事物间的共同特征表述出来。</p>
+<h3 id="谓词与谓词公式">谓词与谓词公式
+</h3><p>谓词的一般形式：$P(x_1,x_2,\cdots,x_n)$</p>
+<ul>
+<li>个体 $x_1,x_2,\cdots,x_n$：某个独立存在的事物或者某个抽象的概念；</li>
+<li>谓词名 $P$：刻画个体的性质、状态或个体间的关系。</li>
+</ul>
+<p>个体的可能范围</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>范围</th>
+          <th>内容</th>
+          <th>举例</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>常量</td>
+          <td>一个或者一组指定的个体</td>
+          <td>老张是一位教师：$\text{Teacher}(\text{Zhang})$</td>
+      </tr>
+      <tr>
+          <td>变量</td>
+          <td>没有指定的一个或者一组个体</td>
+          <td>$x&lt;5$：$\text{Less}(x,5)$</td>
+      </tr>
+      <tr>
+          <td>函数</td>
+          <td>一个个体到另一个个体的映射</td>
+          <td>小李的父亲是教师：$\text{Teacher}(\text{Father}(\text{Li}))$</td>
+      </tr>
+      <tr>
+          <td>谓词</td>
+          <td>个体可以是谓词</td>
+          <td>Smith作为一个工程师为IBM工作：$\text{Works}(\text{engineer}(\text{Smith}), \text{IBM})$</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>连接词</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>连接词</th>
+          <th>名称</th>
+          <th>含义</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>$\lnot$</td>
+          <td>非</td>
+          <td>否定</td>
+      </tr>
+      <tr>
+          <td>$\lor$</td>
+          <td>析取</td>
+          <td>或</td>
+      </tr>
+      <tr>
+          <td>$\land$</td>
+          <td>合取</td>
+          <td>且</td>
+      </tr>
+      <tr>
+          <td>$\rightarrow$</td>
+          <td>蕴含</td>
+          <td>可推出</td>
+      </tr>
+      <tr>
+          <td>$\leftrightarrow$</td>
+          <td>等价</td>
+          <td>当且仅当</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>量词：</p>
+<ul>
+<li>全称量词 $\forall x$：对个体域中的所有（任一个）个体 $x$。</li>
+<li>存在量词 $\exist x$：在个体域中存在个体 $x$。</li>
+</ul>
+<p>量词的辖域：位于量词后面的单个谓词或者用括弧括起来的谓词公式。</p>
+<p>约束变元与自由变元：辖域内与量词中同名的变元称为约束变元，不同名的变元称为自由变元。</p>
+
+    <blockquote>
+        <p>全称量词和存在量词出现的次序将影响命题的含义。</p>
+
+    </blockquote>
+<p>按下述规则得到谓词演算的谓词公式：</p>
+<ol>
+<li>单个谓词是谓词公式，称为原子谓词公式。</li>
+<li>若 $A$ 是谓词公式，则 $\lnot A$ 也是谓词公式。</li>
+<li>若 $A$，$B$ 都是谓词公式，则 $A \land B$，$A \lor B$，$A \rightarrow B$，$A \leftrightarrow B$ 都是谓词公式。</li>
+<li>若 $A$ 是谓词公式，则 $(\forall x) A$，$(\exist x) A$ 也都是谓词公式。</li>
+<li>有限步应用 1-4 生成的公式也是谓词公式。</li>
+</ol>
+
+    <blockquote>
+        <p>连接词的优先级别从高到低排列：$\lnot$，$\land$，$\lor$，$\rightarrow$，$\leftrightarrow$。</p>
+
+    </blockquote>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>性质</th>
+          <th>含义</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>解释性</td>
+          <td>个体域中的实体对谓词演算表达式的每个常量、变量、谓词和函数符号的指派。谓词公式都可求出一个真值</td>
+      </tr>
+      <tr>
+          <td>永真性</td>
+          <td>如果谓词公式 $P$ 对个体域 $D$ 上的任何一个解释都取得真值 $\text{T}$，则称 $P$ 在 $D$ 上是永真的；如果 $P$ 在每个非空个体域上均永真，则称 $P$ 永真</td>
+      </tr>
+      <tr>
+          <td>可满足性</td>
+          <td>对于谓词公式 $P$，如果至少存在一个解释使得 $P$ 在此解释下的真值为 $\text{T}$，则称 $P$ 是可满足的，否则称 $P$ 是不可满足的</td>
+      </tr>
+      <tr>
+          <td>等价性</td>
+          <td>设 $P$ 与 $Q$ 是两个谓词公式，$D$ 是它们共同的个体域，若对 $D$ 上的任何一个解释，$P$ 与 $Q$ 都有相同的真值，则称公式 $P$ 和 $Q$ 在 $D$ 上是等价的。如果 $D$ 是任意个体域，则称 $P$ 和 $Q$ 是等价的，记为 $P \Leftrightarrow Q$</td>
+      </tr>
+      <tr>
+          <td>永真蕴含</td>
+          <td>对于谓词公式 $P$ 与 $Q$，如果 $P \rightarrow Q$ 永真，则称 $P$ 永真蕴含 $Q$ 且称 $Q$ 为 $P$ 的逻辑结论，称 $P$ 为 $Q$ 的前提，记为 $P \Rightarrow Q$</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>谓词逻辑的推理规则</p>
+<ul>
+<li>$P$ 规则：在推理的任何步骤上都可引入前提。</li>
+<li>$T$ 规则：在推理过程中，如果前面步骤中有一个或多个公式永真蕴含公式 $S$ 则可把 $S$ 引入推理过程中。</li>
+<li>$CP$ 规则：如果能从任意引入的命题 $R$ 和前提集合中推出 $S$ 来，则可从前提集合推出 $R \rightarrow S$ 来。</li>
+<li>反证法：$P \Rightarrow Q$ 当且仅当 $P \land \lnot Q \Leftrightarrow \text{F}$，即：$Q$ 为 $P$ 的逻辑结论当且仅当 $P \land \lnot Q$ 是不可满足的。</li>
+</ul>
+<h3 id="一阶谓词逻辑表示知识">一阶谓词逻辑表示知识
+</h3><p>谓词公式表示知识的步骤：</p>
+<ol>
+<li>定义谓词及个体。</li>
+<li>变元赋值。</li>
+<li>用连接词连接各个谓词，形成谓词公式。</li>
+</ol>
+<ul>
+<li>优点：自然性、精确性、严密性、容易实现。</li>
+<li>局限：不能表示不确定的知识、组合爆炸、效率低。</li>
+</ul>
+
+    <blockquote>
+        <p>应用：</p>
+<ul>
+<li>自动问答系统（Green等人研制的QA3系统）</li>
+<li>机器人行动规划系统（Fikes等人研制的STRIPS系统）</li>
+<li>机器博弈系统（Filman等人研制的FOL系统）</li>
+<li>问题求解系统（Kowalski等设计的PS系统）</li>
+</ul>
+
+    </blockquote>
+<h2 id="产生式表示法">产生式表示法
+</h2><h3 id="产生式的概念">产生式的概念
+</h3><p>产生式通常用于表示事实、规则以及它们的不确定性度量，适合于表示事实性知识和规则性知识。</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>类别</th>
+          <th>形式</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>确定性规则知识</td>
+          <td>$\text{IF} \quad P \quad \text{THEN} \quad Q$ 或者 $P \rightarrow Q$</td>
+      </tr>
+      <tr>
+          <td>不确定性规则知识</td>
+          <td>$\text{IF} \quad P \quad \text{THEN} \quad Q (\text{置信度})$ 或者 $P \rightarrow Q (\text{置信度})$</td>
+      </tr>
+      <tr>
+          <td>确定性事实性知识</td>
+          <td>$(\text{对象，属性，值})$ 或者 $(\text{关系，对象1，对象2})$</td>
+      </tr>
+      <tr>
+          <td>不确定性事实性知识</td>
+          <td>$(\text{对象，属性，值，置信度})$ 或者 $(\text{关系，对象1，对象2，置信度})$</td>
+      </tr>
+  </tbody>
+</table></div>
+<blockquote class="alert alert-note">
+        <div class="alert-header">
+            <span class="alert-icon">📝</span>
+            <span class="alert-title">备注</span>
+        </div>
+        <div class="alert-body">
+            <p>产生式与谓词逻辑中的蕴含式的区别：</p>
+<ul>
+<li>除逻辑蕴含外，产生式还包括各种操作、规则、变换、算子、函数等。例如：“如果炉温超过上限，则立即关闭风门”是一个产生式，但不是蕴含式。</li>
+<li>蕴含式只能表示精确知识，而产生式不仅可以表示精确的知识，还可以表示不精确知识。蕴含式的匹配总要求是精确的。产生式匹配可以是精确的，也可以是不精确的，只要按某种算法求出的相似度落在预先指定的范围内就认为是可匹配的。</li>
+</ul>
+        </div>
+    </blockquote>
+<p>产生式的形式描述：巴科斯范式（BNF）</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&lt;产生式&gt; ::= &lt;前提&gt; → &lt;结论&gt;
+</span></span><span class="line"><span class="cl">&lt;前提&gt; ::= &lt;简单条件&gt; | &lt;复合条件&gt;
+</span></span><span class="line"><span class="cl">&lt;结论&gt; ::= &lt;事实&gt; | &lt;操作&gt;
+</span></span><span class="line"><span class="cl">&lt;复合条件&gt; ::= &lt;简单条件&gt; AND &lt;简单条件&gt; [AND &lt;简单条件&gt;...]
+</span></span><span class="line"><span class="cl">            | &lt;简单条件&gt; OR &lt;简单条件&gt; [OR &lt;简单条件&gt;...]
+</span></span><span class="line"><span class="cl">&lt;操作&gt; ::= &lt;操作名&gt;[(&lt;变元&gt;, ...)]
+</span></span></code></pre></td></tr></table>
+</div>
+</div>
+    <blockquote>
+        <p>符号 <code>::=</code> 表示“定义为”；符号 <code>|</code> 表示“或者”；符号 <code>[]</code>表示“可缺省”。</p>
+
+    </blockquote>
+<h3 id="产生式系统">产生式系统
+</h3><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>结构</th>
+          <th>功能</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>规则库</td>
+          <td>用于描述相应领域内知识的产生式集合</td>
+      </tr>
+      <tr>
+          <td>综合数据库（事实库、上下文、黑板等）</td>
+          <td>一个用于存放问题求解过程中各种当前信息的数据结构</td>
+      </tr>
+      <tr>
+          <td>控制系统（推理机构）</td>
+          <td>由一组程序组成，负责整个产生式系统的运行，实现对问题的求解</td>
+      </tr>
+  </tbody>
+</table></div>
+<p><img alt="产生式系统的基本结构" class="gallery-image" data-flex-basis="568px" data-flex-grow="236" height="455" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/knowledge/images/%E4%BA%A7%E7%94%9F%E5%BC%8F%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84.png" srcset="/passage/cs/ai_basic/knowledge/images/%E4%BA%A7%E7%94%9F%E5%BC%8F%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84_hu_eba1e0eafcc28731.png 800w, /passage/cs/ai_basic/knowledge/images/%E4%BA%A7%E7%94%9F%E5%BC%8F%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%9F%BA%E6%9C%AC%E7%BB%93%E6%9E%84.png 1077w" width="1077"></p>
+<p>控制系统的工作：</p>
+<ol>
+<li>从规则库中选择与综合数据库中的已知事实进行匹配。</li>
+<li>匹配成功的规则可能不止一条，进行冲突消解。</li>
+<li>执行某一规则时，如果其右部是一个或多个结论，则把这些结论加入到综合数据库中：如果其右部是一个或多个操作，则执行这些操作。</li>
+<li>对于不确定性知识，在执行每一条规则时还要按一定的算法计算结论的不确定性。</li>
+<li>检查综合数据库中是否包含了最终结论，决定是否停止系统的运行。</li>
+</ol>
+<h2 id="框架表示法">框架表示法
+</h2><h3 id="一般结构">一般结构
+</h3><p>框架：一种描述所论对象（一个事物、事件或概念）属性的数据结构。</p>
+<p>一个框架由若干个被称为“槽”的结构组成，每一个槽又可根据实际情况划分为若干个“侧面”：</p>
+<ul>
+<li>一个槽用于描述所论对象某一方面的属性。</li>
+<li>一个侧面用于描述相应属性的一个方面。</li>
+</ul>
+<p>槽和侧面所具有的属性值分别被称为槽值和侧面值。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&lt;框架名&gt;
+</span></span><span class="line"><span class="cl">槽名1:  侧面名11     侧面值111      ...     侧面值11P1
+</span></span><span class="line"><span class="cl">        ...
+</span></span><span class="line"><span class="cl">        侧面名1m     侧面值1m1      ...     侧面值1mPm
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">...
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">槽名n:  侧面名n1     侧面值n11      ...     侧面值n1P1
+</span></span><span class="line"><span class="cl">        ...
+</span></span><span class="line"><span class="cl">        侧面名nm     侧面值nm1      ...     侧面值nmPm
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">约束：  约束条件1
+</span></span><span class="line"><span class="cl">        ...
+</span></span><span class="line"><span class="cl">        约束条件n
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>教师框架：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">框架名：〈教师〉
+</span></span><span class="line"><span class="cl">    姓名：单位（姓、名）
+</span></span><span class="line"><span class="cl">    年龄：单位 （岁）
+</span></span><span class="line"><span class="cl">    性别：范围 （男、女）
+</span></span><span class="line"><span class="cl">        缺省：男
+</span></span><span class="line"><span class="cl">    职称：范围 （教授，副教授，讲师，助教） 
+</span></span><span class="line"><span class="cl">        缺省：讲师
+</span></span><span class="line"><span class="cl">    部门：单位（系，教研室）
+</span></span><span class="line"><span class="cl">    住址：〈住址框架〉
+</span></span><span class="line"><span class="cl">    工资：〈工资框架〉
+</span></span><span class="line"><span class="cl">    开始工作时间：单位 （年、月）
+</span></span><span class="line"><span class="cl">    截止时间：单位（年、月）
+</span></span><span class="line"><span class="cl">        缺省：现在
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="特点">特点
+</h3><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>特点</th>
+          <th>内容</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>结构性</td>
+          <td>便于表达结构性知识，能够将知识的内部结构关系及知识间的联系表示出来</td>
+      </tr>
+      <tr>
+          <td>继承性</td>
+          <td>框架网络中，下层框架可以继承上层框架的槽值，也可以进行补充和修改</td>
+      </tr>
+      <tr>
+          <td>自然性</td>
+          <td>框架表示法与人在观察事物时的思维活动是一致的</td>
+      </tr>
+  </tbody>
+</table></div>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under <a class="link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"  target="_blank" rel="noopener"
+    >CC BY-NC-SA 4.0</a></span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/passage/cs/ai_basic/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">人工智能基础</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/passage/math/numerical_analysis/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 数值计算方法" height="150" loading="lazy" src="/passage/math/numerical_analysis/cover_hu_3242d19e0ff63c93.png" srcset="/passage/math/numerical_analysis/cover_hu_3242d19e0ff63c93.png 1x, /passage/math/numerical_analysis/cover_hu_e98b268206c1b5c8.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #112c5e80 0%, #fdfdfcC0 100%);">
+            <h2 class="article-title">数值计算方法</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/passage/cs/digital/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">数字设计与计算机体系结构</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/passage/software/engineering/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 软件工程" height="150" loading="lazy" src="/passage/software/engineering/vectorelements-lyKf9UWWrdg-unsplash_hu_9fde3a3faea8c704.jpg" srcset="/passage/software/engineering/vectorelements-lyKf9UWWrdg-unsplash_hu_9fde3a3faea8c704.jpg 1x, /passage/software/engineering/vectorelements-lyKf9UWWrdg-unsplash_hu_6afc0357a983478.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #10a5d880 0%, #f7f8fbC0 100%);">
+            <h2 class="article-title">软件工程</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/passage/software/formal_methods/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 形式化方法" height="150" loading="lazy" src="/passage/software/formal_methods/cover_hu_356b75804aa8488b.png" srcset="/passage/software/formal_methods/cover_hu_356b75804aa8488b.png 1x, /passage/software/formal_methods/cover_hu_a6debf7f00279ce7.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #0c222480 0%, #d7e0e1C0 100%);">
+            <h2 class="article-title">形式化方法</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2025 - 
+        
+        2026 RunicDolphin806
+    </section>
+    
+    <section class="powerby">
+        
+            网站总访客数：<span id='vercount_value_site_uv'>Loading</span> <br> <br/>
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.30.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+<script>
+    async function renderKaTeX() {
+        
+        let katex = document.querySelector(".math-katex");
+        if (!katex) {
+            return;
+        }
+        
+        while (typeof renderMathInElement !== 'function') {
+            await delay(500);
+        }        
+        
+        renderMathInElement(document.body, {
+            delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false },
+                { left: "\\(", right: "\\)", display: false },
+                { left: "\\[", right: "\\]", display: true }
+            ],
+            ignoredClasses: ["gist"]
+        });
+    }
+    
+    
+
+    function delay(time) {
+        return new Promise(resolve => {
+            setTimeout(resolve, time)
+        })
+    }
+
+    document.addEventListener('pjax:complete', () => {
+        renderKaTeX();
+    })
+</script>
+
+<style>
+    #TableOfContents > ul, ol {
+        ul, ol {
+            display: none;
+        }
+        .open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    function initTocHide() {
+        
+        let toc = document.querySelector(".widget--toc");
+        if (!toc) {
+            return;
+        }
+        
+        window.addEventListener('scroll', function() {
+            
+            let openUl = document.querySelectorAll(".open");
+            if (openUl.length > 0) {
+                openUl.forEach((ul) => {
+                ul.classList.remove("open")
+              })
+            }
+            
+            let currentLi = document.querySelector(".active-class");
+            if (!currentLi) {
+                return
+            }
+            
+            if (currentLi.children.length > 1) {
+                currentLi.children[1].classList.add("open")
+            }
+            
+            let ul = currentLi.parentElement;
+            do {
+                ul.classList.add("open");
+                ul = ul.parentElement.parentElement
+            } while (ul !== undefined && (ul.localName === 'ul' || ul.localName === 'ol'))
+        });
+    }
+
+    initTocHide(); 
+</script>
+
+
+<script>
+    
+    topbar.config({
+        barColors: {
+            '0': 'rgba(255,  255, 255, 1)', 
+            '1.0': 'rgba(0, 149, 234,  1)' 
+        }
+    })
+	
+    document.addEventListener('pjax:send', () => {
+        
+        topbar.show();
+    })
+	
+    document.addEventListener('pjax:complete', () => {     
+        
+        topbar.hide();
+    })
+</script>
+
+<div id="particles-js"></div>
+
+<script src="https://rd806.github.io/background/particles.min.js" ></script>
+<script>
+    particlesJS.load('particles-js', 'https:\/\/rd806.github.io\/background\/particlesjs-config.json', function() {
+        console.log('particles.js loaded - callback');
+    });
+</script>
+
+<style>
+    #particles-js {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: -1;
+    }
+</style>
+
+<script defer src="https://cn.vercount.one/js"></script>
+
+    </body>
+</html>
