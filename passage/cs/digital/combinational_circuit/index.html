@@ -340,7 +340,7 @@
         <div class="widget--toc">
             <nav id="TableOfContents">
   <ol>
-    <li><a href="#概述">概述</a>
+    <li><a href="#组合逻辑电路概述">组合逻辑电路概述</a>
       <ol>
         <li><a href="#基本构成">基本构成</a></li>
         <li><a href="#从逻辑到门">从逻辑到门</a></li>
@@ -354,14 +354,39 @@
         </li>
       </ol>
     </li>
-    <li><a href="#电路的化简">电路的化简</a>
+    <li><a href="#组合逻辑电路的化简">组合逻辑电路的化简</a>
       <ol>
         <li><a href="#代数法">代数法</a></li>
         <li><a href="#卡诺图法">卡诺图法</a>
           <ol>
             <li><a href="#基本概念">基本概念</a></li>
+            <li><a href="#合并最小项">合并最小项</a></li>
+            <li><a href="#化简表达式">化简表达式</a></li>
+            <li><a href="#含无关项的化简">含无关项的化简</a></li>
           </ol>
         </li>
+      </ol>
+    </li>
+    <li><a href="#组合逻辑电路模块">组合逻辑电路模块</a>
+      <ol>
+        <li><a href="#编码器">编码器</a></li>
+        <li><a href="#译码器">译码器</a></li>
+        <li><a href="#多路选择器">多路选择器</a></li>
+        <li><a href="#算术电路">算术电路</a>
+          <ol>
+            <li><a href="#加法器">加法器</a></li>
+            <li><a href="#比较器">比较器</a></li>
+            <li><a href="#移位器">移位器</a></li>
+            <li><a href="#乘法器">乘法器</a></li>
+            <li><a href="#算术逻辑单元">算术逻辑单元</a></li>
+          </ol>
+        </li>
+      </ol>
+    </li>
+    <li><a href="#组合逻辑电路时序分析">组合逻辑电路时序分析</a>
+      <ol>
+        <li><a href="#传播延迟和最小延迟">传播延迟和最小延迟</a></li>
+        <li><a href="#毛刺">毛刺</a></li>
       </ol>
     </li>
   </ol>
@@ -572,7 +597,7 @@
 
 
                     <time class="article-time--reading">
-                        阅读时长: 3 分钟
+                        阅读时长: 9 分钟
                     </time>
                 
             </div>
@@ -599,7 +624,7 @@
             <nav class="toc-nav">
                 
   <ol>
-    <li><a href="#概述">概述</a>
+    <li><a href="#组合逻辑电路概述">组合逻辑电路概述</a>
       <ol>
         <li><a href="#基本构成">基本构成</a></li>
         <li><a href="#从逻辑到门">从逻辑到门</a></li>
@@ -613,14 +638,39 @@
         </li>
       </ol>
     </li>
-    <li><a href="#电路的化简">电路的化简</a>
+    <li><a href="#组合逻辑电路的化简">组合逻辑电路的化简</a>
       <ol>
         <li><a href="#代数法">代数法</a></li>
         <li><a href="#卡诺图法">卡诺图法</a>
           <ol>
             <li><a href="#基本概念">基本概念</a></li>
+            <li><a href="#合并最小项">合并最小项</a></li>
+            <li><a href="#化简表达式">化简表达式</a></li>
+            <li><a href="#含无关项的化简">含无关项的化简</a></li>
           </ol>
         </li>
+      </ol>
+    </li>
+    <li><a href="#组合逻辑电路模块">组合逻辑电路模块</a>
+      <ol>
+        <li><a href="#编码器">编码器</a></li>
+        <li><a href="#译码器">译码器</a></li>
+        <li><a href="#多路选择器">多路选择器</a></li>
+        <li><a href="#算术电路">算术电路</a>
+          <ol>
+            <li><a href="#加法器">加法器</a></li>
+            <li><a href="#比较器">比较器</a></li>
+            <li><a href="#移位器">移位器</a></li>
+            <li><a href="#乘法器">乘法器</a></li>
+            <li><a href="#算术逻辑单元">算术逻辑单元</a></li>
+          </ol>
+        </li>
+      </ol>
+    </li>
+    <li><a href="#组合逻辑电路时序分析">组合逻辑电路时序分析</a>
+      <ol>
+        <li><a href="#传播延迟和最小延迟">传播延迟和最小延迟</a></li>
+        <li><a href="#毛刺">毛刺</a></li>
       </ol>
     </li>
   </ol>
@@ -633,7 +683,7 @@
     <section class="article-content">
     
     
-    <h2 id="概述">概述
+    <h2 id="组合逻辑电路概述">组合逻辑电路概述
 </h2><p>数字逻辑电路的分类：</p>
 <ul>
 <li>组合逻辑电路（Combinational Logic ）
@@ -670,15 +720,12 @@
 
     <blockquote>
         <p>扇入数（fan-in）：单个逻辑门能够接受的数字信号最大输入数。</p>
-<figure><img src="/passage/cs/digital/combinational_circuit/images/%E6%89%87%E5%85%A5%E6%95%B0.png" width="400"><figcaption>
-      <h4>扇入数</h4>
-    </figcaption>
-</figure>
-
+<p><img alt="扇入数" class="gallery-image" data-flex-basis="516px" data-flex-grow="215" height="255" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E6%89%87%E5%85%A5%E6%95%B0.png" width="549"></p>
 
     </blockquote>
 <h3 id="x-和-z">X 和 Z
-</h3><h4 id="非法值">非法值
+</h3><p>$X$ 和 $Z$ 表示电路输入输出中的特殊值。</p>
+<h4 id="非法值">非法值
 </h4><p>竞争（Contention）：电路结点同时被0和1驱动，电压值可能介于0 ~ VDD之间（可能是0，可能是1，也可能处于禁止区域），致使电路的功耗变大、电路发热，并导致损坏。出现竞争时的值表示为 $X$。</p>
 <blockquote class="alert alert-note">
         <div class="alert-header">
@@ -686,16 +733,15 @@
             <span class="alert-title">备注</span>
         </div>
         <div class="alert-body">
-            <p>竞争通常是由于电路设计缺陷引起的</p>
+            <p>竞争通常是由于电路设计缺陷引起的。</p>
         </div>
     </blockquote>
 <p><img alt="竞争现象" class="gallery-image" data-flex-basis="389px" data-flex-grow="162" height="425" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E7%AB%9E%E4%BA%89%E7%8E%B0%E8%B1%A1.png" width="689"></p>
 <h4 id="无关项">无关项
 </h4><p>在优先级电路中：用符号 $X$ 表示输出不需要考虑的输入。</p>
-<p>例如，对于如下的真值表：</p>
-<p><img alt="无关项的真值表1" class="gallery-image" data-flex-basis="208px" data-flex-grow="86" height="857" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E6%97%A0%E5%85%B3%E9%A1%B9%E7%9A%84%E7%9C%9F%E5%80%BC%E8%A1%A81.png" width="744"></p>
-<p>它可以总结为：如果 $A_3$ 输入为 $\text{TRUE}$，则输出不用考虑其他的输入量。因此可以简化为如下的真值表：</p>
-<p><img alt="无关项的真值表1" class="gallery-image" data-flex-basis="373px" data-flex-grow="155" height="488" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E6%97%A0%E5%85%B3%E9%A1%B9%E7%9A%84%E7%9C%9F%E5%80%BC%E8%A1%A82.png" width="759"></p>
+<p>例如，对于如下的真值表，它可以总结为如果 $A_3$ 输入为 $\text{TRUE}$，则输出不用考虑其他的输入量。因此可以简化为右图：</p>
+<p><img alt="无关项的真值表1" class="gallery-image" data-flex-basis="208px" data-flex-grow="86" height="857" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E6%97%A0%E5%85%B3%E9%A1%B9%E7%9A%84%E7%9C%9F%E5%80%BC%E8%A1%A81.png" width="744">
+<img alt="无关项的真值表2" class="gallery-image" data-flex-basis="373px" data-flex-grow="155" height="488" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E6%97%A0%E5%85%B3%E9%A1%B9%E7%9A%84%E7%9C%9F%E5%80%BC%E8%A1%A82.png" width="759"></p>
 <h4 id="浮空值">浮空值
 </h4><p>浮空也称为悬空、高阻态（High impedance）、高Z态、开路、断路。</p>
 <blockquote class="alert alert-note">
@@ -717,7 +763,7 @@
 <p>当一个结点同时连接 $n$ 个输出时，若其中 $n-1$ 个输出处于浮空状态，则当前结点的值等于驱动正常电平输出端的值。</p>
 <p>三态缓冲器：有3种可能输出状态（高电平、低电平和浮空），3个输入端口：输入端 $A$、输出端 $Y$、使能端 $E$。</p>
 <p>三态缓冲器常在连接多个设备的总线上使用，在某一个时刻只允许一个设备的使能信号有效， 并向总线输出数据。其它设备的输出必须浮空， 以防止总线竞争。任何设备在任何时刻都可以通过总线读取信息。</p>
-<h2 id="电路的化简">电路的化简
+<h2 id="组合逻辑电路的化简">组合逻辑电路的化简
 </h2><h3 id="代数法">代数法
 </h3><h3 id="卡诺图法">卡诺图法
 </h3><p>将逻辑函数用“卡诺图”来表示，并在图上进行函数化简的方法。它的核心原理为 </p>
@@ -728,17 +774,376 @@ $$PA + P\overline{A} = P$$<h4 id="基本概念">基本概念
 <li>几何相邻：卡诺图中左右紧挨着或者上下相接</li>
 <li>对称相邻：卡诺图中对称位置的单元是相邻的</li>
 </ul>
+<p>常见的卡诺图：</p>
+<ul>
+<li>三变量卡诺图：任何两组相邻，只有1位变量取值不同。即符合格雷码排列规则。如 $BC$ 的取值排列为 $00$，$01$，$11$，$10$。</li>
+</ul>
+<p><img alt="三变量卡诺图" class="gallery-image" data-flex-basis="398px" data-flex-grow="165" height="653" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E4%B8%89%E5%8F%98%E9%87%8F%E5%8D%A1%E8%AF%BA%E5%9B%BE.png" srcset="/passage/cs/digital/combinational_circuit/images/%E4%B8%89%E5%8F%98%E9%87%8F%E5%8D%A1%E8%AF%BA%E5%9B%BE_hu_2dd434d58254dd6b.png 800w, /passage/cs/digital/combinational_circuit/images/%E4%B8%89%E5%8F%98%E9%87%8F%E5%8D%A1%E8%AF%BA%E5%9B%BE.png 1083w" width="1083"></p>
+<ul>
+<li>二变量、四变量卡诺图</li>
+</ul>
+<p><img alt="二、四变量卡诺图" class="gallery-image" data-flex-basis="379px" data-flex-grow="158" height="613" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E4%BA%8C%E5%9B%9B%E5%8F%98%E9%87%8F%E5%8D%A1%E8%AF%BA%E5%9B%BE.png" srcset="/passage/cs/digital/combinational_circuit/images/%E4%BA%8C%E5%9B%9B%E5%8F%98%E9%87%8F%E5%8D%A1%E8%AF%BA%E5%9B%BE_hu_9fd7f75c15debb61.png 800w, /passage/cs/digital/combinational_circuit/images/%E4%BA%8C%E5%9B%9B%E5%8F%98%E9%87%8F%E5%8D%A1%E8%AF%BA%E5%9B%BE.png 970w" width="970"></p>
+<ul>
+<li>五变量卡诺图</li>
+</ul>
+<p><img alt="五变量卡诺图" class="gallery-image" data-flex-basis="411px" data-flex-grow="171" height="626" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E4%BA%94%E5%8F%98%E9%87%8F%E5%8D%A1%E8%AF%BA%E5%9B%BE.png" srcset="/passage/cs/digital/combinational_circuit/images/%E4%BA%94%E5%8F%98%E9%87%8F%E5%8D%A1%E8%AF%BA%E5%9B%BE_hu_5078a73be890d837.png 800w, /passage/cs/digital/combinational_circuit/images/%E4%BA%94%E5%8F%98%E9%87%8F%E5%8D%A1%E8%AF%BA%E5%9B%BE.png 1073w" width="1073"></p>
+<h4 id="合并最小项">合并最小项
+</h4><p>当卡诺图中有最小项相邻时（有标 $1$ 的方格相邻），可利用最小项相邻的性质，对最小项合并。</p>
+<p>规则1：卡诺图上任何两个标 $1$ 方格相邻，可以合为 $1$ 项，并可消去 $1$ 个（取值相反的）变量。</p>
+<p><img alt="消元规则1" class="gallery-image" data-flex-basis="401px" data-flex-grow="167" height="488" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E6%B6%88%E5%85%83%E8%A7%84%E5%88%991.png" srcset="/passage/cs/digital/combinational_circuit/images/%E6%B6%88%E5%85%83%E8%A7%84%E5%88%991_hu_ad41a43866f9dca2.png 800w, /passage/cs/digital/combinational_circuit/images/%E6%B6%88%E5%85%83%E8%A7%84%E5%88%991.png 816w" width="816"></p>
+<p>规则2：卡诺图上四个标 $1$ 方格相邻，可合并为一项，并可消去 $2$ 个变量</p>
 
     <blockquote>
-        <p>常见的卡诺图：</p>
+        <p>四个标 $1$ 方格相邻的特点：</p>
 <ul>
-<li>三变量卡诺图：任何两组相邻，只有1位变量取值不同。即符合格雷码排列规则。如 $BC$ 的取值排列为 $00$，$01$，$11$，$10$。
-<img alt="三变量卡诺图" class="gallery-image" data-flex-basis="398px" data-flex-grow="165" height="653" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E4%B8%89%E5%8F%98%E9%87%8F%E5%8D%A1%E8%AF%BA%E5%9B%BE.png" srcset="/passage/cs/digital/combinational_circuit/images/%E4%B8%89%E5%8F%98%E9%87%8F%E5%8D%A1%E8%AF%BA%E5%9B%BE_hu_2dd434d58254dd6b.png 800w, /passage/cs/digital/combinational_circuit/images/%E4%B8%89%E5%8F%98%E9%87%8F%E5%8D%A1%E8%AF%BA%E5%9B%BE.png 1083w" width="1083"></li>
-<li>二变量、四变量卡诺图</li>
-<li>五变量卡诺图</li>
+<li>同在一行或一列</li>
+<li>同在一个田字格中</li>
 </ul>
 
     </blockquote>
+<p><img alt="消元规则2" class="gallery-image" data-flex-basis="410px" data-flex-grow="171" height="539" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E6%B6%88%E5%85%83%E8%A7%84%E5%88%992.png" srcset="/passage/cs/digital/combinational_circuit/images/%E6%B6%88%E5%85%83%E8%A7%84%E5%88%992_hu_9347f3b5553c290b.png 800w, /passage/cs/digital/combinational_circuit/images/%E6%B6%88%E5%85%83%E8%A7%84%E5%88%992.png 923w" width="923"></p>
+<p>规则3：卡诺图上八个标 $1$ 方格相邻，可以并为一项，并可消去 $3$ 个变量。</p>
+<p><img alt="消元规则3" class="gallery-image" data-flex-basis="716px" data-flex-grow="298" height="369" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E6%B6%88%E5%85%83%E8%A7%84%E5%88%993.png" srcset="/passage/cs/digital/combinational_circuit/images/%E6%B6%88%E5%85%83%E8%A7%84%E5%88%993_hu_e3679468e0779b26.png 800w, /passage/cs/digital/combinational_circuit/images/%E6%B6%88%E5%85%83%E8%A7%84%E5%88%993.png 1101w" width="1101"></p>
+<p>综上，在 $n$ 个变量的卡诺图中：</p>
+<ul>
+<li>只有 $2^i$ 个相邻的标 $1$ 方格（必须排列成方形格或矩形格的形状）才能圈在一起，合并为一项。</li>
+<li>该项保留了原来各项中 $n-i$ 个相同的变量。</li>
+<li>消去 $i$ 个不同变量。</li>
+</ul>
+<h4 id="化简表达式">化简表达式
+</h4><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>基本概念</th>
+          <th>内容</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>蕴含项</td>
+          <td>卡诺图上的每一个圈都代表</td>
+      </tr>
+      <tr>
+          <td>主蕴含项</td>
+          <td>无法在与其它蕴含项合并的蕴含项（即不会被更大的圈包围）</td>
+      </tr>
+      <tr>
+          <td>奇异“1” 单元</td>
+          <td>卡诺图中仅能被单一主蕴含项覆盖的方格</td>
+      </tr>
+      <tr>
+          <td>质主蕴含项</td>
+          <td>包含着一或多个的奇异“$1$”单元的主蕴含项</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>最简标准：</p>
+<ul>
+<li>项数最少，意味着卡诺图中圈数最少。</li>
+<li>每项中的变量数最少，意味着卡诺图中的圈尽可能大。</li>
+</ul>
+<p>化简步骤：</p>
+<ol>
+<li>由表达式填卡诺图。</li>
+<li>圈出孤立的标1方格（质主蕴含项）。</li>
+<li>找出只被一个最大的圈所覆盖的标 $1$ 方格，并圈出覆盖该标 $1$ 方格的最大圈（质主蕴含项）。</li>
+<li>将剩余的相邻标 $1$ 方格，圈成尽可能少，而且尽可能大的圈。</li>
+<li>将各个对应的乘积项相加，写出最简与或式。</li>
+</ol>
+<blockquote class="alert alert-note">
+        <div class="alert-header">
+            <span class="alert-icon">📝</span>
+            <span class="alert-title">备注</span>
+        </div>
+        <div class="alert-body">
+            <p>注意：</p>
+<ul>
+<li>每一个标1的方格必须至少被圈一次</li>
+<li>每个圈中包含的相邻小方格数，必须为 $2$ 的整数次幂</li>
+<li>为了得到尽可能大的圈，圈与圈之间可以重叠</li>
+<li>若某个圈中的所有标 $1$ 方格，已经完全被其它圈所覆盖，则该圈为多余的。即每个圈中至少应有 $1$ 个标 $1$ 方格未被其他圈覆盖。</li>
+</ul>
+        </div>
+    </blockquote>
+<h4 id="含无关项的化简">含无关项的化简
+</h4><p>当真值表包含输出 $X$（输出的值不重要或者相应的输入组合从不出现时），可以由设计者决定这些输出是 $0$ 还是 $1$。充分利用无关项，可以进一步化简逻辑表达式。</p>
+<h2 id="组合逻辑电路模块">组合逻辑电路模块
+</h2><h3 id="编码器">编码器
+</h3><p>编码器是用 $n$ 位二进制代码对 $N=2^n$ 个特定信息进行编码的逻辑电路。</p>
+<p>优先级编码：当有多个信号同时输入时，只对优先权最高的一个信号进行编码。</p>
+<p>输出使能端：用于判别电路是否有信号输入，使用 $\text{Valid}$ 表示。</p>
+<ul>
+<li>当 $\text{Valid}=0$ 表示有信号输入；</li>
+<li>当 $\text{Valid}=1$ 表示无信号输入。</li>
+</ul>
+<p>例如：一个具有4路信号输入的优先级编码器：</p>
+<ul>
+<li>输入：$X_0$、$X_1$、$X_2$、$X_3$ （高电平有效）</li>
+<li>输出：$A_1$、$A_0$、$\text{Valid}$（用于判定是否存在有效输入）</li>
+<li>功能：将4个输入信号进行二进制编码（4线-2线编码器）</li>
+</ul>
+<p><img alt="编码器" class="gallery-image" data-flex-basis="294px" data-flex-grow="122" height="311" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E7%BC%96%E7%A0%81%E5%99%A8.png" width="381"></p>
+<p>它的输入输出如下：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>输入</th>
+          <th>$A_1$</th>
+          <th>$A_0$</th>
+          <th>$\text{Valid}$</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>无有效输入</td>
+          <td>$0$</td>
+          <td>$0$</td>
+          <td>$1$</td>
+      </tr>
+      <tr>
+          <td>$X_0$ 有效且 $X_1$、$X_2$、$X_3$ 无效</td>
+          <td>$0$</td>
+          <td>$0$</td>
+          <td>$0$</td>
+      </tr>
+      <tr>
+          <td>$X_1$ 有效且 $X_2$、$X_3$ 无效</td>
+          <td>$0$</td>
+          <td>$1$</td>
+          <td>$0$</td>
+      </tr>
+      <tr>
+          <td>$X_2$ 有效且 $X_3$ 无效</td>
+          <td>$1$</td>
+          <td>$0$</td>
+          <td>$0$</td>
+      </tr>
+      <tr>
+          <td>$X_3$ 有效</td>
+          <td>$1$</td>
+          <td>$1$</td>
+          <td>$0$</td>
+      </tr>
+  </tbody>
+</table></div>
+<h3 id="译码器">译码器
+</h3><p>译码器有 $n$ 个输入，$2^n$ 个输出</p>
+<ul>
+<li>每一种输入的组合对应使能某个特定的输出信号。</li>
+<li>输出是独热（one-hot，互斥）的，同一时刻只能输出一个有效信号（有效可以指高电平有效，也可以是低电平有效）。</li>
+</ul>
+<p>一个 2-4 线译码器（高电平为有效输出信号）的输入输出如下：</p>
+$$
+\begin{array}{cc|cccc}
+A_1 & A_0 & Y_3 & Y_2 & Y_1 & Y_0 \\
+\hline
+0 & 0 & 0 & 0 & 0 & 1 \\
+0 & 1 & 0 & 0 & 1 & 0 \\
+1 & 0 & 0 & 1 & 0 & 0 \\
+1 & 1 & 1 & 0 & 0 & 0
+\end{array}
+$$<p><img alt="译码器" class="gallery-image" data-flex-basis="374px" data-flex-grow="155" height="259" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E8%AF%91%E7%A0%81%E5%99%A8.png" width="404"></p>
+<p>一个 $N-2^{N}$ 译码器，每一个有效输出都对应一个 $N$ 变量的最小项。任意一个 $N$ 输入的组合逻辑电路可以表示为一个标准与或式（$M$ 个最小项，$M \leqslant 2N$），故可使用“$1$ 个$N-2N$ 译码器 + $1$ 个 $M$ 输入或门”来实现。</p>
+<h3 id="多路选择器">多路选择器
+</h3><p>多路选择器根据选择信号的值从 $N$ 个可能的输入中选择一个作为输出，它需要使用 $\log_2 N$ 位选择信号（也称地址信号）作为输入，控制输入信号的选择。</p>
+<p>一个二选一多路选择器的输入输出如下：</p>
+$$
+\begin{array}{c|c}
+S & Y \\
+\hline
+0 & D_0 \\
+1 & D_1
+\end{array}
+\qquad
+\begin{array}{ccc|c}
+S & D_1 & D_0 & Y \\
+\hline
+0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 1 \\
+0 & 1 & 0 & 0 \\
+0 & 1 & 1 & 1 \\
+1 & 0 & 0 & 0 \\
+1 & 0 & 1 & 0 \\
+1 & 1 & 0 & 1 \\
+1 & 1 & 1 & 1
+\end{array}
+$$
+    <blockquote>
+        <p>当 $S=0$ 时选择 $D_0$ 的值输出，$S=1$ 时选择 $D_1$ 的值输出。</p>
+
+    </blockquote>
+<p><img alt="多路选择器" class="gallery-image" data-flex-basis="326px" data-flex-grow="136" height="254" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E5%A4%9A%E8%B7%AF%E9%80%89%E6%8B%A9%E5%99%A8.png" width="346"></p>
+<blockquote class="alert alert-note">
+        <div class="alert-header">
+            <span class="alert-icon">📝</span>
+            <span class="alert-title">备注</span>
+        </div>
+        <div class="alert-body">
+            <p>多路选择器的实现：</p>
+<ul>
+<li>使用门电路：</li>
+</ul>
+<p><img alt="使用门电路实现" class="gallery-image" data-flex-basis="498px" data-flex-grow="207" height="280" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E9%97%A8%E7%94%B5%E8%B7%AF%E5%AE%9E%E7%8E%B0%E5%A4%9A%E8%B7%AF%E9%80%89%E6%8B%A9%E5%99%A8.png" width="582"></p>
+<ul>
+<li>使用三态门：$N$ 输入的选择器，使用 $N$ 个三态门；对选择信号进行译码以使能对应的三态门进行输出</li>
+</ul>
+<p><img alt="使用三态门实现" class="gallery-image" data-flex-basis="278px" data-flex-grow="115" height="284" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E4%B8%89%E6%80%81%E9%97%A8%E5%AE%9E%E7%8E%B0%E5%A4%9A%E8%B7%AF%E9%80%89%E6%8B%A9%E5%99%A8.png" width="329"></p>
+<ul>
+<li>使用译码器：</li>
+</ul>
+<p><img alt="使用译码器实现" class="gallery-image" data-flex-basis="655px" data-flex-grow="273" height="380" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E8%AF%91%E7%A0%81%E5%99%A8%E5%AE%9E%E7%8E%B0%E5%A4%9A%E8%B7%AF%E9%80%89%E6%8B%A9%E5%99%A8.png" srcset="/passage/cs/digital/combinational_circuit/images/%E8%AF%91%E7%A0%81%E5%99%A8%E5%AE%9E%E7%8E%B0%E5%A4%9A%E8%B7%AF%E9%80%89%E6%8B%A9%E5%99%A8_hu_6db6815d31e78c9.png 800w, /passage/cs/digital/combinational_circuit/images/%E8%AF%91%E7%A0%81%E5%99%A8%E5%AE%9E%E7%8E%B0%E5%A4%9A%E8%B7%AF%E9%80%89%E6%8B%A9%E5%99%A8.png 1038w" width="1038"></p>
+        </div>
+    </blockquote>
+<p>任意标准与或式（组合逻辑电路）本质上均可看成一个“查找表”。</p>
+<h3 id="算术电路">算术电路
+</h3><h4 id="加法器">加法器
+</h4><p>半加器有两个输入 $A$ 和 $B$，两个输出 $S$ 和 $C_{\text{out}}$。$S$ 是 $A$ 和 $B$ 之和，$C_{\text{out}}$ 为进位：</p>
+$$
+\begin{array}{cc|cc}
+A & B & C_{\text{out}} & S \\
+\hline
+0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 1 \\
+1 & 0 & 0 & 1 \\
+1 & 1 & 1 & 0 \\
+\end{array}
+\qquad
+\begin{align*}
+S &= A \oplus B \\
+C_{\text{out}} &= A \ \&\ B
+\end{align*}
+$$<p><img alt="半加器" class="gallery-image" data-flex-basis="275px" data-flex-grow="114" height="261" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E5%8D%8A%E5%8A%A0%E5%99%A8.png" width="300"></p>
+<p>全加器在半加器的基础之上增加了一个进位输入 $C_{\text{in}}$：</p>
+$$
+\begin{array}{ccc|cc}
+A & B & C_{\text{in}} & C_{\text{out}} & S \\
+\hline
+0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 1 \\
+0 & 1 & 0 & 0 & 1 \\
+0 & 1 & 1 & 1 & 0 \\
+1 & 0 & 0 & 0 & 1 \\
+1 & 0 & 1 & 1 & 0 \\
+1 & 1 & 0 & 1 & 0 \\
+1 & 1 & 1 & 1 & 1 \\
+\end{array}
+\qquad
+\begin{align*}
+S &= A \oplus B \oplus C_{\text{in}} \\
+C_{\text{out}} &= A \ \&\ B + A \ \&\ C_{\text{in}} + B \ \&\ C_{\text{in}}
+\end{align*}
+$$<p><img alt="全加器" class="gallery-image" data-flex-basis="285px" data-flex-grow="118" height="304" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E5%85%A8%E5%8A%A0%E5%99%A8.png" width="361"></p>
+<p>1个 $N$ 位加法器将两个 $N$ 位输入（$A$ 和 $B$）与一个进位 $C_\text{in}$ 相加，产生一个 $N$ 位结果 $S$ 和一个输出进位 $C_{\text{out}}$。因为在 $N$ 位加法器内部，1位进位将传播到下一位，所以这种加法器通常称为进位传播加法器。</p>
+<p><img alt="行波进位加法器" class="gallery-image" data-flex-basis="1064px" data-flex-grow="443" height="258" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E8%A1%8C%E6%B3%A2%E8%BF%9B%E4%BD%8D%E5%8A%A0%E6%B3%95%E5%99%A8.png" srcset="/passage/cs/digital/combinational_circuit/images/%E8%A1%8C%E6%B3%A2%E8%BF%9B%E4%BD%8D%E5%8A%A0%E6%B3%95%E5%99%A8_hu_c40de7c483c093eb.png 800w, /passage/cs/digital/combinational_circuit/images/%E8%A1%8C%E6%B3%A2%E8%BF%9B%E4%BD%8D%E5%8A%A0%E6%B3%95%E5%99%A8.png 1144w" width="1144"></p>
+<p>补码的减法可以表示为 </p>
+$$[A-B]_补 = [A+(-B)]_补 = [A]_补 + [-B]_补 = [A]_补 + [B]_补 + 1$$<p> 由此可见， 减法器可以由加法器进行实现（无符号数同样适用）。</p>
+<p><img alt="减法器" class="gallery-image" data-flex-basis="628px" data-flex-grow="261" height="426" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E5%87%8F%E6%B3%95%E5%99%A8.png" srcset="/passage/cs/digital/combinational_circuit/images/%E5%87%8F%E6%B3%95%E5%99%A8_hu_7da5fbd1b3c3ff93.png 800w, /passage/cs/digital/combinational_circuit/images/%E5%87%8F%E6%B3%95%E5%99%A8.png 1116w" width="1116"></p>
+<p>带标志位的加法器</p>
+<ul>
+<li>$N$ 位加法器不能完全支持两个 $N$ 位补码相加，因为无法判断是否进位、溢出等情况。</li>
+<li>程序中经常需要比较大小，通过（在加法器中）做减法得到的标志信息来判断。</li>
+</ul>
+<p><img alt="带标志位的加法器" class="gallery-image" data-flex-basis="769px" data-flex-grow="320" height="385" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E5%B8%A6%E6%A0%87%E5%BF%97%E4%BD%8D%E7%9A%84%E5%8A%A0%E6%B3%95%E5%99%A8.png" srcset="/passage/cs/digital/combinational_circuit/images/%E5%B8%A6%E6%A0%87%E5%BF%97%E4%BD%8D%E7%9A%84%E5%8A%A0%E6%B3%95%E5%99%A8_hu_716a11147ccf1d.png 800w, /passage/cs/digital/combinational_circuit/images/%E5%B8%A6%E6%A0%87%E5%BF%97%E4%BD%8D%E7%9A%84%E5%8A%A0%E6%B3%95%E5%99%A8.png 1234w" width="1234"></p>
+<h4 id="比较器">比较器
+</h4><p>比较器用于判断两个 $N$ 位二进制数 $A$ 和 $B$ 是否相等，或者一个比另一个大还是小。常见类型：</p>
+<ul>
+<li>相等比较器，产生一个输出，表示 $A$ 是否等于 $B$。</li>
+<li>数值比较器，产生一个或多个输出，表示 $A$ 和 $B$ 的关系。</li>
+</ul>
+<p><img alt="比较器" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=".images/比较器.png"></p>
+<h4 id="移位器">移位器
+</h4><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>类型</th>
+          <th>功能</th>
+          <th>举例</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>逻辑移位器</td>
+          <td>将数据向左（LSL）或向右（LSR）移动指定位数，空出的位置补0</td>
+          <td><code>00100 &gt;&gt; 2 = 00001</code> <br> <code>00100 &lt;&lt; 2 = 10000</code></td>
+      </tr>
+      <tr>
+          <td>算术移位器</td>
+          <td>算术左移（ASL）和LSL相同，算术右移（ASR）时使用原数据的最高位填充空位</td>
+          <td><code>10100 &gt;&gt; 2 = 11101</code> <br> <code>10100 &lt;&lt; 2 = 10000</code></td>
+      </tr>
+      <tr>
+          <td>循环移位器</td>
+          <td>循环移动数据，从一端移走位重新填充到另一端的空位上</td>
+          <td><code>10100 ROR(&gt;&gt;&gt;) 2 = 00101</code> <br> <code>10100 ROL(&lt;&lt;&lt;) 2 = 10010</code></td>
+      </tr>
+  </tbody>
+</table></div>
+<p>$N$ 位移位器可以用 $N$ 个 $N:1$ 复用器构成</p>
+<p><img alt="移位器" class="gallery-image" data-flex-basis="441px" data-flex-grow="183" height="552" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E7%A7%BB%E4%BD%8D%E5%99%A8.png" srcset="/passage/cs/digital/combinational_circuit/images/%E7%A7%BB%E4%BD%8D%E5%99%A8_hu_d9e568b68fe2d503.png 800w, /passage/cs/digital/combinational_circuit/images/%E7%A7%BB%E4%BD%8D%E5%99%A8.png 1015w" width="1015"></p>
+<h4 id="乘法器">乘法器
+</h4><p>无符号二进制数的乘法和十进制的乘法很相似，可通过移位和加法实现：</p>
+<p><img alt="二进制的乘法" class="gallery-image" data-flex-basis="446px" data-flex-grow="186" height="326" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%9A%84%E4%B9%98%E6%B3%95.png" width="607"></p>
+<p>两个 $N$ 位二进制数相乘，产生一个 $2N$ 位结果，其部分积要么是被乘数，要么全部是 $0$；$1$ 位二进制数乘法相当于与运算，所以可以使用与门电路产生部分积。</p>
+<p><img alt="乘法器" class="gallery-image" data-flex-basis="622px" data-flex-grow="259" height="468" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E4%B9%98%E6%B3%95%E5%99%A8.png" srcset="/passage/cs/digital/combinational_circuit/images/%E4%B9%98%E6%B3%95%E5%99%A8_hu_12b0c2b7b4e90f5b.png 800w, /passage/cs/digital/combinational_circuit/images/%E4%B9%98%E6%B3%95%E5%99%A8.png 1213w" width="1213"></p>
+<h4 id="算术逻辑单元">算术逻辑单元
+</h4><p>算术逻辑单元（Arithmetic and Logical Unit, ALU）将多种算术和逻辑运算组合到一个单元模块中。典型的ALU可以执行加法、减法、量值比较、逻辑运算等。ALU是大多数计算机的核心。</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>$F_{2:0}$</th>
+          <th>功能</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>$000$</td>
+          <td>$ A \ \&amp;\ B $</td>
+      </tr>
+      <tr>
+          <td>$001$</td>
+          <td>$A \ |\ B$</td>
+      </tr>
+      <tr>
+          <td>$010$</td>
+          <td>$A + B$</td>
+      </tr>
+      <tr>
+          <td>$011$</td>
+          <td>not used</td>
+      </tr>
+      <tr>
+          <td>$100$</td>
+          <td>$A \&amp; ~B$</td>
+      </tr>
+      <tr>
+          <td>$101$</td>
+          <td>$A \ |\ \sim B$</td>
+      </tr>
+      <tr>
+          <td>$110$</td>
+          <td>$A - B$</td>
+      </tr>
+      <tr>
+          <td>$111$</td>
+          <td>SLT</td>
+      </tr>
+  </tbody>
+</table></div>
+<h2 id="组合逻辑电路时序分析">组合逻辑电路时序分析
+</h2><p>在实际电路中，输出响应输入的改变而改变需要一定的时间。电路设计中最具有挑战性的问题是<strong>时序</strong>，也就是如何使电路运行得最快。</p>
+<h3 id="传播延迟和最小延迟">传播延迟和最小延迟
+</h3><p>传播延迟 $t_{pd}$：输入改变直到一个或多个输出改变为最终值所经历的最长时间延迟。</p>
+<p>最小延迟 $t_{cd}$：输入发生变化直到任何一个输出开始改变的最短时间。</p>
+<p><img alt="传播延迟和最小延迟" class="gallery-image" data-flex-basis="350px" data-flex-grow="146" height="545" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E4%BC%A0%E6%92%AD%E5%BB%B6%E8%BF%9F%E5%92%8C%E6%9C%80%E5%B0%8F%E5%BB%B6%E8%BF%9F.png" width="797"></p>
+<p>关键路径：信号传输最长，也是最慢的一条路径。</p>
+<p>最短路径：信号通过最快的一条路径。</p>
+<p><img alt="关键路径和最短路径" class="gallery-image" data-flex-basis="791px" data-flex-grow="329" height="401" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E5%85%B3%E9%94%AE%E8%B7%AF%E5%BE%84%E5%92%8C%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84.png" srcset="/passage/cs/digital/combinational_circuit/images/%E5%85%B3%E9%94%AE%E8%B7%AF%E5%BE%84%E5%92%8C%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84_hu_5d4c5997aad50e12.png 800w, /passage/cs/digital/combinational_circuit/images/%E5%85%B3%E9%94%AE%E8%B7%AF%E5%BE%84%E5%92%8C%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84.png 1323w" width="1323"></p>
+<h3 id="毛刺">毛刺
+</h3><p>毛刺指一个输入改变引起输出的多次变化，也称为“冒险”。</p>
+<p><img alt="毛刺的产生" class="gallery-image" data-flex-basis="744px" data-flex-grow="310" height="490" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E6%AF%9B%E5%88%BA%E7%9A%84%E4%BA%A7%E7%94%9F.png" srcset="/passage/cs/digital/combinational_circuit/images/%E6%AF%9B%E5%88%BA%E7%9A%84%E4%BA%A7%E7%94%9F_hu_79d583be326f6fd1.png 800w, /passage/cs/digital/combinational_circuit/images/%E6%AF%9B%E5%88%BA%E7%9A%84%E4%BA%A7%E7%94%9F.png 1520w" width="1520"></p>
+<p>当信号的变化在卡诺图中穿越2个主蕴含项的边缘时会出现“毛刺”，可通过在卡诺图中增加多于的蕴含项来盖住这些边缘以避免毛刺：</p>
+<p><img alt="消除毛刺" class="gallery-image" data-flex-basis="897px" data-flex-grow="374" height="351" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/combinational_circuit/images/%E6%B6%88%E9%99%A4%E6%AF%9B%E5%88%BA.png" srcset="/passage/cs/digital/combinational_circuit/images/%E6%B6%88%E9%99%A4%E6%AF%9B%E5%88%BA_hu_d7efa7eaa3c1e164.png 800w, /passage/cs/digital/combinational_circuit/images/%E6%B6%88%E9%99%A4%E6%AF%9B%E5%88%BA.png 1313w" width="1313"></p>
+<p>多个输入（几乎）同时变化也会产生毛刺，此时就无法通过增加硬件来避免。因此毛刺在大多数电路中都存在。</p>
 
 </section>
 
