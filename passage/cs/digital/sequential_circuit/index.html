@@ -349,6 +349,39 @@
     <li><a href="#锁存器与触发器">锁存器与触发器</a>
       <ol>
         <li><a href="#双稳态电路">双稳态电路</a></li>
+        <li><a href="#sr锁存器">SR锁存器</a></li>
+        <li><a href="#d锁存器">D锁存器</a></li>
+        <li><a href="#d触发器">D触发器</a>
+          <ol>
+            <li><a href="#主从式d触发器">主从式D触发器</a></li>
+            <li><a href="#带使能端的d触发器">带使能端的D触发器</a></li>
+            <li><a href="#带复位端的d触发器">带复位端的D触发器</a></li>
+            <li><a href="#带置位端的d触发器">带置位端的D触发器</a></li>
+          </ol>
+        </li>
+        <li><a href="#d寄存器">D寄存器</a></li>
+      </ol>
+    </li>
+    <li><a href="#有限状态机">有限状态机</a>
+      <ol>
+        <li><a href="#同步逻辑设计">同步逻辑设计</a></li>
+        <li><a href="#有限状态机设计">有限状态机设计</a></li>
+      </ol>
+    </li>
+    <li><a href="#时序逻辑电路的时序">时序逻辑电路的时序</a>
+      <ol>
+        <li><a href="#动态约束">动态约束</a>
+          <ol>
+            <li><a href="#输入时序约束">输入时序约束</a></li>
+            <li><a href="#输出时序约束">输出时序约束</a></li>
+          </ol>
+        </li>
+        <li><a href="#系统时序">系统时序</a>
+          <ol>
+            <li><a href="#建立时间约束">建立时间约束</a></li>
+            <li><a href="#保持时间约束">保持时间约束</a></li>
+          </ol>
+        </li>
       </ol>
     </li>
   </ol>
@@ -559,7 +592,7 @@
 
 
                     <time class="article-time--reading">
-                        阅读时长: 1 分钟
+                        阅读时长: 6 分钟
                     </time>
                 
             </div>
@@ -595,6 +628,39 @@
     <li><a href="#锁存器与触发器">锁存器与触发器</a>
       <ol>
         <li><a href="#双稳态电路">双稳态电路</a></li>
+        <li><a href="#sr锁存器">SR锁存器</a></li>
+        <li><a href="#d锁存器">D锁存器</a></li>
+        <li><a href="#d触发器">D触发器</a>
+          <ol>
+            <li><a href="#主从式d触发器">主从式D触发器</a></li>
+            <li><a href="#带使能端的d触发器">带使能端的D触发器</a></li>
+            <li><a href="#带复位端的d触发器">带复位端的D触发器</a></li>
+            <li><a href="#带置位端的d触发器">带置位端的D触发器</a></li>
+          </ol>
+        </li>
+        <li><a href="#d寄存器">D寄存器</a></li>
+      </ol>
+    </li>
+    <li><a href="#有限状态机">有限状态机</a>
+      <ol>
+        <li><a href="#同步逻辑设计">同步逻辑设计</a></li>
+        <li><a href="#有限状态机设计">有限状态机设计</a></li>
+      </ol>
+    </li>
+    <li><a href="#时序逻辑电路的时序">时序逻辑电路的时序</a>
+      <ol>
+        <li><a href="#动态约束">动态约束</a>
+          <ol>
+            <li><a href="#输入时序约束">输入时序约束</a></li>
+            <li><a href="#输出时序约束">输出时序约束</a></li>
+          </ol>
+        </li>
+        <li><a href="#系统时序">系统时序</a>
+          <ol>
+            <li><a href="#建立时间约束">建立时间约束</a></li>
+            <li><a href="#保持时间约束">保持时间约束</a></li>
+          </ol>
+        </li>
       </ol>
     </li>
   </ol>
@@ -640,6 +706,256 @@
 <li>有两个输出：$Q$ 和 $\overline{Q}$</li>
 <li>没有输入</li>
 </ul>
+<p><img alt="双稳态电路" class="gallery-image" data-flex-basis="406px" data-flex-grow="169" height="310" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E5%8F%8C%E7%A8%B3%E6%80%81%E7%94%B5%E8%B7%AF.png" width="525"></p>
+<p>考虑两种情况：</p>
+<ul>
+<li>$Q = 0$；则 $\overline{Q} = 1$，$Q = 0$</li>
+<li>$Q = 1$；则 $\overline{Q} = 0$，$Q = 1$</li>
+</ul>
+<p>因此：电路存在两种状态，用 $0$ 和 $1$ 表示，可以用这两种状态存储1比特二进制信息；但是电路中没有输入，无法控制电路状态的存储。</p>
+<h3 id="sr锁存器">SR锁存器
+</h3><p>SR锁存器：两个输入端（激励信号），两个输出端（状态）。</p>
+<p><img alt="SR锁存器" class="gallery-image" data-flex-basis="379px" data-flex-grow="158" height="488" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/SR%E9%94%81%E5%AD%98%E5%99%A8.png" width="772"></p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>状态</th>
+          <th>输入</th>
+          <th>输出</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>置位</td>
+          <td>$S=1, R=0$</td>
+          <td>$Q=1$ 且 $\overline{Q}=0$</td>
+      </tr>
+      <tr>
+          <td>复位</td>
+          <td>$S=0, R=1$</td>
+          <td>$Q=0$ 且 $\overline{Q}=1$</td>
+      </tr>
+      <tr>
+          <td>保持</td>
+          <td>$S=0, R=0$</td>
+          <td>$Q^{(n+1)} = Q^n$</td>
+      </tr>
+      <tr>
+          <td>禁止输入</td>
+          <td>$S=1, R=1$</td>
+          <td>结果不确定</td>
+      </tr>
+  </tbody>
+</table></div>
+<h3 id="d锁存器">D锁存器
+</h3><p>D锁存器包含两个输入端：$CLK$，$D$</p>
+<ul>
+<li>时钟输入 $CLK$：控制锁存器状态发生改变的时间</li>
+<li>数据输入 $D$：控制下一个状态的值</li>
+</ul>
+<p><img alt="D锁存器" class="gallery-image" data-flex-basis="298px" data-flex-grow="124" height="280" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/D%E9%94%81%E5%AD%98%E5%99%A8.png" width="348">
+<img alt="D锁存器的电路实现" class="gallery-image" data-flex-basis="377px" data-flex-grow="157" height="698" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/D%E9%94%81%E5%AD%98%E5%99%A8%E7%9A%84%E5%AE%9E%E7%8E%B0.png" srcset="/passage/cs/digital/sequential_circuit/images/D%E9%94%81%E5%AD%98%E5%99%A8%E7%9A%84%E5%AE%9E%E7%8E%B0_hu_413f10ce41b1afd5.png 800w, /passage/cs/digital/sequential_circuit/images/D%E9%94%81%E5%AD%98%E5%99%A8%E7%9A%84%E5%AE%9E%E7%8E%B0.png 1097w" width="1097"></p>
+<p>功能:</p>
+<ul>
+<li>当 $CLK=1$ 时，$Q^n=D$，$Q$ 跟随 $D$ 进行变化，D锁存器是透明的</li>
+<li>当 $CLK=0$ 时，$Q^{(n+1)}=Q^n$，$Q$ 保持原先的状态，D锁存器是不透明的</li>
+</ul>
+<p>避免了SR锁存器中 $S$ 和 $R$ 信号同时有效而造成的奇怪情况。</p>
+<h3 id="d触发器">D触发器
+</h3><p>D触发器：包含两个输入端：$CLK$，$D$</p>
+<p><img alt="D触发器" class="gallery-image" data-flex-basis="448px" data-flex-grow="187" height="317" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/D%E8%A7%A6%E5%8F%91%E5%99%A8.png" width="593"></p>
+<p>功能：在 $CLK$ 的上升沿对 $D$ 进行采样</p>
+<ul>
+<li>当 $CLK$ 的信号从 $0$ 到 $1$ 的瞬间，$Q$ 被修改为当前时刻 $D$ 的值</li>
+<li>在其他时刻，$Q$ 处于保持状态</li>
+<li>$Q$ 的值只会在 $CLK$ 上升沿的时刻发生改变</li>
+</ul>
+<p>这种工作模式被称为边沿触发（边沿敏感）。</p>
+<h4 id="主从式d触发器">主从式D触发器
+</h4><p>由两个顺序连接的 $D$ 锁存器构成，并由一组相反的时钟信号控制。</p>
+<ul>
+<li>当 $CLK=0$ 时，主锁存器 $L1$ 是透明的，从锁存器 $L2$ 是不透明的。主锁存器的状态（$N1$）跟随 $D$ 变化。</li>
+<li>当 $CLK=1$ 时，主锁存器 $L1$ 是不透明的，从锁存器 $L2$ 是透明的，从锁存器的状态跟随 $N1$ 变化，因此在时钟的上升沿时刻（$CLK$ 从 $0$ 到 $1$）$Q$ 被赋值为 $D$</li>
+</ul>
+<p><img alt="主从式D触发器" class="gallery-image" data-flex-basis="293px" data-flex-grow="122" height="439" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E4%B8%BB%E4%BB%8E%E5%BC%8FD%E8%A7%A6%E5%8F%91%E5%99%A8.png" width="536"></p>
+<h4 id="带使能端的d触发器">带使能端的D触发器
+</h4><p>三个输入端：$CLK$，$D$，$EN$。$EN$ 为使能端（用来控制 $D$ 是否能被触发器存储）</p>
+<p><img alt="带使能端的D触发器" class="gallery-image" data-flex-basis="252px" data-flex-grow="105" height="259" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E5%B8%A6%E4%BD%BF%E8%83%BD%E7%AB%AF%E7%9A%84D%E8%A7%A6%E5%8F%91%E5%99%A8.png" width="273">
+<img alt="带使能端的D触发器的实现" class="gallery-image" data-flex-basis="607px" data-flex-grow="253" height="360" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E5%B8%A6%E4%BD%BF%E8%83%BD%E7%AB%AF%E7%9A%84D%E8%A7%A6%E5%8F%91%E5%99%A8%E7%9A%84%E5%AE%9E%E7%8E%B0.png" srcset="/passage/cs/digital/sequential_circuit/images/%E5%B8%A6%E4%BD%BF%E8%83%BD%E7%AB%AF%E7%9A%84D%E8%A7%A6%E5%8F%91%E5%99%A8%E7%9A%84%E5%AE%9E%E7%8E%B0_hu_f0e12e583419b837.png 800w, /passage/cs/digital/sequential_circuit/images/%E5%B8%A6%E4%BD%BF%E8%83%BD%E7%AB%AF%E7%9A%84D%E8%A7%A6%E5%8F%91%E5%99%A8%E7%9A%84%E5%AE%9E%E7%8E%B0.png 911w" width="911"></p>
+<p>功能（$EN$ 信号高电平有效）</p>
+<ul>
+<li>$EN=1$：在时钟上升沿时，$Q$ 被更新为当前时刻的 $D$ 值</li>
+<li>$EN=0$：触发器处于保持状态。</li>
+</ul>
+<h4 id="带复位端的d触发器">带复位端的D触发器
+</h4><p>三个输入端：$CLK$，$D$，$Reset$</p>
+<p><img alt="带复位端的D触发器" class="gallery-image" data-flex-basis="459px" data-flex-grow="191" height="286" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E5%B8%A6%E5%A4%8D%E4%BD%8D%E7%AB%AF%E7%9A%84D%E8%A7%A6%E5%8F%91%E5%99%A8.png" width="548">
+<img alt="带复位端的D触发器的实现" class="gallery-image" data-flex-basis="545px" data-flex-grow="227" height="275" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E5%B8%A6%E5%A4%8D%E4%BD%8D%E7%AB%AF%E7%9A%84D%E8%A7%A6%E5%8F%91%E5%99%A8%E7%9A%84%E5%AE%9E%E7%8E%B0.png" width="625"></p>
+<p>功能（$Reset$ 信号高电平有效）</p>
+<ul>
+<li>$Reset = 1$：$Q$ 被强制设置为 $0$</li>
+<li>$Reset = 0$：触发器正常工作</li>
+</ul>
+<h4 id="带置位端的d触发器">带置位端的D触发器
+</h4><p>三个输入端：$CLK$，$D$，$Set$</p>
+<p><img alt="带置位端的D触发器" class="gallery-image" data-flex-basis="428px" data-flex-grow="178" height="311" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E5%B8%A6%E7%BD%AE%E4%BD%8D%E7%AB%AF%E7%9A%84D%E8%A7%A6%E5%8F%91%E5%99%A8.png" width="555"></p>
+<p>功能（$Set$ 信号高电平有效）</p>
+<ul>
+<li>$Set = 1$：$Q$ 被强制设置为 $1$</li>
+<li>$Set = 0$：触发器正常工作</li>
+</ul>
+<h3 id="d寄存器">D寄存器
+</h3><p>一个 $N$ 位寄存器由一个共享的 $CLK$ 输入和 $N$ 个D触发器组成，寄存器的所有位同时被更新，它是大多数时序电路中的关键组件。</p>
+<p><img alt="D寄存器" class="gallery-image" data-flex-basis="262px" data-flex-grow="109" height="716" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/D%E5%AF%84%E5%AD%98%E5%99%A8.png" width="784"></p>
+<h2 id="有限状态机">有限状态机
+</h2><p>一个时序电路包含一组有限的离散状态 $\{S_0, S_1, S_2, \cdots, S_{k−1}\}$。</p>
+<h3 id="同步逻辑设计">同步逻辑设计
+</h3><p>同步时序电路有一个时钟输入，它的上升沿表示电路状态转变发生的时间</p>
+<ul>
+<li>当前状态（现态）：当前系统的状态</li>
+<li>下一个状态（次态）：下一个时钟沿后系统将进入的状态</li>
+</ul>
+<p>规范：</p>
+<ul>
+<li>功能规范：描述当前状态和输入的各种组合所对应的下一个状态和输出</li>
+<li>时序规范：建立时间、保持时间</li>
+</ul>
+<p>组成规则：</p>
+<ul>
+<li>电路中的模块或者是寄存器或者是组合逻辑电路</li>
+<li>模块中至少包含一个寄存器</li>
+<li>所有的寄存器都共用同一个时钟信号源（注意是同源时钟， 不一定是同一个时钟）</li>
+<li>电路的每个环路中至少包含一个寄存器</li>
+</ul>
+<p>两类常见的同步时序逻辑电路</p>
+<ul>
+<li>有限状态机（Finite State Machie，FSM）：带有反馈回路</li>
+<li>流水线：不带有反馈回路</li>
+</ul>
+<blockquote class="alert alert-note">
+        <div class="alert-header">
+            <span class="alert-icon">📝</span>
+            <span class="alert-title">备注</span>
+        </div>
+        <div class="alert-body">
+            <p>一个D触发器是一个最简单的同步时序电路。它包含：</p>
+<ul>
+<li>1个输入 $D$</li>
+<li>1个时钟 $CLK$</li>
+<li>1个输出 $Q$</li>
+<li>2个状态 $\{0, 1\}$</li>
+</ul>
+<p>D触发器的功能规范：下一个状态是 $D$，输出 $Q$ 是当前状态</p>
+<p><img alt="同步时序电路示例" class="gallery-image" data-flex-basis="314px" data-flex-grow="131" height="463" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E5%90%8C%E6%AD%A5%E6%97%B6%E5%BA%8F%E7%94%B5%E8%B7%AF%E7%A4%BA%E4%BE%8B.png" width="607"></p>
+        </div>
+    </blockquote>
+<h3 id="有限状态机设计">有限状态机设计
+</h3><p>一个有限状态机由以下模块构成：</p>
+<ul>
+<li>状态寄存器：存储当前时刻的状态，状态在下一个有效时钟沿发生改变</li>
+<li>组合逻辑：计算下一个状态（次态）和电路的输出</li>
+</ul>
+<p>次态由现态和当前输入共同决定。</p>
+<p>根据输出逻辑的不同，可以将有限状态机分为两类</p>
+<ul>
+<li>Moore型：输出仅由当前时刻状态所决定。</li>
+<li>Mealy型：输出由当前时刻状态和输入共同决定。</li>
+</ul>
+<h2 id="时序逻辑电路的时序">时序逻辑电路的时序
+</h2><h3 id="动态约束">动态约束
+</h3><p>当D触发器在时钟的有效边沿（上升沿/下降沿）对输入 $D$ 采样，并赋值给 $Q$ 的时刻，$D$ 必须处在一个稳定的状态（$0$ 或 $1$）。如果在采样时刻，$D$ 未处于稳定的状态，则会产生亚稳态。</p>
+
+    <blockquote>
+        <p>这个过程如同照相一样，只有当被拍摄的物体静止不动时才能获得清晰的图像。</p>
+
+    </blockquote>
+<h4 id="输入时序约束">输入时序约束
+</h4><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>约束</th>
+          <th>符号</th>
+          <th>描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>建立时间</td>
+          <td>$t_{\text{setup}}$</td>
+          <td>在时钟有效边沿到来前输入信号所需要的稳定时间</td>
+      </tr>
+      <tr>
+          <td>保持时间</td>
+          <td>$t_{\text{hold}}$</td>
+          <td>在时钟有效边沿到来后输入信号所保持稳定时间</td>
+      </tr>
+      <tr>
+          <td>孔径时间</td>
+          <td>$t_a$</td>
+          <td>在时钟边沿附近输入信号需要保持稳定的总时间</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>容易得知，</p>
+$$t_a = t_{\text{setup}} + t_{\text{hold}}$$<p><img alt="输入时序约束" class="gallery-image" data-flex-basis="335px" data-flex-grow="139" height="475" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E8%BE%93%E5%85%A5%E6%97%B6%E5%BA%8F%E7%BA%A6%E6%9D%9F.png" width="664"></p>
+<p>同步时序电路中，输入必须在时钟有效边沿附近的孔径时间内保持稳定，即：</p>
+<ul>
+<li>在时钟有效边沿到达前，至少稳定 $t_{\text{setup}}$</li>
+<li>在时钟有效边沿到达后，至少稳定 $t_{\text{hold}}$</li>
+</ul>
+<p><img alt="动态约束" class="gallery-image" data-flex-basis="393px" data-flex-grow="164" height="534" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E5%8A%A8%E6%80%81%E7%BA%A6%E6%9D%9F.png" srcset="/passage/cs/digital/sequential_circuit/images/%E5%8A%A8%E6%80%81%E7%BA%A6%E6%9D%9F_hu_7cf737595df907a0.png 800w, /passage/cs/digital/sequential_circuit/images/%E5%8A%A8%E6%80%81%E7%BA%A6%E6%9D%9F.png 876w" width="876"></p>
+<h4 id="输出时序约束">输出时序约束
+</h4><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>约束</th>
+          <th>符号</th>
+          <th>描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>传播延迟</td>
+          <td>$t_{\text{pcq}}$</td>
+          <td>时钟有效边沿到达后到 $Q$ 最终稳定所需的最长时间</td>
+      </tr>
+      <tr>
+          <td>最小延迟</td>
+          <td>$t_{\text{ccq}}$</td>
+          <td>时钟有效变沿到达后到 $Q$ 开始改变所需的最短时间</td>
+      </tr>
+  </tbody>
+</table></div>
+<p><img alt="输出时序约束" class="gallery-image" data-flex-basis="484px" data-flex-grow="201" height="479" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E8%BE%93%E5%87%BA%E6%97%B6%E5%BA%8F%E7%BA%A6%E6%9D%9F.png" srcset="/passage/cs/digital/sequential_circuit/images/%E8%BE%93%E5%87%BA%E6%97%B6%E5%BA%8F%E7%BA%A6%E6%9D%9F_hu_96e0550e4f6e95a7.png 800w, /passage/cs/digital/sequential_circuit/images/%E8%BE%93%E5%87%BA%E6%97%B6%E5%BA%8F%E7%BA%A6%E6%9D%9F.png 967w" width="967"></p>
+<h3 id="系统时序">系统时序
+</h3><p>时钟周期 $T_c$ 是两个时钟上升沿（下降沿）之间的间隔，相应的 $\displaystyle f_c = \frac{1}{T_c}$ 表示时钟频率。</p>
+<p>提高时钟频率可以增加数字系统在单位时间内完成的工作量，但频率不能无限制的增加。两个寄存器间的延迟具有最小和最大延迟，这些延迟由其中的电路元件的延迟所决定。</p>
+<h4 id="建立时间约束">建立时间约束
+</h4><p>建立时间约束由路径 $R_1$ 至 $R_2$ 间的最大延迟所决定，包括：</p>
+<ul>
+<li>寄存器的传播延迟 $t_{\text{pcq}}$</li>
+<li>组合逻辑电路的传播延迟 $t_{\text{pd}}$</li>
+</ul>
+<p>需要满足的约束为；寄存器 $R_2$ 的输入信号必须在下一个时钟上升沿的 $t_{\text{setup}}$ 时间前稳定。由此可得两个不等式：
+</p>
+$$\begin{align*} T_c & \geqslant t_{\text{pcq}} + t_{\text{pd}} + t_{\text{setup}} \\ t_{\text{pd}} & \leqslant T_c - (t_{\text{pd}} + t_{\text{setup}}) \end{align*}$$<p>上式被称为建立时间约束或最大延迟约束，它限制了通过组合逻辑的最大延迟。</p>
+<p><img alt="建立时间约束" class="gallery-image" data-flex-basis="429px" data-flex-grow="179" height="470" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E5%BB%BA%E7%AB%8B%E6%97%B6%E9%97%B4%E7%BA%A6%E6%9D%9F.png" srcset="/passage/cs/digital/sequential_circuit/images/%E5%BB%BA%E7%AB%8B%E6%97%B6%E9%97%B4%E7%BA%A6%E6%9D%9F_hu_723c9cbfe93d6dd2.png 800w, /passage/cs/digital/sequential_circuit/images/%E5%BB%BA%E7%AB%8B%E6%97%B6%E9%97%B4%E7%BA%A6%E6%9D%9F.png 842w" width="842"></p>
+<h4 id="保持时间约束">保持时间约束
+</h4><p>保持时间约束由路径 $R_1$ 至 $R_2$ 间的最短延迟所决定，包括：</p>
+<ul>
+<li>寄存器的最小延迟 $t_{\text{ccq}}$</li>
+<li>组合逻辑电路的最小延迟 $t_{\text{cd}}$</li>
+</ul>
+<p>需要满足的约束为；寄存器 $R_2$ 的输入信号必须在时钟上升沿后至少稳定 $t_{\text{hold}}$ 时间。由此可得两个不等式：
+</p>
+$$\begin{align*} t_{\text{hold}} & \leqslant t_{\text{ccq}} + t_{\text{cd}} \\ t_{\text{cd}} & \geqslant t_{\text{hold}} - t_{\text{ccq}} \end{align*}$$<p>上式被称为保持时间约束或最小延迟约束，限制了通过组合逻辑的最小延迟。</p>
+<p><img alt="保持时间约束" class="gallery-image" data-flex-basis="440px" data-flex-grow="183" height="470" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/sequential_circuit/images/%E4%BF%9D%E6%8C%81%E6%97%B6%E9%97%B4%E7%BA%A6%E6%9D%9F.png" srcset="/passage/cs/digital/sequential_circuit/images/%E4%BF%9D%E6%8C%81%E6%97%B6%E9%97%B4%E7%BA%A6%E6%9D%9F_hu_3971ecdfed105c8e.png 800w, /passage/cs/digital/sequential_circuit/images/%E4%BF%9D%E6%8C%81%E6%97%B6%E9%97%B4%E7%BA%A6%E6%9D%9F.png 862w" width="862"></p>
+
+    <blockquote>
+        <p>在实际应用中，经常将触发器设计成 $t_{\text{hold}} = 0$，以保证保持时间约束在各种情况下都可以满足。</p>
+<p>保持时间约束又非常重要。与建立时间约束不同，不能通过调整时钟周期来改正。因此一旦违反保持时间约束会产生非常严重的后果，一旦违反则必须重新设计电路。</p>
+
+    </blockquote>
 
 </section>
 
