@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="搜索求解策略">
+<title>人工智能基础</title>
+
+
+<link rel="canonical" href="https://rd806.github.io/passage/cs/ai_basic/searching/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+
+
+<link rel="stylesheet" href="/scss/style.min.67c627cd73f6e1901e9e015254fa12819d138e93c4dbde906603159bd5c756fe.css"><meta property='og:title' content="人工智能基础">
+<meta property='og:description' content="搜索求解策略">
+<meta property='og:url' content='https://rd806.github.io/passage/cs/ai_basic/searching/'>
+<meta property='og:site_name' content='RunicDolphin806'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-12-17T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-17T00:00:00&#43;00:00'/>
+<meta name="twitter:title" content="人工智能基础">
+<meta name="twitter:description" content="搜索求解策略">
+    <link rel="shortcut icon" href="/img/RunicDolphin806.png" />
+<style>
+     
+    @media print {
+         
+        body {
+            width: 100%;
+            max-width: 1200px;  
+            margin: 0 auto;
+        }
+
+         
+        .menu, .footer, .sidebar.right-sidebar {
+            display: none !important;
+        }
+
+         
+        .main-container {
+            display: block !important;
+            width: 100% !important;
+        }
+    }
+</style>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/RunicDolphin806.png" 
+                        width="1080"
+                        height="1080"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+                    <span class="emoji">🤔</span>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">RunicDolphin806</a></h1>
+            <h2 class="site-description">技术备忘录</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://space.bilibili.com/1102225810'
+                        
+                        title="bilibili"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-bilibili"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 10a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-6z" /><path d="M8 3l2 3" /><path d="M16 3l-2 3" /><path d="M9 13v-2" /><path d="M15 11v2" /></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/rd806'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://rd806.github.io/index.xml'
+                        
+                        title="rss"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/about/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>链接</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/exercises/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-text-scan-2"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 8v-2a2 2 0 0 1 2 -2h2" /><path d="M4 16v2a2 2 0 0 0 2 2h2" /><path d="M16 4h2a2 2 0 0 1 2 2v2" /><path d="M16 20h2a2 2 0 0 0 2 -2v-2" /><path d="M8 12h8" /><path d="M8 9h6" /><path d="M8 15h4" /></svg>
+                
+                <span>壹题</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/passage/cs/ai_basic/searching/" selected>简体中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    
+    <button id="toggle-toc" class="mobile-only">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list-letters"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M11 6h9" /><path d="M11 12h9" /><path d="M11 18h9" /><path d="M4 10v-4.5a1.5 1.5 0 0 1 3 0v4.5" /><path d="M4 8h3" /><path d="M4 20h1.5a1.5 1.5 0 0 0 0 -3h-1.5h1.5a1.5 1.5 0 0 0 0 -3h-1.5v6" /></svg>
+    </button>
+
+    <section class="widget archives" id="toc-container">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#搜索的概念">搜索的概念</a>
+      <ol>
+        <li><a href="#主要过程">主要过程</a></li>
+        <li><a href="#搜索策略">搜索策略</a></li>
+      </ol>
+    </li>
+    <li><a href="#状态空间的搜索策略">状态空间的搜索策略</a>
+      <ol>
+        <li><a href="#状态空间表示法">状态空间表示法</a></li>
+        <li><a href="#状态空间的图描述">状态空间的图描述</a></li>
+      </ol>
+    </li>
+    <li><a href="#盲目的图搜索策略">盲目的图搜索策略</a>
+      <ol>
+        <li><a href="#带回溯的搜索">带回溯的搜索</a></li>
+        <li><a href="#广度优先搜索">广度优先搜索</a></li>
+        <li><a href="#深度优先搜索">深度优先搜索</a></li>
+      </ol>
+    </li>
+    <li><a href="#启发式图搜索策略">启发式图搜索策略</a>
+      <ol>
+        <li><a href="#基本概念">基本概念</a>
+          <ol>
+            <li><a href="#启发式策略">启发式策略</a></li>
+            <li><a href="#启发信息">启发信息</a></li>
+            <li><a href="#估价函数">估价函数</a></li>
+          </ol>
+        </li>
+        <li><a href="#a搜索算法">A搜索算法</a></li>
+        <li><a href="#a搜索算法-1">A*搜索算法</a>
+          <ol>
+            <li><a href="#可采纳性">可采纳性</a></li>
+            <li><a href="#单调性">单调性</a></li>
+            <li><a href="#信息性">信息性</a></li>
+          </ol>
+        </li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+
+<style>
+    .container {
+        .right-sidebar {
+             
+            display: flex;
+        }
+    }
+
+     
+    .mobile-only {
+        display: none !important;
+    }
+
+    #toc-container {
+         
+         
+        position: fixed;
+         
+        bottom: 21%;
+         
+        right: 60px;
+         
+        background-color: var(--card-background);
+         
+        padding: 10px;
+         
+        border: 1px solid #96979a50;
+        border-radius: var(--card-border-radius);
+         
+        box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px, rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+         
+        z-index: 9998 !important;
+         
+        max-height: 75vh;
+        overflow-y: auto;
+         
+        width: auto;
+        max-width: 290px;
+    }
+
+    #toggle-toc {
+        position: fixed;
+        bottom: 22%;
+        right: 20px;
+        padding: 10px 10px;
+        z-index: 9998 !important;
+        border: 1px solid #96979a50;
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        background-color: #00640010;
+        color: var(--card-text-color-main);
+         
+        display: none;       
+        margin-bottom: -20px;
+        cursor: pointer;
+    }
+
+    #toggle-toc svg {
+         
+        pointer-events: none;
+    }
+
+    @media screen and (max-width: 768px) {
+        .mobile-only {
+            display: block !important;  
+        }
+
+        #toc-container {
+            display: none;  
+        }
+
+        #toggle-toc {
+            display: block;  
+            bottom: 100px;  
+        }
+    }
+
+     
+    @media screen and (min-width: 769px) {
+        #toc-container {
+            display: block !important;  
+            position: static;  
+            border: none;  
+            box-shadow: none;  
+            max-height: none;  
+            overflow-y: visible;  
+            margin-top: 20px;  
+            right: auto;  
+            bottom: auto;  
+            width: auto;  
+            max-width: 100%;  
+            background-color: transparent;  
+            padding: 0;  
+        }
+        #toggle-toc {
+            display: none !important;  
+        }
+    }
+</style>
+
+<script>
+    var toggleButton = document.getElementById('toggle-toc');
+    var tocContainer = document.getElementById('toc-container');
+
+    
+    toggleButton.addEventListener('click', function() {
+        if (tocContainer.style.display === 'none' || tocContainer.style.display === '') {
+            tocContainer.style.display = 'block';
+        } else {
+            tocContainer.style.display = 'none';
+        }
+    });
+
+    
+    toggleButton.addEventListener('mouseover', function() {
+        
+            tocContainer.style.display = 'block';
+        
+    });
+
+    
+    document.addEventListener('click', function(event) {
+        if (window.innerWidth <= 768) { 
+            
+            if (!tocContainer.contains(event.target) && event.target !== toggleButton) {
+                
+                tocContainer.style.display = 'none';
+            }
+        }
+    });
+</script>
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    
+     
+    
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/exam/" style="background-color: #2a9d8f; color: #fff;">
+                期末速通
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/passage/cs/ai_basic/searching/">人工智能基础</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            搜索求解策略
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-17T00:00:00Z'>2026年12月17日星期四</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 7 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#搜索的概念">搜索的概念</a>
+      <ol>
+        <li><a href="#主要过程">主要过程</a></li>
+        <li><a href="#搜索策略">搜索策略</a></li>
+      </ol>
+    </li>
+    <li><a href="#状态空间的搜索策略">状态空间的搜索策略</a>
+      <ol>
+        <li><a href="#状态空间表示法">状态空间表示法</a></li>
+        <li><a href="#状态空间的图描述">状态空间的图描述</a></li>
+      </ol>
+    </li>
+    <li><a href="#盲目的图搜索策略">盲目的图搜索策略</a>
+      <ol>
+        <li><a href="#带回溯的搜索">带回溯的搜索</a></li>
+        <li><a href="#广度优先搜索">广度优先搜索</a></li>
+        <li><a href="#深度优先搜索">深度优先搜索</a></li>
+      </ol>
+    </li>
+    <li><a href="#启发式图搜索策略">启发式图搜索策略</a>
+      <ol>
+        <li><a href="#基本概念">基本概念</a>
+          <ol>
+            <li><a href="#启发式策略">启发式策略</a></li>
+            <li><a href="#启发信息">启发信息</a></li>
+            <li><a href="#估价函数">估价函数</a></li>
+          </ol>
+        </li>
+        <li><a href="#a搜索算法">A搜索算法</a></li>
+        <li><a href="#a搜索算法-1">A*搜索算法</a>
+          <ol>
+            <li><a href="#可采纳性">可采纳性</a></li>
+            <li><a href="#单调性">单调性</a></li>
+            <li><a href="#信息性">信息性</a></li>
+          </ol>
+        </li>
+      </ol>
+    </li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>求解一个问题涉及到两个方面：一是该问题的表示，如果一个问题找不到一个合适的表示方法，就谈不上对它求解。另一方面则是选择一种相对合适的求解方法. 由于绝大多数需要人工智能方法求解的问题缺乏直接求解的方法，因此，搜索为一种求解问题的一般方法。</p>
+<h2 id="搜索的概念">搜索的概念
+</h2><p>搜索中需要解决的基本问题：</p>
+<ul>
+<li>是否一定能找到一个解。</li>
+<li>找到的解是否是最佳解。</li>
+<li>时间与空间复杂性如何。</li>
+<li>是否终止运行或是否会陷入一个死循环。</li>
+</ul>
+<h3 id="主要过程">主要过程
+</h3><ol>
+<li>从初始或目的状态出发，并将它作为当前状态。</li>
+<li>扫描操作算子集，将适用当前状态的一些操作算子作用于当前状态而得到新的状态，并建立指向其父结点的指针。</li>
+<li>检查所生成的新状态是否满足结束状态，如果满足，则得到问题的一个解，并可沿着有关指针从结束状态反向到达开始状态，给出一解答路径；否则，将新状态作为当前状态，返回第2步再进行搜索。</li>
+</ol>
+<h3 id="搜索策略">搜索策略
+</h3><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>搜索方向</th>
+          <th>定义</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>数据驱动</td>
+          <td>从初始状态出发的正向搜索，即从问题给出的条件出发</td>
+      </tr>
+      <tr>
+          <td>目的驱动</td>
+          <td>从目的状态出发的逆向搜索，即从想达到的目的入手，看哪些操作算子能产生该目的以及应用这些操作算子产生目的时需要哪些条件</td>
+      </tr>
+      <tr>
+          <td>双向搜索</td>
+          <td>从开始状态出发作正向搜索，同时又从目的状态出发作逆向搜索，直到两条路径在中间的某处汇合为止</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>盲目搜索与启发式搜索：</p>
+<ul>
+<li>盲目搜索：在不具有对特定问题的任何有关信息的条件下，按固定的步骤（依次或随机调用操作算子）进行的搜索。</li>
+<li>启发式搜索：考虑特定问题领域可应用的知识，动态地确定调用操作算子的步骤，优先选择较适合的操作算子，尽量减少不必要的搜索，以求尽快地到达结束状态。</li>
+</ul>
+<h2 id="状态空间的搜索策略">状态空间的搜索策略
+</h2><h3 id="状态空间表示法">状态空间表示法
+</h3><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>概念</th>
+          <th>内容</th>
+          <th>表示</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>状态</td>
+          <td>表示系统状态、事实等叙述型知识的一组变量或数组</td>
+          <td>$Q = [q_1, q_2, \cdots, q_n]^T$</td>
+      </tr>
+      <tr>
+          <td>操作</td>
+          <td>表示引起状态变化的过程型知识的一组关系或函数</td>
+          <td>$F = \{f_1, f_2, \cdots, f_n\}$</td>
+      </tr>
+      <tr>
+          <td>状态空间</td>
+          <td>利用状态变量和操作符号，表示系统或问题的有关知识的符号体系的一个四元组</td>
+          <td>$(S, O, S_0, G)$</td>
+      </tr>
+      <tr>
+          <td>求解路径</td>
+          <td>从 $S_0$ 节点到 $G$ 节点的路径</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>状态空间解</td>
+          <td>一个有限的操作算子序列</td>
+          <td>$S_0 \xrightarrow{O_1} S_1 \xrightarrow{O_2} S_2 \xrightarrow{O_3} \cdots \xrightarrow{O_k} G$</td>
+      </tr>
+  </tbody>
+</table></div>
+<h3 id="状态空间的图描述">状态空间的图描述
+</h3><p><img alt="状态空间的图描述" class="gallery-image" data-flex-basis="403px" data-flex-grow="168" height="876" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/searching/images/%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4%E7%9A%84%E5%9B%BE%E6%8F%8F%E8%BF%B0.png" srcset="/passage/cs/ai_basic/searching/images/%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4%E7%9A%84%E5%9B%BE%E6%8F%8F%E8%BF%B0_hu_bb2d2adaff79b8d3.png 800w, /passage/cs/ai_basic/searching/images/%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4%E7%9A%84%E5%9B%BE%E6%8F%8F%E8%BF%B0.png 1473w" width="1473"></p>
+<h2 id="盲目的图搜索策略">盲目的图搜索策略
+</h2><h3 id="带回溯的搜索">带回溯的搜索
+</h3><p>从初始状态出发，不停地、试探性地寻找路径，直到它到达目的或“不可解点”（“死胡同”）为止。</p>
+<p>若它遇到不可解节点就回溯到路径中最近的父节点上，查看该节点是否还有其他的子结点未被扩展。若有，则沿这些子节点继续搜索；如果找到目标，就成功退出搜索，返回解题路径。</p>
+<p>回溯搜索的算法</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>数据结构</th>
+          <th>作用</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>PS表</td>
+          <td>（path states）保存当前搜索路径上的状态。如果找到了目的，PS就是解路径上的状态有序集</td>
+      </tr>
+      <tr>
+          <td>NPS表</td>
+          <td>（new path states）新的路径状态表。它包含了等待搜索的状态，其后继状态还未被搜索到，即未被生成扩展</td>
+      </tr>
+      <tr>
+          <td>NSS表</td>
+          <td>（no solvable states）不可解状态集，列出了找不到解题路径的状态。如果在搜索中扩展出的状态是它的元素，则可立即将之排除，不必沿该状态继续搜索</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>回溯思想：</p>
+<ul>
+<li>用NPS表使算法能回溯到其中任一状态。</li>
+<li>用一张NSS表来避免算法重新搜索无解的路径。</li>
+<li>在PS表中记录当前搜索路径的状态，当满足目的时可以将它作为结果返回。</li>
+<li>为避免陷入死循环必须对新生成的子状态进行检查，看它是否在该三张表中。</li>
+</ul>
+<h3 id="广度优先搜索">广度优先搜索
+</h3><p>以接近起始节点的程度（深度）为依据，进行逐层扩展的节点搜索方法。特点：</p>
+<ul>
+<li>每次选择深度最浅的节点首先扩展，搜索是逐层进行的；</li>
+<li>它是一种高价搜索，但若有解存在，则必能找到它。</li>
+</ul>
+<p>广度优先搜索的表：</p>
+<ul>
+<li>open表（NPS表）：已经生成出来但其子状态未被搜索的状态。</li>
+<li>closed表（PS表和NSS表的合并）：记录了已被生成扩展过的状态。</li>
+</ul>
+<h3 id="深度优先搜索">深度优先搜索
+</h3><p>首先扩展最新产生的节点，深度相等的节点按生成次序的盲目搜索。特点：</p>
+<ul>
+<li>扩展最深的节点的结果使得搜索沿着状态空间某条单一的路径从起始节点向下进行下去</li>
+<li>仅当搜索到达一个没有后继的状态时，才考虑另一条替代的路径。</li>
+</ul>
+<p>算法：</p>
+<ul>
+<li>防止搜索过程沿着无益的路径扩展下去，往往给出一个节点扩展的最大深度；</li>
+<li>与广度优先搜索算法最根本的不同：将扩展的后继节点放在OPEN表的前端。</li>
+<li>深度优先搜索算法的OPEN表是后进先出。</li>
+</ul>
+<p>深度优先搜索并不能保证第一次搜索到的某个状态时的路径是到这个状态的最短路径。</p>
+<p>对任何状态而言，以后的搜索有可能找到另一条通向它的路径。如果路径的长度对解题很关键的话，当算法多次搜索到同一个状态时，它应该保留最短路径。</p>
+<h2 id="启发式图搜索策略">启发式图搜索策略
+</h2><h3 id="基本概念">基本概念
+</h3><h4 id="启发式策略">启发式策略
+</h4><p>启发式图搜索策略（利用启发信息的搜索方法）的特点：重排OPEN表，选择最有希望的节点加以扩展。</p>
+<p>运用启发式策略的两种基本情况：</p>
+<ul>
+<li>一个问题由于存在问题陈述和数据获取的模糊性，可能会使它没有一个确定的解。</li>
+<li>虽然一个问题可能有确定解，但是其状态空间特别大，搜索中生成扩展的状态数会随着搜索的深度呈指数级增长。</li>
+</ul>
+<h4 id="启发信息">启发信息
+</h4><p>在具体求解中，能够利用与该问题有关的信息来简化搜索过程，称此类信息为启发信息。利用启发信息的搜索过程就是启发式搜索。</p>
+<p>求解问题中能利用的大多是非完备的启发信息：</p>
+<ul>
+<li>求解问题系统不可能知道与实际问题有关的全部信息，因而无法知道该问题的全部状态空间，也不可能用一套算法来求解所有的问题。</li>
+<li>有些问题在理论上虽然存在着求解算法，但是在工程实践中，这些算法不是效率太低，就是根本无法实现。</li>
+</ul>
+<p>启发信息的分类</p>
+<ul>
+<li>按运用的方法分类：
+<ul>
+<li>陈述性启发信息：用于更准确、更精炼地描述状态</li>
+<li>过程性启发信息：用于构造操作算子</li>
+<li>控制性启发信息：表示控制策略的知识</li>
+</ul>
+</li>
+<li>按作用分类：
+<ul>
+<li>用于扩展节点的选择，即用于决定应先扩展哪一个节点，以免盲目扩展。</li>
+<li>用于生成节点的选择，即用于决定要生成哪些后继节点，以免盲目生成过多无用的节点。</li>
+<li>用于删除节点的选择，即用于决定删除哪些无用节点，以免造成进一步的时空浪费。</li>
+</ul>
+</li>
+</ul>
+<h4 id="估价函数">估价函数
+</h4><p>估价函数是估算节点“希望”程度的量度。</p>
+<p>估价函数值 $f(n)$：从初始节点经过 $n$ 个节点到达目标节点的路径的最小代价估计值，其一般形式 </p>
+$$f(n) = g(n) + h(n)$$<ul>
+<li>$g(n)$：从初始节点 $S_0$ 到节点 $n$ 的实际代价；</li>
+<li>$h(n)$：从节点 $n$ 到目标节点 $S_g$ 的最优路径的估计代价，称为启发函数。</li>
+</ul>
+
+    <blockquote>
+        <p>启发函数的设置：</p>
+<ul>
+<li>$h(n)$ 比重大：降低搜索工作量，但可能导致找不到最优解；</li>
+<li>$h(n)$ 比重小：一般导致工作量加大，极限情况下变为盲目搜索，但可能找到最优解。</li>
+</ul>
+
+    </blockquote>
+<h3 id="a搜索算法">A搜索算法
+</h3><p>A 搜索算法即使用了估价函数 $f$ 的最佳优先搜索。寻找并设计启发函数 $h(n)$，然后以 $f(n)$ 的大小来排列OPEN表中待扩展状态的次序，每次选择 $f(n)$ 值最小者扩展。</p>
+<h3 id="a搜索算法-1">A*搜索算法
+</h3><p>A*搜索算法是由著名的人工智能学者Nilsson提出的,它是目前最有影响的启发式图搜索算法，也称为最佳图搜索算法。</p>
+<p>定义 $h^*(n)$ 状态 $n$ 到目的状态的最优路径的代价，则当A搜索算法的启发函数 $h(n) \leqslant h^*(n)$，被称为A*搜索算法。</p>
+<p>如果某一问题有解，那么利用 A* 搜索算法对该问题进行搜索则一定能搜索到解，并且一定能搜索到最优的解而结束。因此 A* 搜索算法比 A搜索算法好。它不仅能得到目标解，并且只要问题有解则一定能找到最优解。</p>
+<h4 id="可采纳性">可采纳性
+</h4><p>当一个搜索算法在最短路径存在时能保证找到它，就称该算法是可采纳的。</p>
+<p>A* 搜索算法 $h(n) = 0$，是可采纳的。</p>
+<h4 id="单调性">单调性
+</h4><p>A* 搜索算法并不要求 $g(n)=g^*(n)$，则可能会沿着一条非最佳路径搜索到某一中间状态。如果对启发函数 $h(n)$ 加上单调性的限制，就可以总从祖先状态沿着最佳路径到达任一状态。</p>
+<blockquote class="alert alert-note">
+        <div class="alert-header">
+            <span class="alert-icon">📝</span>
+            <span class="alert-title">备注</span>
+        </div>
+        <div class="alert-body">
+            <p>如果某一启发函数 $h(n)$ 满足：</p>
+<ul>
+<li>对所有状态 $n_i$ 和 $n_j$，其中 $n_j$ 是 $n_i$ 的后继，满足
+$$h(n_i)-h(n_j) \leqslant \text{cost}(n_i,n_j)$$</li>
+<li>目的状态的启发函数值为 $0$</li>
+</ul>
+<p>则称 $h(n)$ 是单调的。</p>
+        </div>
+    </blockquote>
+<p>A*搜索算法中采用单调性启发函数，可以减少比较代价和调整路径的工作量，从而减少搜索代价。</p>
+<h4 id="信息性">信息性
+</h4><p>在两个 A* 启发策略的 $h_1$ 和 $h_2$ 中，如果对搜索空间中的任一状态 $n$ 都有 $h_1(n) \leqslant h_2(n)$，就称策略 $h_2$ 比 $h_1$ 具有更多的信息性。</p>
+<p>如果某一搜索策略的 $h(n)$ 越大，则 A* 算法搜索的信息性越多，所搜索的状态越少。但更多的信息性需要更多的计算时间，可能抵消减少搜索空间所带来的益处。</p>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under <a class="link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"  target="_blank" rel="noopener"
+    >CC BY-NC-SA 4.0</a></span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/passage/cs/ai_basic/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">人工智能基础</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/passage/math/numerical_analysis/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 数值计算方法" height="150" loading="lazy" src="/passage/math/numerical_analysis/cover_hu_3242d19e0ff63c93.png" srcset="/passage/math/numerical_analysis/cover_hu_3242d19e0ff63c93.png 1x, /passage/math/numerical_analysis/cover_hu_e98b268206c1b5c8.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #112c5e80 0%, #fdfdfcC0 100%);">
+            <h2 class="article-title">数值计算方法</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/passage/cs/digital/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">数字设计与计算机体系结构</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/passage/software/engineering/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 软件工程" height="150" loading="lazy" src="/passage/software/engineering/vectorelements-lyKf9UWWrdg-unsplash_hu_9fde3a3faea8c704.jpg" srcset="/passage/software/engineering/vectorelements-lyKf9UWWrdg-unsplash_hu_9fde3a3faea8c704.jpg 1x, /passage/software/engineering/vectorelements-lyKf9UWWrdg-unsplash_hu_6afc0357a983478.jpg 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #10a5d880 0%, #f7f8fbC0 100%);">
+            <h2 class="article-title">软件工程</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="has-image">
+    <a href="/passage/software/formal_methods/">
+        
+        <div class="article-image">
+            <img alt="Featured image of post 形式化方法" height="150" loading="lazy" src="/passage/software/formal_methods/cover_hu_356b75804aa8488b.png" srcset="/passage/software/formal_methods/cover_hu_356b75804aa8488b.png 1x, /passage/software/formal_methods/cover_hu_a6debf7f00279ce7.png 2x" width="250">
+
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #0c222480 0%, #d7e0e1C0 100%);">
+            <h2 class="article-title">形式化方法</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2025 - 
+        
+        2026 RunicDolphin806
+    </section>
+    
+    <section class="powerby">
+        
+            网站总访客数：<span id='vercount_value_site_uv'>Loading</span> <br> <br/>
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.30.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+<script>
+    async function renderKaTeX() {
+        
+        let katex = document.querySelector(".math-katex");
+        if (!katex) {
+            return;
+        }
+        
+        while (typeof renderMathInElement !== 'function') {
+            await delay(500);
+        }        
+        
+        renderMathInElement(document.body, {
+            delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false },
+                { left: "\\(", right: "\\)", display: false },
+                { left: "\\[", right: "\\]", display: true }
+            ],
+            ignoredClasses: ["gist"]
+        });
+    }
+    
+    
+
+    function delay(time) {
+        return new Promise(resolve => {
+            setTimeout(resolve, time)
+        })
+    }
+
+    document.addEventListener('pjax:complete', () => {
+        renderKaTeX();
+    })
+</script>
+
+<style>
+    #TableOfContents > ul, ol {
+        ul, ol {
+            display: none;
+        }
+        .open {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    function initTocHide() {
+        
+        let toc = document.querySelector(".widget--toc");
+        if (!toc) {
+            return;
+        }
+        
+        window.addEventListener('scroll', function() {
+            
+            let openUl = document.querySelectorAll(".open");
+            if (openUl.length > 0) {
+                openUl.forEach((ul) => {
+                ul.classList.remove("open")
+              })
+            }
+            
+            let currentLi = document.querySelector(".active-class");
+            if (!currentLi) {
+                return
+            }
+            
+            if (currentLi.children.length > 1) {
+                currentLi.children[1].classList.add("open")
+            }
+            
+            let ul = currentLi.parentElement;
+            do {
+                ul.classList.add("open");
+                ul = ul.parentElement.parentElement
+            } while (ul !== undefined && (ul.localName === 'ul' || ul.localName === 'ol'))
+        });
+    }
+
+    initTocHide(); 
+</script>
+
+
+<script>
+    
+    topbar.config({
+        barColors: {
+            '0': 'rgba(255,  255, 255, 1)', 
+            '1.0': 'rgba(0, 149, 234,  1)' 
+        }
+    })
+	
+    document.addEventListener('pjax:send', () => {
+        
+        topbar.show();
+    })
+	
+    document.addEventListener('pjax:complete', () => {     
+        
+        topbar.hide();
+    })
+</script>
+
+<div id="particles-js"></div>
+
+<script src="https://rd806.github.io/background/particles.min.js" ></script>
+<script>
+    particlesJS.load('particles-js', 'https:\/\/rd806.github.io\/background\/particlesjs-config.json', function() {
+        console.log('particles.js loaded - callback');
+    });
+</script>
+
+<style>
+    #particles-js {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: -1;
+    }
+</style>
+
+<script defer src="https://cn.vercount.one/js"></script>
+
+    </body>
+</html>
