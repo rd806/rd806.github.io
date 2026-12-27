@@ -356,7 +356,41 @@
       </ol>
     </li>
     <li><a href="#指令集体系结构分类">指令集体系结构分类</a></li>
-    <li><a href="#32位mips指令集体系结构">32位MIPS指令集体系结构</a></li>
+    <li><a href="#32位mips指令集体系结构">32位MIPS指令集体系结构</a>
+      <ol>
+        <li><a href="#内存映射">内存映射</a></li>
+        <li><a href="#结构概述">结构概述</a>
+          <ol>
+            <li><a href="#寄存器-1">寄存器</a></li>
+            <li><a href="#指令格式">指令格式</a></li>
+            <li><a href="#寻址方式">寻址方式</a></li>
+          </ol>
+        </li>
+        <li><a href="#常见指令与汇编程序">常见指令与汇编程序</a>
+          <ol>
+            <li><a href="#常见指令">常见指令</a></li>
+            <li><a href="#宏指令">宏指令</a></li>
+            <li><a href="#伪指令">伪指令</a></li>
+          </ol>
+        </li>
+        <li><a href="#高级语言的机器级表示">高级语言的机器级表示</a>
+          <ol>
+            <li><a href="#分支结构">分支结构</a></li>
+            <li><a href="#循环结构">循环结构</a></li>
+            <li><a href="#函数调用">函数调用</a></li>
+            <li><a href="#数组和指针">数组和指针</a></li>
+          </ol>
+        </li>
+        <li><a href="#错误观念与设计思想">错误观念与设计思想</a></li>
+      </ol>
+    </li>
+    <li><a href="#其它常见的指令集体系结构">其它常见的指令集体系结构</a>
+      <ol>
+        <li><a href="#risc-v">RISC-V</a></li>
+        <li><a href="#loongarch">LoongArch</a></li>
+        <li><a href="#arm">ARM</a></li>
+      </ol>
+    </li>
   </ol>
 </nav>
         </div>
@@ -565,7 +599,7 @@
 
 
                     <time class="article-time--reading">
-                        阅读时长: 4 分钟
+                        阅读时长: 21 分钟
                     </time>
                 
             </div>
@@ -608,7 +642,41 @@
       </ol>
     </li>
     <li><a href="#指令集体系结构分类">指令集体系结构分类</a></li>
-    <li><a href="#32位mips指令集体系结构">32位MIPS指令集体系结构</a></li>
+    <li><a href="#32位mips指令集体系结构">32位MIPS指令集体系结构</a>
+      <ol>
+        <li><a href="#内存映射">内存映射</a></li>
+        <li><a href="#结构概述">结构概述</a>
+          <ol>
+            <li><a href="#寄存器-1">寄存器</a></li>
+            <li><a href="#指令格式">指令格式</a></li>
+            <li><a href="#寻址方式">寻址方式</a></li>
+          </ol>
+        </li>
+        <li><a href="#常见指令与汇编程序">常见指令与汇编程序</a>
+          <ol>
+            <li><a href="#常见指令">常见指令</a></li>
+            <li><a href="#宏指令">宏指令</a></li>
+            <li><a href="#伪指令">伪指令</a></li>
+          </ol>
+        </li>
+        <li><a href="#高级语言的机器级表示">高级语言的机器级表示</a>
+          <ol>
+            <li><a href="#分支结构">分支结构</a></li>
+            <li><a href="#循环结构">循环结构</a></li>
+            <li><a href="#函数调用">函数调用</a></li>
+            <li><a href="#数组和指针">数组和指针</a></li>
+          </ol>
+        </li>
+        <li><a href="#错误观念与设计思想">错误观念与设计思想</a></li>
+      </ol>
+    </li>
+    <li><a href="#其它常见的指令集体系结构">其它常见的指令集体系结构</a>
+      <ol>
+        <li><a href="#risc-v">RISC-V</a></li>
+        <li><a href="#loongarch">LoongArch</a></li>
+        <li><a href="#arm">ARM</a></li>
+      </ol>
+    </li>
   </ol>
 
             </nav>
@@ -746,7 +814,1718 @@
   </tbody>
 </table></div>
 <h2 id="32位mips指令集体系结构">32位MIPS指令集体系结构
-</h2>
+</h2><h3 id="内存映射">内存映射
+</h3><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>地址范围</th>
+          <th>段</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>0x00000000 ~ 0x003FFFFC</code></td>
+          <td>Reserved</td>
+          <td>保留区</td>
+      </tr>
+      <tr>
+          <td><code>0x00400000 ~ 0x0FFFFFFC</code></td>
+          <td>Text</td>
+          <td>代码段，存放程序指令</td>
+      </tr>
+      <tr>
+          <td><code>0x10000000 ~ 0x1000FFFC</code></td>
+          <td>Static Data</td>
+          <td>静态数据段，存放全局变量、常量等</td>
+      </tr>
+      <tr>
+          <td><code>0x10010000 ~ 0x7FFFFFFC</code></td>
+          <td>Dynamic Data</td>
+          <td>动态数据段，包含堆（向高地址增长）和栈（向低地址增长）</td>
+      </tr>
+      <tr>
+          <td><code>0x80000000 ~ 0xFFFFFFFC</code></td>
+          <td>Reserved</td>
+          <td>保留区</td>
+      </tr>
+  </tbody>
+</table></div>
+<p><img alt="内存映射" class="gallery-image" data-flex-basis="487px" data-flex-grow="203" height="886" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/%E5%86%85%E5%AD%98%E6%98%A0%E5%B0%84.png" srcset="/passage/cs/digital/isa/images/%E5%86%85%E5%AD%98%E6%98%A0%E5%B0%84_hu_e51f1447bc4dce31.png 800w, /passage/cs/digital/isa/images/%E5%86%85%E5%AD%98%E6%98%A0%E5%B0%84_hu_7ef00a68f4604dca.png 1600w, /passage/cs/digital/isa/images/%E5%86%85%E5%AD%98%E6%98%A0%E5%B0%84.png 1800w" width="1800"></p>
+<h3 id="结构概述">结构概述
+</h3><h4 id="寄存器-1">寄存器
+</h4><p>通用寄存器：共计32个，每个通用寄存器为32位，均为程序员可见的寄存器。</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>寄存器编号</th>
+          <th>助记符</th>
+          <th>使用约定</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>$0</code></td>
+          <td><code>$zero</code></td>
+          <td>硬连线全接低位，总是返回0</td>
+      </tr>
+      <tr>
+          <td><code>$1</code></td>
+          <td><code>$at</code></td>
+          <td>留作汇编器生成一些宏指令（合成指令）</td>
+      </tr>
+      <tr>
+          <td><code>$2, $3</code></td>
+          <td><code>$v0, $v1</code></td>
+          <td>用于存放子程序的非浮点的返回值</td>
+      </tr>
+      <tr>
+          <td><code>$4 ~ $7</code></td>
+          <td><code>$a0 ~ $a3</code></td>
+          <td>用于存放子程序调用时的前4个非浮点参数</td>
+      </tr>
+      <tr>
+          <td><code>$8 ~ $15</code></td>
+          <td><code>$t0 ~ $t7</code></td>
+          <td>临时寄存器，子程序使用这些寄存器时不用保存和恢复，用来暂存计算的中间结果</td>
+      </tr>
+      <tr>
+          <td><code>$24, $25</code></td>
+          <td><code>$t8, $t9</code></td>
+          <td>用法同t0 ~ t7</td>
+      </tr>
+      <tr>
+          <td><code>$16 ~ $23</code></td>
+          <td><code>$s0 ~ $s7</code></td>
+          <td>子程序寄存器变量，改变这些寄存器值的子程序必须存储旧值，并在退出前恢复</td>
+      </tr>
+      <tr>
+          <td><code>$26, $27</code></td>
+          <td><code>$k0, $k1</code></td>
+          <td>由操作系统的异常或中断处理程序使用</td>
+      </tr>
+      <tr>
+          <td><code>$28</code></td>
+          <td><code>$gp</code></td>
+          <td>全局指针寄存器，使用它可以简单、方便地对全局或静态变量进行访问</td>
+      </tr>
+      <tr>
+          <td><code>$29</code></td>
+          <td><code>$sp</code></td>
+          <td>栈指针</td>
+      </tr>
+      <tr>
+          <td><code>$30</code></td>
+          <td><code>$s8/$fp</code></td>
+          <td>子程序用来做帧指针（frame pointer）</td>
+      </tr>
+      <tr>
+          <td><code>$31</code></td>
+          <td><code>$ra</code></td>
+          <td>用于存放子程序的返回地址</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>专用寄存器（3个）</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>寄存器</th>
+          <th>位数</th>
+          <th>功能</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>HI寄存器（乘除结果高位寄存器）</td>
+          <td>32</td>
+          <td>保存乘法结果高32位、除法结果余数部分</td>
+      </tr>
+      <tr>
+          <td>LO寄存器（乘除结果低位寄存器）</td>
+          <td>32</td>
+          <td>保存乘法结果低32位、除法结果商部分</td>
+      </tr>
+      <tr>
+          <td>PC寄存器（程序计数器）</td>
+          <td>32</td>
+          <td>对程序员不可见，无法通过指令显示改变PC值，只能由处理器硬件自动更新</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>系统控制寄存器：共有32个，位数32，也称作协处理器CP0</p>
+<ul>
+<li>配置处理器工作状态：通过读写其内部寄存器来改变CPU的特性，如大小端等</li>
+<li>高速缓存控制：用于控制、读、写缓存</li>
+<li>异常控制：完成异常发生时的检测和处理</li>
+<li>存储管理单元控制：对系统存储区域进行控制、管理和分配，如MMU、TLB</li>
+<li>其他：如时钟、时间计数器、奇偶校验错误检测等</li>
+</ul>
+<h4 id="指令格式">指令格式
+</h4><p><img alt="I-型指令" class="gallery-image" data-flex-basis="1345px" data-flex-grow="560" height="182" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/I-%E5%9E%8B%E6%8C%87%E4%BB%A4.png" srcset="/passage/cs/digital/isa/images/I-%E5%9E%8B%E6%8C%87%E4%BB%A4_hu_5a0323bdc6ef426a.png 800w, /passage/cs/digital/isa/images/I-%E5%9E%8B%E6%8C%87%E4%BB%A4.png 1020w" width="1020"></p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>字段</th>
+          <th>内容</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>op</td>
+          <td>操作码</td>
+      </tr>
+      <tr>
+          <td>rs</td>
+          <td>源寄存器编号，表示一个源操作数来自于寄存器</td>
+      </tr>
+      <tr>
+          <td>imm</td>
+          <td>一个16位立即数，表示另一个操作数，需要扩展至32位</td>
+      </tr>
+      <tr>
+          <td>rt</td>
+          <td>目的寄存器的编号，用于存放指令运行结果</td>
+      </tr>
+  </tbody>
+</table></div>
+<p><img alt="R-型指令" class="gallery-image" data-flex-basis="1434px" data-flex-grow="597" height="143" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/R-%E5%9E%8B%E6%8C%87%E4%BB%A4.png" srcset="/passage/cs/digital/isa/images/R-%E5%9E%8B%E6%8C%87%E4%BB%A4_hu_a90ecbdd68f4d0e1.png 800w, /passage/cs/digital/isa/images/R-%E5%9E%8B%E6%8C%87%E4%BB%A4.png 855w" width="855"></p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>字段</th>
+          <th>内容</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>op</td>
+          <td>操作码，通常为全0</td>
+      </tr>
+      <tr>
+          <td>func</td>
+          <td>与op字段一起决定指令的功能</td>
+      </tr>
+      <tr>
+          <td>rs/rt</td>
+          <td>源寄存器编号，表示两个源操作数来自于寄存器</td>
+      </tr>
+      <tr>
+          <td>rd</td>
+          <td>目的寄存器的编号</td>
+      </tr>
+      <tr>
+          <td>sa</td>
+          <td>在移位指令中表示移位位数，对于其它R-型指令sa字段为全0</td>
+      </tr>
+  </tbody>
+</table></div>
+<p><img alt="J-型指令" class="gallery-image" data-flex-basis="1398px" data-flex-grow="582" height="145" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/J-%E5%9E%8B%E6%8C%87%E4%BB%A4.png" srcset="/passage/cs/digital/isa/images/J-%E5%9E%8B%E6%8C%87%E4%BB%A4_hu_88655f5992235a0a.png 800w, /passage/cs/digital/isa/images/J-%E5%9E%8B%E6%8C%87%E4%BB%A4.png 845w" width="845"></p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>字段</th>
+          <th>内容</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>op</td>
+          <td>操作码，用于确定指令的类型</td>
+      </tr>
+      <tr>
+          <td>instr_index</td>
+          <td>用于产生跳转的目标地址</td>
+      </tr>
+  </tbody>
+</table></div>
+<h4 id="寻址方式">寻址方式
+</h4><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>方式</th>
+          <th>特点</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>寄存器寻址</td>
+          <td>由寄存器提供操作数</td>
+      </tr>
+      <tr>
+          <td>立即数寻址</td>
+          <td>由16位立即数字段提供操作数，立即数字段需零扩展或符号扩展至32位，再参与运算</td>
+      </tr>
+      <tr>
+          <td>基址寻址（偏移寻址）</td>
+          <td>指令中给出基址寄存器 <code>rs</code> 和 16 位偏移量 <code>offset</code>，有效地址为 $$R[rs] + \text{sign\_ext}(\text{offset})$$ 常用于访问数组、结构体，如 <code>lw $t0, offset($s0)</code></td>
+      </tr>
+      <tr>
+          <td>PC相对寻址</td>
+          <td>用于条件分支指令 <code>beq</code>、<code>bne</code>，转移目标地址为 $$\text{PC} + 4 + (\text{sign\_ext}(\text{offset}) \ll 2)$$ 偏移量以字为单位，寻址范围约为 $\pm 2^{15}$ 字（$\pm 128 \text{KB}$）</td>
+      </tr>
+      <tr>
+          <td>伪直接寻址</td>
+          <td>用于无条件跳转指令 <code>j</code>、<code>jal</code>，目标地址为 $$(\text{PC}+4)_{31:28} \| (\text{offset} \ll 2)$$ 可寻址 256MB 区域；由于指令按字对齐，最低两位隐含为 0，无须在指令中编码</td>
+      </tr>
+  </tbody>
+</table></div>
+<p><img alt="基址寻址" class="gallery-image" data-flex-basis="589px" data-flex-grow="245" height="506" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/%E5%9F%BA%E5%9D%80%E5%AF%BB%E5%9D%80.png" srcset="/passage/cs/digital/isa/images/%E5%9F%BA%E5%9D%80%E5%AF%BB%E5%9D%80_hu_68d00e8a5a18cb54.png 800w, /passage/cs/digital/isa/images/%E5%9F%BA%E5%9D%80%E5%AF%BB%E5%9D%80.png 1243w" width="1243"><img alt="PC相对寻址" class="gallery-image" data-flex-basis="487px" data-flex-grow="203" height="886" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/PC%E7%9B%B8%E5%AF%B9%E5%AF%BB%E5%9D%80.png" srcset="/passage/cs/digital/isa/images/PC%E7%9B%B8%E5%AF%B9%E5%AF%BB%E5%9D%80_hu_de94a85251ca84ad.png 800w, /passage/cs/digital/isa/images/PC%E7%9B%B8%E5%AF%B9%E5%AF%BB%E5%9D%80_hu_16171e3fe9ea7866.png 1600w, /passage/cs/digital/isa/images/PC%E7%9B%B8%E5%AF%B9%E5%AF%BB%E5%9D%80.png 1800w" width="1800"></p>
+<p><img alt="伪直接寻址" class="gallery-image" data-flex-basis="487px" data-flex-grow="203" height="886" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/%E4%BC%AA%E7%9B%B4%E6%8E%A5%E5%AF%BB%E5%9D%80.png" srcset="/passage/cs/digital/isa/images/%E4%BC%AA%E7%9B%B4%E6%8E%A5%E5%AF%BB%E5%9D%80_hu_3149f027993a6f1e.png 800w, /passage/cs/digital/isa/images/%E4%BC%AA%E7%9B%B4%E6%8E%A5%E5%AF%BB%E5%9D%80_hu_11566d7356e0c739.png 1600w, /passage/cs/digital/isa/images/%E4%BC%AA%E7%9B%B4%E6%8E%A5%E5%AF%BB%E5%9D%80.png 1800w" width="1800"><img alt="寻址方式总结" class="gallery-image" data-flex-basis="487px" data-flex-grow="203" height="886" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/%E5%AF%BB%E5%9D%80%E6%96%B9%E5%BC%8F%E6%80%BB%E7%BB%93.png" srcset="/passage/cs/digital/isa/images/%E5%AF%BB%E5%9D%80%E6%96%B9%E5%BC%8F%E6%80%BB%E7%BB%93_hu_a86382de54ed420f.png 800w, /passage/cs/digital/isa/images/%E5%AF%BB%E5%9D%80%E6%96%B9%E5%BC%8F%E6%80%BB%E7%BB%93_hu_e11fc738e8eb19a5.png 1600w, /passage/cs/digital/isa/images/%E5%AF%BB%E5%9D%80%E6%96%B9%E5%BC%8F%E6%80%BB%E7%BB%93.png 1800w" width="1800"></p>
+<h3 id="常见指令与汇编程序">常见指令与汇编程序
+</h3><h4 id="常见指令">常见指令
+</h4><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>指令</th>
+          <th>类型</th>
+          <th>形式</th>
+          <th>备注</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>addu rd, rs, rt</code></td>
+          <td>R-型</td>
+          <td>$R[rd] = R[rs] + R[rt]$</td>
+          <td>忽略溢出，不产生异常（<code>add</code> 溢出时产生异常）</td>
+      </tr>
+      <tr>
+          <td><code>slt rd, rs, rt</code></td>
+          <td>R-型</td>
+          <td>$R[rd] = (R[rs] &lt; R[rt]) ;?; 1 : 0$</td>
+          <td>有符号比较（<code>sltu</code> 为无符号比较）</td>
+      </tr>
+      <tr>
+          <td><code>ori rt, rs, imm</code></td>
+          <td>I-型</td>
+          <td>$R[rt] = R[rs] \mid \text{zero\_ext}(\text{imm16})$</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>lui rt, imm</code></td>
+          <td>I-型</td>
+          <td>$R[rt] = \text{imm16} \ll 16$</td>
+          <td>常用于构造 32 位常数（与 <code>ori</code> 配合）</td>
+      </tr>
+      <tr>
+          <td><code>lw rt, offset(rs)</code></td>
+          <td>I-型</td>
+          <td>$R[rt] = \text{mem}[R[rs] + \text{sign\_ext}(\text{offset})]$</td>
+          <td>字对齐访问</td>
+      </tr>
+      <tr>
+          <td><code>sw rt, offset(rs)</code></td>
+          <td>I-型</td>
+          <td>$\text{mem}[R[rs] + \text{sign\_ext}(\text{offset})] = R[rt]$</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>beq rs, rt, label</code></td>
+          <td>I-型</td>
+          <td>若 $R[rs] == R[rt]$，则 $$\text{PC} = \text{PC} + 4 + (\text{sign\_ext}(\text{offset}) \ll 2)$$</td>
+          <td><code>bne</code> 相反</td>
+      </tr>
+      <tr>
+          <td><code>j label</code></td>
+          <td>J-型</td>
+          <td>$\text{PC} = {\text{PC}[31:28], \text{instr}\_\text{index}, 2&rsquo;b00}$</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>jal label</code></td>
+          <td>J-型</td>
+          <td>$R(\$ra) = \text{PC} + 4$；$\text{PC} = {\text{PC}[31:28], \text{instr}_\text{index}, 2&rsquo;b00}$</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td><code>jr rs</code></td>
+          <td>R-型</td>
+          <td>$\text{PC} = R[rs]$</td>
+          <td>常用于 <code>jr $ra</code> 从子程序返回</td>
+      </tr>
+  </tbody>
+</table></div>
+<h4 id="宏指令">宏指令
+</h4><p>宏指令由汇编器支持，使用 <code>.macro</code> / <code>.end_macro</code> 定义一段指令序列，在汇编阶段展开为真实指令</p>
+<p>宏展开属于代码复制（空间换时间），避免了重复书写；与子程序相比没有调用开销，但会增加代码体积。</p>
+<p>常见的 <code>li</code>、<code>move</code>、<code>la</code>、<code>blt</code>、<code>bgt</code> 等均为宏指令/伪指令，由汇编器展开</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>功能</th>
+          <th>宏指令</th>
+          <th>对应的MIPS指令</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>传送地址</td>
+          <td><code>la $s0,label</code></td>
+          <td><code>lui $at</code>，label的高16位 <br> <code>ori $s0,$at</code>，label的低16位</td>
+      </tr>
+      <tr>
+          <td>传送32位立即数</td>
+          <td><code>li $s0,0x3456ACDE</code></td>
+          <td><code>lui $at, 0x3456</code> <br> <code>ori $s0, $at,0xACDE</code></td>
+      </tr>
+      <tr>
+          <td>传送16位立即数</td>
+          <td><code>li $s0, 0x3456</code></td>
+          <td><code>ori $s0,$zero,0x3456</code></td>
+      </tr>
+      <tr>
+          <td>寄存器间数据传送</td>
+          <td><code>move $s1,$s0</code></td>
+          <td><code>addu $s1,$zero,$s0</code></td>
+      </tr>
+      <tr>
+          <td>寄存器清0</td>
+          <td><code>clear $s0</code></td>
+          <td><code>add $s0,$zero,$zero</code></td>
+      </tr>
+      <tr>
+          <td>空操作</td>
+          <td><code>nop</code></td>
+          <td><code>sll $zero,$zero,$zero</code></td>
+      </tr>
+  </tbody>
+</table></div>
+<p>汇编程序示例：计算斐波那契数的 MIPS 程序（<code>la</code>、<code>move</code>、<code>blt</code>、<code>li</code>、<code>bgt</code> 为伪指令/宏指令）：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">.data
+</span></span><span class="line"><span class="cl">.globl result
+</span></span><span class="line"><span class="cl">result: .space 4
+</span></span><span class="line"><span class="cl">fib_N:  .word 0x6
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">.text
+</span></span><span class="line"><span class="cl">.globl main
+</span></span><span class="line"><span class="cl">main:
+</span></span><span class="line"><span class="cl">    la    $s0, fib_N
+</span></span><span class="line"><span class="cl">    lw    $a0, 0($s0)
+</span></span><span class="line"><span class="cl">    move  $v0, $a0         # n &lt; 2 =&gt; fib(n) = n
+</span></span><span class="line"><span class="cl">    blt   $a0, 2, done
+</span></span><span class="line"><span class="cl">    li    $t0, 0           # second last Fib&#39; number
+</span></span><span class="line"><span class="cl">    li    $v0, 1           # last Fib&#39; number
+</span></span><span class="line"><span class="cl">fib:
+</span></span><span class="line"><span class="cl">    add   $t1, $t0, $v0    # compute next Fib&#39; number in sequence
+</span></span><span class="line"><span class="cl">    move  $t0, $v0         # update second last
+</span></span><span class="line"><span class="cl">    move  $v0, $t1         # update last
+</span></span><span class="line"><span class="cl">    sub   $a0, $a0, 1      # more work to do?
+</span></span><span class="line"><span class="cl">    bgt   $a0, 1, fib      # yes: iterate again
+</span></span><span class="line"><span class="cl">done:
+</span></span><span class="line"><span class="cl">    sw    $v0, result      # no: store result, done
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>它包含以下部分：</p>
+<ul>
+<li>数据段：以 <code>.data</code> 为开始标志，定义了程序中用到的全局或静态数据</li>
+<li>代码段：以 <code>.text</code> 为开始标志，包含程序中所用到的所有汇编指令</li>
+<li>注释：跟在 <code>#</code> 符号之后，并不需要运行</li>
+</ul>
+<h4 id="伪指令">伪指令
+</h4><p>汇编程序中除常规指令外，还有一些以 <code>.</code> 开头的指令，用于辅助汇编如何进行。这些指令由汇编器处理，但不生成目标代码，不影响程序执行，因此称为伪指令。</p>
+<h5 id="段定义">段定义
+</h5><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>伪指令</th>
+          <th>描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>.rodata</code></td>
+          <td>定义只读数据段</td>
+      </tr>
+      <tr>
+          <td><code>.text [addr]</code></td>
+          <td>定义代码段，<code>addr</code> 为可选参数，用于定义代码段的起始地址</td>
+      </tr>
+      <tr>
+          <td><code>.data [addr]</code></td>
+          <td>定义可读写数据段，<code>addr</code> 为可选参数，用于定义数据段的起始地址</td>
+      </tr>
+      <tr>
+          <td><code>.bss</code></td>
+          <td>定义未初始化可读写数据段</td>
+      </tr>
+      <tr>
+          <td><code>.sbss</code></td>
+          <td>定义未初始化可读写小范围数据段</td>
+      </tr>
+      <tr>
+          <td><code>.sdata</code></td>
+          <td>定义可读写小范围数据段</td>
+      </tr>
+      <tr>
+          <td><code>.lit8</code></td>
+          <td>定义 64 位浮点常数数据段</td>
+      </tr>
+      <tr>
+          <td><code>.lit4</code></td>
+          <td>定义 32 位浮点常数数据段</td>
+      </tr>
+  </tbody>
+</table></div>
+<h5 id="数据定义和对齐">数据定义和对齐
+</h5><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>伪指令</th>
+          <th>功能</th>
+          <th>示例</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>.byte</code></td>
+          <td>定义位宽为 1 字节的数据</td>
+          <td><code>bdata: .byte 0x22, 0x33, 0x44, 0x55</code> 共占用 4 字节</td>
+      </tr>
+      <tr>
+          <td><code>.half</code></td>
+          <td>定义位宽为 2 字节的数据</td>
+          <td><code>hdata: .half 0x22, 0x33, 0x44, 0x55</code> 共占用 8 字节</td>
+      </tr>
+      <tr>
+          <td><code>.word</code></td>
+          <td>定义位宽为 4 字节的数据</td>
+          <td><code>wdata: .word 0x22, 0x33, 0x44, 0x55</code> 共占用 16 字节</td>
+      </tr>
+      <tr>
+          <td><code>.space n</code></td>
+          <td>分配 $n$ 字节的未初始化存储空间，</td>
+          <td><code>udata: .space 11</code></td>
+      </tr>
+      <tr>
+          <td><code>.ascii</code></td>
+          <td>定义一个字符串，结尾不含结束符 <code>\0</code></td>
+          <td><code>str: .ascii &quot;Hello World!&quot;</code></td>
+      </tr>
+      <tr>
+          <td><code>.asciiz</code></td>
+          <td>定义一个字符串，自动在结尾添加结束符 <code>\0</code></td>
+          <td><code>strn: .asciiz &quot;Hello MIPS!&quot;</code></td>
+      </tr>
+      <tr>
+          <td><code>.align n</code></td>
+          <td>按 $2^n$ 字节对齐，</td>
+          <td><code>.align 2</code> 表示 4 字节对齐</td>
+      </tr>
+  </tbody>
+</table></div>
+
+    <blockquote>
+        <p>示例汇编：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">.data
+</span></span><span class="line"><span class="cl">bdata:  .byte  0x22, 0x33, 0x44, 0x55
+</span></span><span class="line"><span class="cl">hdata:  .half  0x22, 0x33, 0x44, 0x55
+</span></span><span class="line"><span class="cl">udata:  .space 11
+</span></span><span class="line"><span class="cl">.align 2
+</span></span><span class="line"><span class="cl">wdata:  .word  0x22, 0x33, 0x44, 0x55
+</span></span><span class="line"><span class="cl">str:    .ascii  &#34;Hello World!&#34;
+</span></span><span class="line"><span class="cl">strn:   .asciiz &#34;Hello MIPS!&#34;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><img alt="数据段在存储空间的分布" class="gallery-image" data-flex-basis="443px" data-flex-grow="184" height="579" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/%E6%95%B0%E6%8D%AE%E6%AE%B5%E5%9C%A8%E5%AD%98%E5%82%A8%E7%A9%BA%E9%97%B4%E7%9A%84%E5%88%86%E5%B8%83.png" srcset="/passage/cs/digital/isa/images/%E6%95%B0%E6%8D%AE%E6%AE%B5%E5%9C%A8%E5%AD%98%E5%82%A8%E7%A9%BA%E9%97%B4%E7%9A%84%E5%88%86%E5%B8%83_hu_ec4e90fd5d4b3959.png 800w, /passage/cs/digital/isa/images/%E6%95%B0%E6%8D%AE%E6%AE%B5%E5%9C%A8%E5%AD%98%E5%82%A8%E7%A9%BA%E9%97%B4%E7%9A%84%E5%88%86%E5%B8%83.png 1070w" width="1070"></p>
+
+    </blockquote>
+<h5 id="标签定义">标签定义
+</h5><p>通常这些标签后会紧跟 <code>:</code> ，表示一片连续存储区域的首地址。标签在汇编指令中作为地址直接使用。</p>
+<h5 id="汇编控制">汇编控制
+</h5><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>伪指令</th>
+          <th>功能</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>.set reorder</code> / <code>.set noreorder</code></td>
+          <td>设定是否对该伪指令之后的指令进行重排序，默认使用 <code>reorder</code>；<code>reorder</code> 允许汇编器对指令重新排序以获得更好的流水线性能，<code>noreorder</code> 下指令顺序不会被改变，也不会对代码进行任何优化</td>
+      </tr>
+      <tr>
+          <td><code>.set at</code> / <code>.set noat</code></td>
+          <td>是否允许使用 <code>$at</code>（<code>$1</code>）寄存器；<code>at</code> 时允许汇编器对宏指令使用 <code>$at</code> 暂存中间结果，但源程序若使用 <code>$at</code> 则产生警告；<code>noat</code> 时汇编器使用 <code>$at</code> 会产生警告，而源程序可自由使用不被警告</td>
+      </tr>
+      <tr>
+          <td><code>.set macro</code> / <code>.set nomacro</code></td>
+          <td>宏指令展开多条指令是否报警；<code>nomacro</code> 时任何一条宏指令生成两条或两条以上机器指令时系统发出警告信息，通常与 <code>noreorder</code> 配合使用；<code>macro</code> 时无论每条宏指令生成多少机器指令，汇编器都不发出警告</td>
+      </tr>
+  </tbody>
+</table></div>
+<h3 id="高级语言的机器级表示">高级语言的机器级表示
+</h3><h4 id="分支结构">分支结构
+</h4><p>C 语言中的 <code>if</code>、<code>if/else</code>、<code>switch/case</code> 等分支结构可转换为 MIPS 的条件分支指令 <code>beq</code>、<code>bne</code>。</p>
+<p><code>if/else</code> 语句：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="o">==</span> <span class="n">j</span><span class="p">)</span> <span class="n">f</span> <span class="o">=</span> <span class="n">g</span> <span class="o">+</span> <span class="n">h</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">else</span>        <span class="n">f</span> <span class="o">=</span> <span class="n">g</span> <span class="o">-</span> <span class="n">h</span><span class="p">;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>对应的 MIPS 汇编语句：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">    bne  $s0, $s1, Else   # 若 i != j，跳转到 Else
+</span></span><span class="line"><span class="cl">    add  $s2, $s3, $s4    # f = g + h
+</span></span><span class="line"><span class="cl">    j    Exit
+</span></span><span class="line"><span class="cl">ELSE:
+</span></span><span class="line"><span class="cl">    sub  $s2, $s3, $s4    # f = g - h
+</span></span><span class="line"><span class="cl">Exit:
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>如果是 <code>if (i &lt; j)</code> 等需要比较大小的条件，先用 <code>slt</code> 比较再用 <code>beq</code>/<code>bne</code> 判断：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">    slt  $t0, $s0, $s1    # $t0 = (i &lt; j)
+</span></span><span class="line"><span class="cl">    beq  $t0, $zero, Else
+</span></span><span class="line"><span class="cl">    add  $s2, $s3, $s4
+</span></span><span class="line"><span class="cl">    j    Exit
+</span></span><span class="line"><span class="cl">Else:
+</span></span><span class="line"><span class="cl">    sub  $s2, $s3, $s4
+</span></span><span class="line"><span class="cl">Exit:
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><code>switch/case</code> 语句：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="k">switch</span> <span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">case</span> <span class="mi">0</span><span class="o">:</span> <span class="n">f</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">;</span> <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">case</span> <span class="mi">1</span><span class="o">:</span> <span class="n">f</span> <span class="o">=</span> <span class="n">g</span> <span class="o">+</span> <span class="n">h</span><span class="p">;</span> <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>其本质就是一连串if/else语句，可用于实现多路分支。但当需要判断的条件过多时，势必会影响程序的性能。当 case 分支较多且条件值密集时，编译器采用跳转表（Jump Table）实现。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="c1"># 假设 $s0 = var, $t0 = sum</span>
+</span></span><span class="line"><span class="cl">    <span class="n">addiu</span> <span class="o">$</span><span class="n">s0</span><span class="p">,</span> <span class="o">$</span><span class="n">s0</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sltiu</span> <span class="o">$</span><span class="n">t0</span><span class="p">,</span> <span class="o">$</span><span class="n">s0</span><span class="p">,</span> <span class="mi">5</span>
+</span></span><span class="line"><span class="cl">    <span class="n">beq</span>   <span class="o">$</span><span class="n">t0</span><span class="p">,</span> <span class="o">$</span><span class="n">zero</span><span class="p">,</span> <span class="n">DEFAULT</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sll</span>   <span class="o">$</span><span class="n">t0</span><span class="p">,</span> <span class="o">$</span><span class="n">s0</span><span class="p">,</span> <span class="mh">0x2</span>
+</span></span><span class="line"><span class="cl">    <span class="n">addiu</span> <span class="o">$</span><span class="n">t1</span><span class="p">,</span> <span class="o">$</span><span class="n">zero</span><span class="p">,</span> <span class="n">LUT</span>
+</span></span><span class="line"><span class="cl">    <span class="n">addu</span>  <span class="o">$</span><span class="n">t0</span><span class="p">,</span> <span class="o">$</span><span class="n">t1</span><span class="p">,</span> <span class="o">$</span><span class="n">t0</span>
+</span></span><span class="line"><span class="cl">    <span class="n">lw</span>    <span class="o">$</span><span class="n">t0</span><span class="p">,</span> <span class="mi">0</span><span class="p">(</span><span class="o">$</span><span class="n">t0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">jr</span>    <span class="o">$</span><span class="n">t0</span>
+</span></span><span class="line"><span class="cl"><span class="n">CASE10</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">addi</span>  <span class="o">$</span><span class="n">t0</span><span class="p">,</span> <span class="o">$</span><span class="n">zero</span><span class="p">,</span> <span class="mi">100</span>
+</span></span><span class="line"><span class="cl">    <span class="n">j</span>     <span class="n">EXIT</span>
+</span></span><span class="line"><span class="cl"><span class="n">CASE11</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">addi</span>  <span class="o">$</span><span class="n">t0</span><span class="p">,</span> <span class="o">$</span><span class="n">zero</span><span class="p">,</span> <span class="mi">200</span>
+</span></span><span class="line"><span class="cl">    <span class="n">j</span>     <span class="n">EXIT</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl"><span class="n">DEFAULT</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">addi</span>  <span class="o">$</span><span class="n">t0</span><span class="p">,</span> <span class="o">$</span><span class="n">zero</span><span class="p">,</span> <span class="mi">1000</span>
+</span></span><span class="line"><span class="cl"><span class="n">EXIT</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="o">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="o">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="o">.</span><span class="n">align</span> <span class="mi">4</span>
+</span></span><span class="line"><span class="cl"><span class="n">LUT</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="o">.</span><span class="n">word</span> <span class="n">CASE10</span>   <span class="c1"># 索引为0</span>
+</span></span><span class="line"><span class="cl">    <span class="o">.</span><span class="n">word</span> <span class="n">CASE11</span>   <span class="c1"># 索引为1</span>
+</span></span><span class="line"><span class="cl">    <span class="o">.</span><span class="n">word</span> <span class="n">CASE12</span>   <span class="c1"># 索引为2</span>
+</span></span><span class="line"><span class="cl">    <span class="o">.</span><span class="n">word</span> <span class="n">CASE13</span>   <span class="c1"># 索引为3</span>
+</span></span><span class="line"><span class="cl">    <span class="o">.</span><span class="n">word</span> <span class="n">CASE14</span>   <span class="c1"># 索引为4</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div>
+    <blockquote>
+        <p>通过跳转表，不用依次判断每个条件，显著提高 <code>switch/case</code> 语句的条件判断效率。当 case 的条件值相差较大时（如 case 10、case 100、case 1000），采用跳转表会浪费大量存储空间，因此编译器仍生成逐个条件判断的代码，而不会采用跳转表</p>
+
+    </blockquote>
+<p>分支指令的设计：MIPS 分支指令中没有 <code>blt</code>、<code>bge</code> 等指令。</p>
+<ul>
+<li>硬件实现 <code>&lt;</code>、<code>&gt;=</code> 比 <code>=</code>、<code>!=</code> 慢，这类指令过于复杂，可能会延长时钟周期或增加 CPI</li>
+<li>指令 <code>beq</code> 和 <code>bne</code> 属于经常性事件，这是一种设计权衡</li>
+</ul>
+<h4 id="循环结构">循环结构
+</h4><p>C 语言常用的循环语句有 <code>while</code>、<code>do...while</code>、<code>for</code>。</p>
+<p><code>while</code> 语句：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="k">while</span> <span class="p">(</span><span class="n">save</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span><span class="p">)</span> <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>   <span class="c1">// i 在 $s3, k 在 $s5, save 数组首地址在 $s6
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>对应的 MIPS 汇编：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">LOOP: sll  $t1, $s3, 2
+</span></span><span class="line"><span class="cl">      add  $t1, $t1, $s6
+</span></span><span class="line"><span class="cl">      lw   $t0, 0($t1)
+</span></span><span class="line"><span class="cl">      bne  $t0, $s5, EXIT
+</span></span><span class="line"><span class="cl">      addi $s3, $s3, 1
+</span></span><span class="line"><span class="cl">      j    LOOP
+</span></span><span class="line"><span class="cl">EXIT: ...
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><code>for</code> 语句：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">int</span> <span class="n">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="n">i</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="p">(</span><span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mi">100</span><span class="p">;</span> <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sum</span> <span class="o">=</span> <span class="n">sum</span> <span class="o">+</span> <span class="n">i</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>对应的 MIPS 汇编：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"># 假设 $s0 = sum, $s1 = i
+</span></span><span class="line"><span class="cl">    addi $s0, $zero, 0
+</span></span><span class="line"><span class="cl">    addi $s1, $zero, 1
+</span></span><span class="line"><span class="cl">FOR:
+</span></span><span class="line"><span class="cl">    slti $t0, $s1, 101
+</span></span><span class="line"><span class="cl">    beq  $t0, $zero, EXIT
+</span></span><span class="line"><span class="cl">    nop
+</span></span><span class="line"><span class="cl">    add  $s0, $s0, $s1
+</span></span><span class="line"><span class="cl">    addi $s1, $s1, 1
+</span></span><span class="line"><span class="cl">    j    FOR
+</span></span><span class="line"><span class="cl">    nop
+</span></span><span class="line"><span class="cl">EXIT: ...
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="函数调用">函数调用
+</h4><p>函数（过程）：为了增加程序的复用性和可读性，通常把程序划分为若干模块，每个模块完成一项特定任务，称为函数，也称为过程。</p>
+<ul>
+<li>按是否还调用其它函数：非叶函数、叶函数</li>
+<li>按调用关系（如函数 A 调用函数 B）：调用函数（caller，即函数 A）、被调用函数（callee，即函数 B）</li>
+</ul>
+<p>现场：被调函数在执行过程中，不能破坏调用函数的处理器状态，即通用寄存器的值；通用寄存器中的值称为现场。由于所有函数共享一套通用寄存器，若被调函数的执行会破坏调用函数的现场，则需要将相应通用寄存器的值保存到存储器中，称为现场保护；在返回时重新从存储器将现场值取回通用寄存器，称为现场恢复。</p>
+<p>函数调用流程：</p>
+<ul>
+<li>调用函数 A 准备入口参数，并将其放在被调函数 B 可访问到的地方</li>
+<li>函数 A 将返回地址存放在特定地方（例如寄存器），然后转移到函数 B</li>
+<li>函数 B 为函数 A 的现场和自己的局部变量分配存储空间（保护现场/分配空间）</li>
+<li>执行函数 B 的函数体</li>
+<li>函数 B 恢复函数 A 的现场，并销毁所有分配的存储空间</li>
+<li>函数 B 取出返回地址，转移到函数 A 继续执行</li>
+</ul>
+<p>MIPS 中关于函数调用的相关指令：</p>
+<ul>
+<li><code>JAL</code> 指令进行函数调用：将返回地址保存到 <code>$ra</code> 寄存器（31 号寄存器），将程序计数器 PC 的值设置为被调函数的入口地址</li>
+<li><code>JR</code> 指令完成函数返回：从 <code>$ra</code> 寄存器中取出返回地址，并送入程序计数器 PC</li>
+</ul>
+<h5 id="寄存器使用约定">寄存器使用约定
+</h5><ul>
+<li>若入口参数个数不多于 4 个，则使用通用寄存器 <code>$a0 ~ $a3</code> 从左向右传递参数列表中的参数</li>
+<li>若入口参数个数大于 4，则头 4 个参数仍然保存在 <code>$a0 ~ $a3</code> 中，其它多余的参数存入存储器</li>
+<li>函数调用的返回结果保存在通用寄存器 <code>$v0</code> 和 <code>$v1</code> 中：返回值位宽低于 32 位时使用 <code>$v0</code> 保存；返回值为双精度浮点型数据（64 位）时使用 <code>$v0</code> 和 <code>$v1</code> 保存</li>
+</ul>
+<p>对于现场保护，MIPS 规定由调用函数和被调函数共同协作完成：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>寄存器类型</th>
+          <th>特点</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>调用函数保存寄存器（caller-save）</td>
+          <td>若寄存器的值由调用函数保存到存储器中；被调函数可以直接使用它们，如果调用函数在被调函数返回后还要使用这些寄存器，需在转移前先保存它们的值，并在返回后先恢复再使用</td>
+      </tr>
+      <tr>
+          <td>被调函数保存寄存器（callee-save）</td>
+          <td>若寄存器的值由被调函数保存到存储器中；被调函数需要先将它们的值保存到存储器中再使用，并在返回调用函数之前先恢复这些寄存器的值</td>
+      </tr>
+  </tbody>
+</table></div>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>调用函数保存寄存器</th>
+          <th>被调函数保存寄存器</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>$t0 ~ $t9</code>（<code>$8 ~ $15</code>, <code>$24</code>, <code>$25</code>）</td>
+          <td><code>$s0 ~ $s7</code>（<code>$16 ~ $23</code>）</td>
+      </tr>
+      <tr>
+          <td><code>$a0 ~ $a3</code>（<code>$4 ~ $7</code>）</td>
+          <td><code>$ra</code>（<code>$31</code>）</td>
+      </tr>
+      <tr>
+          <td><code>$v0 ~ $v1</code>（<code>$2 ~ $3</code>）</td>
+          <td><code>$sp</code>, <code>$fp/$s8</code>（<code>$29</code>, <code>$30</code>）</td>
+      </tr>
+  </tbody>
+</table></div>
+
+    <blockquote>
+        <p><code>$fp</code> 和 <code>$s8</code> 都可表示寄存器 <code>$30</code></p>
+
+    </blockquote>
+<h5 id="调用栈">调用栈
+</h5><ul>
+<li>每调用一次函数，就会在栈中为其分配存储空间以保存相关信息：入口参数（多于 4 个）、需要保护的现场、非静态局部变量</li>
+<li>存放某个程序正在运行的所有函数信息的栈称为调用栈</li>
+<li>每个函数所对应的栈称为栈帧（stack frame）</li>
+<li>在 MIPS ISA 中，<code>$sp</code>（<code>$29</code>）为栈指针寄存器，指向当前栈中最低可寻址单元，称为栈顶；<code>$fp/$s8</code>（<code>$30</code>）为帧指针寄存器，指向栈底（由编译器决定其操作方式）</li>
+</ul>
+<p>函数调用栈的操作步骤：</p>
+<ol>
+<li>将调用函数保存寄存器的值存入自己的栈帧中；为入口参数分配栈空间；执行 <code>JAL</code> 指令转移到被调函数执行</li>
+<li>将当前栈指针寄存器 <code>$sp</code> 向下移动 n 个字节，形成被调函数的栈帧</li>
+<li>将返回地址（如需要）、<code>$s8</code> 的旧值、被调函数保存寄存器、局部变量等信息压入栈中</li>
+<li>恢复现场；销毁被调函数栈帧；执行 <code>JR</code> 指令返回调用函数执行</li>
+</ol>
+<p><img alt="调用栈" class="gallery-image" data-flex-basis="291px" data-flex-grow="121" height="886" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/%E8%B0%83%E7%94%A8%E6%A0%88.png" srcset="/passage/cs/digital/isa/images/%E8%B0%83%E7%94%A8%E6%A0%88_hu_3d437c17cf7db8.png 800w, /passage/cs/digital/isa/images/%E8%B0%83%E7%94%A8%E6%A0%88.png 1077w" width="1077"></p>
+<h5 id="函数调用实例">函数调用实例
+</h5><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">caller</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">temp1</span> <span class="o">=</span> <span class="mi">36</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">temp2</span> <span class="o">=</span> <span class="mi">64</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">temp3</span> <span class="o">=</span> <span class="mi">55</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">temp4</span> <span class="o">=</span> <span class="mi">23</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">temp5</span> <span class="o">=</span> <span class="mi">75</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">result</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">result</span> <span class="o">=</span> <span class="nf">callee</span><span class="p">(</span><span class="n">temp1</span><span class="p">,</span> <span class="n">temp2</span><span class="p">,</span> <span class="n">temp3</span><span class="p">,</span> <span class="n">temp4</span><span class="p">,</span> <span class="n">temp5</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">result</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">callee</span><span class="p">(</span><span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="kt">int</span> <span class="n">b</span><span class="p">,</span> <span class="kt">int</span> <span class="n">c</span><span class="p">,</span> <span class="kt">int</span> <span class="n">d</span><span class="p">,</span> <span class="kt">int</span> <span class="n">e</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">((</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">c</span> <span class="o">+</span> <span class="n">d</span><span class="p">))</span> <span class="o">*</span> <span class="n">e</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>对应的 MIPS 汇编：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span><span class="lnt">39
+</span><span class="lnt">40
+</span><span class="lnt">41
+</span><span class="lnt">42
+</span><span class="lnt">43
+</span><span class="lnt">44
+</span><span class="lnt">45
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">caller:
+</span></span><span class="line"><span class="cl">    addiu $sp, $sp, -56
+</span></span><span class="line"><span class="cl">    sw    $ra, 52($sp)
+</span></span><span class="line"><span class="cl">    sw    $s8, 48($sp)
+</span></span><span class="line"><span class="cl">    move  $s8, $sp
+</span></span><span class="line"><span class="cl">    li    $v0, 36
+</span></span><span class="line"><span class="cl">    sw    $v0, 24($s8)
+</span></span><span class="line"><span class="cl">    li    $v0, 64
+</span></span><span class="line"><span class="cl">    sw    $v0, 28($s8)
+</span></span><span class="line"><span class="cl">    li    $v0, 55
+</span></span><span class="line"><span class="cl">    sw    $v0, 32($s8)
+</span></span><span class="line"><span class="cl">    li    $v0, 23
+</span></span><span class="line"><span class="cl">    sw    $v0, 36($s8)
+</span></span><span class="line"><span class="cl">    li    $v0, 75
+</span></span><span class="line"><span class="cl">    sw    $v0, 40($s8)
+</span></span><span class="line"><span class="cl">    lw    $v0, 40($s8)
+</span></span><span class="line"><span class="cl">    sw    $v0, 16($sp)     # 第5个参数 e 通过栈传递
+</span></span><span class="line"><span class="cl">    lw    $a0, 24($s8)
+</span></span><span class="line"><span class="cl">    lw    $a1, 28($s8)
+</span></span><span class="line"><span class="cl">    lw    $a2, 32($s8)
+</span></span><span class="line"><span class="cl">    lw    $a3, 36($s8)
+</span></span><span class="line"><span class="cl">    jal   callee
+</span></span><span class="line"><span class="cl">    nop
+</span></span><span class="line"><span class="cl">    sw    $v0, 44($s8)
+</span></span><span class="line"><span class="cl">    lw    $v0, 44($s8)
+</span></span><span class="line"><span class="cl">    move  $sp, $s8
+</span></span><span class="line"><span class="cl">    lw    $ra, 52($sp)
+</span></span><span class="line"><span class="cl">    lw    $s8, 48($sp)
+</span></span><span class="line"><span class="cl">    addiu $sp, $sp, 56
+</span></span><span class="line"><span class="cl">    jr    $ra
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">callee:
+</span></span><span class="line"><span class="cl">    addiu $sp, $sp, -8
+</span></span><span class="line"><span class="cl">    sw    $s8, 4($sp)
+</span></span><span class="line"><span class="cl">    move  $s8, $sp
+</span></span><span class="line"><span class="cl">    addu  $v0, $a0, $a1    # $v0 = a + b
+</span></span><span class="line"><span class="cl">    addu  $v1, $a2, $a3    # $v1 = c + d
+</span></span><span class="line"><span class="cl">    subu  $v0, $v0, $v1    # $v0 = $v0 - $v1
+</span></span><span class="line"><span class="cl">    lw    $v1, 24($s8)     # $v1 = e
+</span></span><span class="line"><span class="cl">    mult  $v0, $v1         # $v0 * e
+</span></span><span class="line"><span class="cl">    mflo  $v0              # 返回值存入$v0
+</span></span><span class="line"><span class="cl">    move  $sp, $s8
+</span></span><span class="line"><span class="cl">    lw    $s8, 4($sp)
+</span></span><span class="line"><span class="cl">    addiu $sp, $sp, 8
+</span></span><span class="line"><span class="cl">    jr    $ra
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><img alt="函数调用实例" class="gallery-image" data-flex-basis="487px" data-flex-grow="203" height="886" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E5%AE%9E%E4%BE%8B.png" srcset="/passage/cs/digital/isa/images/%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E5%AE%9E%E4%BE%8B_hu_bd0b7db13a5f98df.png 800w, /passage/cs/digital/isa/images/%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E5%AE%9E%E4%BE%8B_hu_a5c3fc243ee18e27.png 1600w, /passage/cs/digital/isa/images/%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E5%AE%9E%E4%BE%8B.png 1800w" width="1800"></p>
+<h5 id="递归函数调用">递归函数调用
+</h5><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">factorial</span><span class="p">(</span><span class="kt">int</span> <span class="n">n</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="mi">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="nf">factorial</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>对应的 MIPS 汇编：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">factorial:
+</span></span><span class="line"><span class="cl">    addiu $sp, $sp, -24
+</span></span><span class="line"><span class="cl">    sw    $ra, 20($sp)
+</span></span><span class="line"><span class="cl">    sw    $s8, 16($sp)
+</span></span><span class="line"><span class="cl">    move  $s8, $sp
+</span></span><span class="line"><span class="cl">    sw    $a0, 24($s8)
+</span></span><span class="line"><span class="cl">    lw    $v0, 24($s8)
+</span></span><span class="line"><span class="cl">    slti  $v0, $v0, 2
+</span></span><span class="line"><span class="cl">    beq   $v0, $zero, ELSE
+</span></span><span class="line"><span class="cl">    li    $v0, 1
+</span></span><span class="line"><span class="cl">    j     DONE
+</span></span><span class="line"><span class="cl">ELSE:
+</span></span><span class="line"><span class="cl">    lw    $v0, 24($s8)
+</span></span><span class="line"><span class="cl">    addiu $v0, $v0, -1
+</span></span><span class="line"><span class="cl">    move  $a0, $v0
+</span></span><span class="line"><span class="cl">    jal   factorial
+</span></span><span class="line"><span class="cl">    move  $v1, $v0
+</span></span><span class="line"><span class="cl">    lw    $v0, 24($s8)
+</span></span><span class="line"><span class="cl">    mult  $v1, $v0
+</span></span><span class="line"><span class="cl">    mflo  $v0
+</span></span><span class="line"><span class="cl">DONE:
+</span></span><span class="line"><span class="cl">    lw    $ra, 20($sp)
+</span></span><span class="line"><span class="cl">    lw    $s8, 16($sp)
+</span></span><span class="line"><span class="cl">    addiu $sp, $sp, 24
+</span></span><span class="line"><span class="cl">    jr    $ra
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h5 id="总结">总结
+</h5><ul>
+<li>参数小于 5 个时，通过寄存器 <code>$a0 ~ $a3</code> 传递参数，但在当前栈帧中仍然为其保留空间；参数大于等于 5 个时，多出的通过栈传递</li>
+<li>返回值保存在寄存器 <code>$v0</code> 中</li>
+<li>通过指令 <code>JAL</code> 完成函数调用，同时将返回地址保存到 <code>$ra</code> 寄存器中</li>
+<li>通过指令 <code>JR</code> 完成函数返回</li>
+</ul>
+<p>进入被调函数之后，完成如下准备工作：</p>
+<ul>
+<li>形成新的栈帧（<code>addiu $sp, $sp, -N</code>），N 表示当前栈帧的大小</li>
+<li>将帧指针 <code>$s8</code> 旧值压入栈中，以确保调用结束后可以恢复调用函数的栈底</li>
+<li>如果被调函数不是叶函数，还需将 <code>$ra</code> 寄存器的值压入栈中，以确保正确返回</li>
+</ul>
+<p>在函数调用返回之前，完成如下结束工作：</p>
+<ul>
+<li>将帧指针 <code>$s8</code> 的旧值出栈，恢复调用函数的栈底</li>
+<li>销毁当前栈帧（<code>addiu $sp, $sp, N</code>），N 表示当前栈帧的大小</li>
+<li>如果被调函数不是叶函数，还需要将返回地址出栈，存入寄存器 <code>$ra</code></li>
+</ul>
+<h4 id="数组和指针">数组和指针
+</h4><p>假设两个参数 array 和 size 分别在寄存器 <code>$a0</code> 和 <code>$a1</code> 中，i 和 p 保存在 <code>$t0</code> 中。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="nf">clear1</span><span class="p">(</span><span class="kt">int</span> <span class="n">array</span><span class="p">[],</span> <span class="kt">int</span> <span class="n">size</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">i</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">size</span><span class="p">;</span> <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">array</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">clear2</span><span class="p">(</span><span class="kt">int</span> <span class="o">*</span><span class="n">array</span><span class="p">,</span> <span class="kt">int</span> <span class="n">size</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="o">*</span><span class="n">p</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="n">p</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">array</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span> <span class="n">p</span> <span class="o">&lt;</span> <span class="o">&amp;</span><span class="n">array</span><span class="p">[</span><span class="n">size</span><span class="p">];</span> <span class="n">p</span> <span class="o">=</span> <span class="n">p</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="o">*</span><span class="n">p</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>对应的 MIPS 汇编：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"># clear1：数组下标版本
+</span></span><span class="line"><span class="cl">      move  $t0, $zero         # i = 0
+</span></span><span class="line"><span class="cl">LOOP1: sll  $t1, $t0, 2        # $t1 = i * 4
+</span></span><span class="line"><span class="cl">      add   $t2, $a0, $t1      # $t2 = &amp;array[i]
+</span></span><span class="line"><span class="cl">      sw    $zero, 0($t2)      # array[i] = 0
+</span></span><span class="line"><span class="cl">      addi  $t0, $t0, 1        # i = i + 1
+</span></span><span class="line"><span class="cl">      slt   $t3, $t0, $a1      # $t3 = (i &lt; size)
+</span></span><span class="line"><span class="cl">      bne   $t3, $zero, LOOP1  # goto LOOP1
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"># clear2：指针版本
+</span></span><span class="line"><span class="cl">      move  $t0, $a0           # p = &amp;array[0]
+</span></span><span class="line"><span class="cl">      sll   $t1, $a1, 2        # $t1 = size * 4
+</span></span><span class="line"><span class="cl">      add   $t2, $a0, $t1      # $t2 = &amp;array[size]
+</span></span><span class="line"><span class="cl">LOOP2: sw    $zero, 0($t0)     # Memory[p] = 0
+</span></span><span class="line"><span class="cl">      addi  $t0, $t0, 4        # p = p + 4
+</span></span><span class="line"><span class="cl">      slt   $t3, $t0, $t2      # $t3 = (p &lt; &amp;array[size])
+</span></span><span class="line"><span class="cl">      bne   $t3, $zero, LOOP2  # goto LOOP2
+</span></span></code></pre></td></tr></table>
+</div>
+</div><ul>
+<li>无论哪个版本，乘法都由移位替代</li>
+<li>数组实现需要在内层循环中完成“乘（移位）”和加，指针版本直接递增指针形成新的索引</li>
+<li>指针版本每次迭代的指令数更少（编译器优化）</li>
+</ul>
+<h3 id="错误观念与设计思想">错误观念与设计思想
+</h3><p>常见错误观念：</p>
+<ul>
+<li>“功能强大的指令” ⇒ 高性能：很多功能强大的指令很少被使用；复杂指令实现困难，容易成为整个处理器的性能瓶颈；复杂指令增加了编译器设计难度，而编译器擅长用简单指令合成快速程序</li>
+<li>“汇编代码” ⇒ 高性能：现代编译器能更好地发挥处理器潜力；编写汇编代码越多，越容易出错，也不利于维护</li>
+<li>“向后兼容” ⇒ 指令集不改变：向后兼容不代表指令集不变，如 x86 为了向后兼容不断加入新指令</li>
+</ul>
+<p>MIPS ISA 中的一些设计思想：</p>
+<ul>
+<li>简单源于规整</li>
+<li>越小越快</li>
+<li>优秀的设计需要好的折中</li>
+<li>加速大概率事件</li>
+<li>抽象</li>
+</ul>
+<h2 id="其它常见的指令集体系结构">其它常见的指令集体系结构
+</h2><h3 id="risc-v">RISC-V
+</h3><ul>
+<li>2010 年由 UC Berkeley 发起，旨在设计一套全新的指令集；开放、免费（基于 BSD 开源协议）</li>
+<li>设计起因：现有指令集越来越复杂（如 x86-32 指令 1338 条、手册达 2198 页），且存在严重的知识产权问题</li>
+<li>特点：
+<ul>
+<li>简洁：基础指令少，手册篇幅远小于 ARM 等</li>
+<li>取其精华，去其糟粕：借鉴之前多款处理器的成败经验</li>
+<li>模块化：小而精简的基本指令集（RV32I、RV64I）+ 若干标准扩展子集（M、F 等），可根据应用裁剪</li>
+<li>支持定制化：预留大量编码空间</li>
+<li>稳定性：隶属于开放的、非盈利性质的基金会</li>
+</ul>
+</li>
+</ul>
+<p>常见的 32 位 RISC-V 扩展：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>扩展</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>RV32I</td>
+          <td>基础整数指令集，所有实现都必须支持，仅有 40 条指令</td>
+      </tr>
+      <tr>
+          <td>RV32M</td>
+          <td>整数乘除法扩展指令集</td>
+      </tr>
+      <tr>
+          <td>RV32F / RV32D</td>
+          <td>单精度浮点 / 双精度浮点指令集</td>
+      </tr>
+      <tr>
+          <td>RV32A</td>
+          <td>原子操作指令集，为同步操作提供支持</td>
+      </tr>
+      <tr>
+          <td>RV32G</td>
+          <td>通用扩展 = RV32I + M + F + D + A</td>
+      </tr>
+      <tr>
+          <td>RV32C</td>
+          <td>压缩指令集，包括与标准 32 位 RISC-V 一一对应的短指令（16 位）</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>RISC-V 中的寄存器：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>寄存器</th>
+          <th>助记符</th>
+          <th>用途</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>x0</code></td>
+          <td><code>zero</code></td>
+          <td>硬连线全接低位，总是返回 0</td>
+      </tr>
+      <tr>
+          <td><code>x1</code></td>
+          <td><code>ra</code></td>
+          <td>存放函数返回地址</td>
+      </tr>
+      <tr>
+          <td><code>x2</code></td>
+          <td><code>sp</code></td>
+          <td>存放栈指针</td>
+      </tr>
+      <tr>
+          <td><code>x3</code></td>
+          <td><code>gp</code></td>
+          <td>存放全局指针</td>
+      </tr>
+      <tr>
+          <td><code>x4</code></td>
+          <td><code>tp</code></td>
+          <td>存放线程指针</td>
+      </tr>
+      <tr>
+          <td><code>x5</code></td>
+          <td><code>t0</code></td>
+          <td>临时寄存器 / 备用链接寄存器</td>
+      </tr>
+      <tr>
+          <td><code>x6, x7</code></td>
+          <td><code>t1, t2</code></td>
+          <td>临时寄存器</td>
+      </tr>
+      <tr>
+          <td><code>x8</code></td>
+          <td><code>s0/fp</code></td>
+          <td>保存寄存器 / 存放帧指针</td>
+      </tr>
+      <tr>
+          <td><code>x9</code></td>
+          <td><code>s1</code></td>
+          <td>保存寄存器</td>
+      </tr>
+      <tr>
+          <td><code>x10, x11</code></td>
+          <td><code>a0, a1</code></td>
+          <td>存放函数参数或返回值</td>
+      </tr>
+      <tr>
+          <td><code>x12 ~ x17</code></td>
+          <td><code>a2 ~ a7</code></td>
+          <td>存放函数参数</td>
+      </tr>
+      <tr>
+          <td><code>x18 ~ x27</code></td>
+          <td><code>s2 ~ s11</code></td>
+          <td>保存寄存器</td>
+      </tr>
+      <tr>
+          <td><code>x28 ~ x31</code></td>
+          <td><code>t3 ~ t6</code></td>
+          <td>临时寄存器</td>
+      </tr>
+  </tbody>
+</table></div>
+<p><img alt="RISC-V指令格式" class="gallery-image" data-flex-basis="487px" data-flex-grow="203" height="886" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/RISCV%E6%8C%87%E4%BB%A4%E6%A0%BC%E5%BC%8F.png" srcset="/passage/cs/digital/isa/images/RISCV%E6%8C%87%E4%BB%A4%E6%A0%BC%E5%BC%8F_hu_c92a698875040d47.png 800w, /passage/cs/digital/isa/images/RISCV%E6%8C%87%E4%BB%A4%E6%A0%BC%E5%BC%8F_hu_b2c7a9e4c85d5554.png 1600w, /passage/cs/digital/isa/images/RISCV%E6%8C%87%E4%BB%A4%E6%A0%BC%E5%BC%8F.png 1800w" width="1800"></p>
+<p>RV32I 的 40 条指令：</p>
+<ul>
+<li>运算指令（21 条）：
+<ul>
+<li>I-型：<code>ADDI</code>、<code>SLTI</code>、<code>SLTIU</code>、<code>ANDI</code>、<code>ORI</code>、<code>XORI</code>、<code>SLLI</code>、<code>SRLI</code>、<code>SRAI</code></li>
+<li>U-型：<code>LUI</code>、<code>AUIPC</code></li>
+<li>R-型：<code>ADD</code>、<code>SUB</code>、<code>SLT</code>、<code>SLTU</code>、<code>AND</code>、<code>OR</code>、<code>XOR</code>、<code>SLL</code>、<code>SRL</code>、<code>SRA</code></li>
+</ul>
+</li>
+<li>访存指令（8 条）：
+<ul>
+<li>I-型：<code>LB</code>、<code>LBU</code>、<code>LH</code>、<code>LHU</code>、<code>LW</code></li>
+<li>S-型：<code>SB</code>、<code>SH</code>、<code>SW</code></li>
+</ul>
+</li>
+<li>分支与跳转指令（8 条）：
+<ul>
+<li>B-型：<code>BEQ</code>、<code>BNE</code>、<code>BLT</code>、<code>BGE</code>、<code>BLTU</code>、<code>BGEU</code></li>
+<li>J-型：<code>JAL</code>、<code>JALR</code></li>
+</ul>
+</li>
+<li>存储器屏障指令（1 条）：I-型 <code>FENCE</code></li>
+<li>异常处理相关指令（2 条）：I-型 <code>ECALL</code>、<code>EBREAK</code></li>
+</ul>
+<p>RISC-V 的特点：</p>
+<ul>
+<li>规整的指令编码：通用寄存器的索引处于固定位置，简化译码器设计</li>
+<li>简洁的存储器访问指令：只支持小端，不支持地址自增和自减模式</li>
+<li>高效的分支跳转：支持带条件的跳转，默认支持静态分支预测机制，跳转目标偏移量都是有符号数且符号位编码在固定位置</li>
+<li>简洁的子程序调用：摒弃一次读写多个寄存器的指令</li>
+<li>无条件码执行：简化硬件设计，提升主频</li>
+<li>无分支延迟槽：硬件设计极大简化</li>
+<li>简洁的运算指令：对于运算错误不产生异常，而是产生默认值并设置状态位</li>
+</ul>
+<h3 id="loongarch">LoongArch
+</h3><p>信创指令集体系结构 —— LoongArch（LA）：</p>
+<ul>
+<li>标准 RISC 指令架构特征</li>
+<li>32 位（LA32）和 64 位（LA64）两个版本</li>
+<li>32 个通用寄存器，9 种指令格式</li>
+<li>通过二进制翻译技术支持 MIPS、ARM、x86 和 RISC-V 几种指令集的程序</li>
+<li>架构组成：龙芯基础指令集 + 扩展（二进制翻译扩展 LBT、向量扩展 LSX、高级向量扩展 LASX、虚拟化扩展 LVZ）</li>
+</ul>
+<p>LoongArch 中的寄存器：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>寄存器</th>
+          <th>助记符</th>
+          <th>用途</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>r0</code></td>
+          <td><code>zero</code></td>
+          <td>硬连线全接低位，总是返回 0</td>
+      </tr>
+      <tr>
+          <td><code>r1</code></td>
+          <td><code>ra</code></td>
+          <td>返回地址</td>
+      </tr>
+      <tr>
+          <td><code>r2</code></td>
+          <td><code>tp</code></td>
+          <td>线程指针</td>
+      </tr>
+      <tr>
+          <td><code>r3</code></td>
+          <td><code>sp</code></td>
+          <td>栈指针</td>
+      </tr>
+      <tr>
+          <td><code>r4 ~ r11</code></td>
+          <td><code>a0 ~ a7</code></td>
+          <td>子程序的前八个参数</td>
+      </tr>
+      <tr>
+          <td><code>r4, r5</code></td>
+          <td><code>v0, v1</code></td>
+          <td><code>v0/v1</code> 是 <code>a0/a1</code> 的别名，用于表示返回值</td>
+      </tr>
+      <tr>
+          <td><code>r12 ~ r20</code></td>
+          <td><code>t0 ~ t8</code></td>
+          <td>不需保存的暂存器（调用函数保存）</td>
+      </tr>
+      <tr>
+          <td><code>r21</code></td>
+          <td><code>x</code></td>
+          <td>暂时保留不用</td>
+      </tr>
+      <tr>
+          <td><code>r22</code></td>
+          <td><code>fp</code></td>
+          <td>存放帧指针</td>
+      </tr>
+      <tr>
+          <td><code>r23 ~ r31</code></td>
+          <td><code>s0 ~ s8</code></td>
+          <td>子程序使用需要保存和恢复（被调函数保存）</td>
+      </tr>
+  </tbody>
+</table></div>
+<p><img alt="Loongarch指令格式" class="gallery-image" data-flex-basis="487px" data-flex-grow="203" height="886" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/Loongarch%E6%8C%87%E4%BB%A4%E6%A0%BC%E5%BC%8F.png" srcset="/passage/cs/digital/isa/images/Loongarch%E6%8C%87%E4%BB%A4%E6%A0%BC%E5%BC%8F_hu_5a7db953f60a4c44.png 800w, /passage/cs/digital/isa/images/Loongarch%E6%8C%87%E4%BB%A4%E6%A0%BC%E5%BC%8F_hu_a417f15641f852f7.png 1600w, /passage/cs/digital/isa/images/Loongarch%E6%8C%87%E4%BB%A4%E6%A0%BC%E5%BC%8F.png 1800w" width="1800"></p>
+<p>常见的 32 位 LoongArch 指令集：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>类别</th>
+          <th>指令格式</th>
+          <th>指令</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>运算指令</td>
+          <td>3R-型</td>
+          <td><code>ADD.W</code>、<code>SUB.W</code>、<code>SLT</code>、<code>SLTU</code>、<code>AND</code>、<code>OR</code>、<code>SLL.W</code>、<code>SRA.W</code></td>
+      </tr>
+      <tr>
+          <td>运算指令</td>
+          <td>2RI12-型</td>
+          <td><code>ADDI.W</code>、<code>SUBI.W</code>、<code>SLTI</code>、<code>SLTIU</code>、<code>ANDI</code></td>
+      </tr>
+      <tr>
+          <td>访存指令</td>
+          <td>2RI12-型</td>
+          <td><code>LD.B</code>、<code>LD.BU</code>、<code>LD.H</code>、<code>LD.HU</code>、<code>LD.W</code>、<code>ST.B</code>、<code>ST.H</code>、<code>ST.W</code></td>
+      </tr>
+      <tr>
+          <td>转移指令</td>
+          <td>2RI16-型</td>
+          <td><code>BEQ</code>、<code>BNE</code>、<code>BLT</code>、<code>BGE</code>、<code>JIRL</code></td>
+      </tr>
+      <tr>
+          <td>转移指令</td>
+          <td>I26-型</td>
+          <td><code>B</code>、<code>BL</code></td>
+      </tr>
+  </tbody>
+</table></div>
+<h3 id="arm">ARM
+</h3>
+    <blockquote>
+        <p>ARM 授权方式：</p>
+<ul>
+<li>架构/指令集授权：按照所授权的架构和指令集（如 ARMv8）自行编写代码、设计芯片</li>
+<li>处理器授权：提供 RTL 代码，处理器的核数、缓存可以自己配置，自主设计主频、工艺、代工厂等</li>
+<li>处理器优化包/物理 IP 包授权（POP）：只能按照 ARM 设计好的处理器类型、在指定的代工厂进行生产</li>
+</ul>
+
+    </blockquote>
+<p>ARM 处理器系列：Cortex-A（高性能应用处理器）、Cortex-R（高性能实时系统）、Cortex-M（微控制器应用）。</p>
+<p>架构演进：ARMv5 → ARMv6 → ARMv7-A/R → ARMv8-A；</p>
+
+    <blockquote>
+        <p>ARMv7-A 支持 A32+T32（AArch32），ARMv8-A 支持 AArch64 和 AArch32。</p>
+
+    </blockquote>
+<p>ARMv7 寄存器：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>寄存器</th>
+          <th>助记符</th>
+          <th>用途</th>
+          <th>保存方式</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>R0 ~ R3</code></td>
+          <td><code>a1 ~ a4</code></td>
+          <td>传入函数参数、传出返回值</td>
+          <td>调用者保存</td>
+      </tr>
+      <tr>
+          <td><code>R4 ~ R11</code></td>
+          <td><code>v1 ~ v8</code></td>
+          <td>存放函数的局部变量</td>
+          <td>被调用者保存</td>
+      </tr>
+      <tr>
+          <td><code>R12</code></td>
+          <td><code>IP</code></td>
+          <td>过程调用中间临时寄存器</td>
+          <td>调用者保存</td>
+      </tr>
+      <tr>
+          <td><code>R13</code></td>
+          <td><code>SP</code></td>
+          <td>栈指针</td>
+          <td>被调用者保存</td>
+      </tr>
+      <tr>
+          <td><code>R14</code></td>
+          <td><code>LR</code></td>
+          <td>链接寄存器，用于存放返回地址</td>
+          <td>被调用者保存</td>
+      </tr>
+      <tr>
+          <td><code>R15</code></td>
+          <td><code>PC</code></td>
+          <td>程序计数器，不能用于任何其它用途</td>
+          <td>—</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>CPSR（当前程序状态寄存器）：</p>
+<ul>
+<li>条件位：N（Negative）、Z（Zero）、C（Carry/borrow）、V（Overflow）</li>
+<li>T、J 位：T=0,J=0 为 ARM 状态；T=1,J=0 为 Thumb 状态</li>
+<li>中断禁止位：I=1 禁止 IRQ；F=1 禁止 FIQ</li>
+<li>模式位 M[4:0]：如 <code>10000</code> User mode、<code>10001</code> FIQ mode、<code>10010</code> IRQ mode、<code>10011</code> SVC mode、<code>10111</code> Abort mode、<code>11011</code> Undefined mode、<code>11111</code> System mode</li>
+<li>CPSR/SPSR 操作指令：<code>mrs r0, CPSR</code>、<code>msr CPSR, r0</code></li>
+</ul>
+<p><img alt="CPSR寄存器" class="gallery-image" data-flex-basis="487px" data-flex-grow="203" height="886" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/digital/isa/images/CPSR%E5%AF%84%E5%AD%98%E5%99%A8.png" srcset="/passage/cs/digital/isa/images/CPSR%E5%AF%84%E5%AD%98%E5%99%A8_hu_e9576e552b0fb6f3.png 800w, /passage/cs/digital/isa/images/CPSR%E5%AF%84%E5%AD%98%E5%99%A8_hu_2f165c9482051b1f.png 1600w, /passage/cs/digital/isa/images/CPSR%E5%AF%84%E5%AD%98%E5%99%A8.png 1800w" width="1800"></p>
+<p>ARMv7 指令格式：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;opcode&gt; {&lt;cond&gt;} {S} &lt;Rd&gt;, &lt;Rn&gt; {,&lt;operand2&gt;}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><ul>
+<li><code>opcode</code>：指令助记符</li>
+<li><code>cond</code>：执行条件，对应 CPSR 中的标志位 N、Z、C、V</li>
+<li><code>S</code>：是否影响 CPSR 的值</li>
+<li><code>Rd</code>：目的寄存器</li>
+<li><code>Rn</code>：第 1 个源操作数的寄存器</li>
+<li><code>operand2</code>：第 2 个操作数（可能是立即数、寄存器或寄存器移位）</li>
+</ul>
+<p>条件执行：大多数指令可根据 CPSR 中的标志位决定是否执行，从而消除分支指令、提高指令密度。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">gcd</span><span class="p">(</span><span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="kt">int</span> <span class="n">b</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="p">(</span><span class="n">a</span> <span class="o">!=</span> <span class="n">b</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="n">a</span> <span class="o">&gt;</span> <span class="n">b</span><span class="p">)</span> <span class="n">a</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">else</span>       <span class="n">b</span> <span class="o">=</span> <span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">a</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>对应的汇编：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-asm" data-lang="asm"><span class="line"><span class="cl">    <span class="nf">CMP</span>  <span class="no">r0</span><span class="p">,</span> <span class="no">r1</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">BEQ</span>  <span class="no">end</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">SUBLT</span> <span class="no">r1</span><span class="p">,</span> <span class="no">r1</span><span class="p">,</span> <span class="no">r0</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">SUBGT</span> <span class="no">r0</span><span class="p">,</span> <span class="no">r0</span><span class="p">,</span> <span class="no">r1</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">B</span>    <span class="no">gcd</span>
+</span></span><span class="line"><span class="cl"><span class="nl">end:</span> <span class="na">...</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>ARMv7 寻址模式（与其他指令集对比）：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>寻址模式</th>
+          <th>ARM</th>
+          <th>MIPS</th>
+          <th>RISC-V</th>
+          <th>LoongArch</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>立即数寻址</td>
+          <td>✓</td>
+          <td>✓</td>
+          <td>✓</td>
+          <td>✓</td>
+      </tr>
+      <tr>
+          <td>寄存器寻址</td>
+          <td>✓</td>
+          <td>✓</td>
+          <td>✓</td>
+          <td>✓</td>
+      </tr>
+      <tr>
+          <td>寄存器+偏移</td>
+          <td>✓</td>
+          <td>✓</td>
+          <td>✓</td>
+          <td>✓</td>
+      </tr>
+      <tr>
+          <td>寄存器+寄存器</td>
+          <td>✓</td>
+          <td>✗</td>
+          <td>✗</td>
+          <td>✓</td>
+      </tr>
+      <tr>
+          <td>寄存器+寄存器倍乘（移位）</td>
+          <td>✓</td>
+          <td>✗</td>
+          <td>✗</td>
+          <td>✗</td>
+      </tr>
+      <tr>
+          <td>寄存器+偏移+更新寄存器</td>
+          <td>✓</td>
+          <td>✗</td>
+          <td>✗</td>
+          <td>✗</td>
+      </tr>
+      <tr>
+          <td>寄存器+寄存器+更新寄存器</td>
+          <td>✓</td>
+          <td>✗</td>
+          <td>✗</td>
+          <td>✗</td>
+      </tr>
+      <tr>
+          <td>自增、自减</td>
+          <td>✓</td>
+          <td>✗</td>
+          <td>✗</td>
+          <td>✗</td>
+      </tr>
+      <tr>
+          <td>相对 PC 的数据寻址</td>
+          <td>✓</td>
+          <td>✗</td>
+          <td>✗</td>
+          <td>✗</td>
+      </tr>
+  </tbody>
+</table></div>
+
+    <blockquote>
+        <p>偏移量有三种格式：立即数、寄存器、寄存器及一个移位常数；支持 5 种移位操作：逻辑左移、逻辑右移、算术右移、循环右移、带扩展的循环右移。</p>
+
+    </blockquote>
+<p>ARMv8 的特点：</p>
+<ul>
+<li>指令仍然是 32 位，数据通路是 64 位（通用寄存器为 64 位）</li>
+<li>大多数指令没有条件执行字段（ARMv7 中几乎每条指令都有该字段）</li>
+<li>立即数字段是 12 或 16 位的常数（ARMv7 中是由 8 位常数零扩展后再循环右移产生的，移位位数由剩余 4 位乘以 2 决定）</li>
+<li>舍弃了 Load Multiple 和 Store Multiple 指令</li>
+<li>有 32 个通用寄存器，其中一个永远存放 0</li>
+<li>包含了 ARMv7 中省掉的除法指令</li>
+</ul>
+
 </section>
 
 
@@ -841,11 +2620,16 @@
 </article>
             
                 
-<article class="">
+<article class="has-image">
     <a href="/passage/cs/digital/">
         
+        <div class="article-image">
+            <img alt="Featured image of post 数字设计与计算机体系结构" height="150" loading="lazy" src="/passage/cs/digital/cover_hu_4a7de88e2420c60d.jpg" srcset="/passage/cs/digital/cover_hu_4a7de88e2420c60d.jpg 1x, /passage/cs/digital/cover_hu_8a111b5ee6e0bd4f.jpg 2x" width="250">
 
-        <div class="article-details">
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #b5b8b880 0%, #232628C0 100%);">
             <h2 class="article-title">数字设计与计算机体系结构</h2>
         </div>
     </a>

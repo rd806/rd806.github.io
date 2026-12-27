@@ -412,6 +412,58 @@
         <li><a href="#应用-2">应用</a></li>
       </ol>
     </li>
+    <li><a href="#图卷积神经网络">图卷积神经网络</a>
+      <ol>
+        <li><a href="#图上的学习任务与难点">图上的学习任务与难点</a></li>
+        <li><a href="#从图像卷积到图卷积">从图像卷积到图卷积</a></li>
+        <li><a href="#图卷积神经网络的原理">图卷积神经网络的原理</a>
+          <ol>
+            <li><a href="#邻域聚合的数学形式与矩阵形式">邻域聚合的数学形式与矩阵形式</a></li>
+            <li><a href="#gnn-的训练与模型设计">GNN 的训练与模型设计</a></li>
+            <li><a href="#归纳能力inductive-capability">归纳能力（Inductive Capability）</a></li>
+          </ol>
+        </li>
+        <li><a href="#图神经网络的拓展方向">图神经网络的拓展方向</a></li>
+        <li><a href="#图神经网络的应用案例">图神经网络的应用案例</a></li>
+        <li><a href="#图神经网络的发展趋势与展望">图神经网络的发展趋势与展望</a></li>
+      </ol>
+    </li>
+    <li><a href="#大模型基础">大模型基础</a>
+      <ol>
+        <li><a href="#大模型的发展与现状">大模型的发展与现状</a>
+          <ol>
+            <li><a href="#大语言模型">大语言模型</a></li>
+            <li><a href="#大语言模型的发展历程">大语言模型的发展历程</a></li>
+          </ol>
+        </li>
+        <li><a href="#大语言模型的基本原理">大语言模型的基本原理</a></li>
+        <li><a href="#大语言模型的训练">大语言模型的训练</a>
+          <ol>
+            <li><a href="#预训练">预训练</a></li>
+            <li><a href="#基座模型与指令模型的差异">基座模型与指令模型的差异</a></li>
+            <li><a href="#sft监督指令微调">SFT——监督指令微调</a></li>
+            <li><a href="#rlhf基于人类反馈的强化学习">RLHF——基于人类反馈的强化学习</a></li>
+            <li><a href="#dpo直接偏好优化">DPO——直接偏好优化</a></li>
+          </ol>
+        </li>
+        <li><a href="#大模型的关键能力">大模型的关键能力</a>
+          <ol>
+            <li><a href="#上下文学习">上下文学习</a></li>
+            <li><a href="#思维链">思维链</a></li>
+            <li><a href="#推理大模型">推理大模型</a></li>
+            <li><a href="#多模态大模型">多模态大模型</a></li>
+            <li><a href="#代码生成与复杂问题求解">代码生成与复杂问题求解</a></li>
+          </ol>
+        </li>
+        <li><a href="#大模型的挑战与展望">大模型的挑战与展望</a>
+          <ol>
+            <li><a href="#大模型幻觉与可信推理">大模型幻觉与可信推理</a></li>
+            <li><a href="#大模型与智能体安全">大模型与智能体安全</a></li>
+            <li><a href="#大模型赋能科学发现">大模型赋能科学发现</a></li>
+          </ol>
+        </li>
+      </ol>
+    </li>
   </ol>
 </nav>
         </div>
@@ -620,7 +672,7 @@
 
 
                     <time class="article-time--reading">
-                        阅读时长: 20 分钟
+                        阅读时长: 58 分钟
                     </time>
                 
             </div>
@@ -717,6 +769,58 @@
         <li><a href="#基本原理">基本原理</a></li>
         <li><a href="#结构与训练">结构与训练</a></li>
         <li><a href="#应用-2">应用</a></li>
+      </ol>
+    </li>
+    <li><a href="#图卷积神经网络">图卷积神经网络</a>
+      <ol>
+        <li><a href="#图上的学习任务与难点">图上的学习任务与难点</a></li>
+        <li><a href="#从图像卷积到图卷积">从图像卷积到图卷积</a></li>
+        <li><a href="#图卷积神经网络的原理">图卷积神经网络的原理</a>
+          <ol>
+            <li><a href="#邻域聚合的数学形式与矩阵形式">邻域聚合的数学形式与矩阵形式</a></li>
+            <li><a href="#gnn-的训练与模型设计">GNN 的训练与模型设计</a></li>
+            <li><a href="#归纳能力inductive-capability">归纳能力（Inductive Capability）</a></li>
+          </ol>
+        </li>
+        <li><a href="#图神经网络的拓展方向">图神经网络的拓展方向</a></li>
+        <li><a href="#图神经网络的应用案例">图神经网络的应用案例</a></li>
+        <li><a href="#图神经网络的发展趋势与展望">图神经网络的发展趋势与展望</a></li>
+      </ol>
+    </li>
+    <li><a href="#大模型基础">大模型基础</a>
+      <ol>
+        <li><a href="#大模型的发展与现状">大模型的发展与现状</a>
+          <ol>
+            <li><a href="#大语言模型">大语言模型</a></li>
+            <li><a href="#大语言模型的发展历程">大语言模型的发展历程</a></li>
+          </ol>
+        </li>
+        <li><a href="#大语言模型的基本原理">大语言模型的基本原理</a></li>
+        <li><a href="#大语言模型的训练">大语言模型的训练</a>
+          <ol>
+            <li><a href="#预训练">预训练</a></li>
+            <li><a href="#基座模型与指令模型的差异">基座模型与指令模型的差异</a></li>
+            <li><a href="#sft监督指令微调">SFT——监督指令微调</a></li>
+            <li><a href="#rlhf基于人类反馈的强化学习">RLHF——基于人类反馈的强化学习</a></li>
+            <li><a href="#dpo直接偏好优化">DPO——直接偏好优化</a></li>
+          </ol>
+        </li>
+        <li><a href="#大模型的关键能力">大模型的关键能力</a>
+          <ol>
+            <li><a href="#上下文学习">上下文学习</a></li>
+            <li><a href="#思维链">思维链</a></li>
+            <li><a href="#推理大模型">推理大模型</a></li>
+            <li><a href="#多模态大模型">多模态大模型</a></li>
+            <li><a href="#代码生成与复杂问题求解">代码生成与复杂问题求解</a></li>
+          </ol>
+        </li>
+        <li><a href="#大模型的挑战与展望">大模型的挑战与展望</a>
+          <ol>
+            <li><a href="#大模型幻觉与可信推理">大模型幻觉与可信推理</a></li>
+            <li><a href="#大模型与智能体安全">大模型与智能体安全</a></li>
+            <li><a href="#大模型赋能科学发现">大模型赋能科学发现</a></li>
+          </ol>
+        </li>
       </ol>
     </li>
   </ol>
@@ -1281,6 +1385,629 @@ $$\begin{align*}\bm{Y} &= \bm{W}*\bm{X} \\ y_{ij} &= \sum_{u=1}^{U}\sum_{v=1}^{V
 <li>EG3D（CVPR 2022）：从二维图像数据中学习隐式三维结构，实现不同视角下具有一致性的图像生成，为数字人、虚拟现实和三维内容生成提供技术基础。</li>
 <li>HiFi-GAN：一种基于生成对抗学习的神经声码器，能够将梅尔频谱转换成高质量的语音波形。</li>
 </ul>
+<h2 id="图卷积神经网络">图卷积神经网络
+</h2><p><strong>万物互联——世界是由关系构成的。</strong> 现实世界中存在大量图结构数据：</p>
+<ul>
+<li>生物网络：分子与分子的连接；</li>
+<li>社会网络：人与人的连接；</li>
+<li>信息网络：人与信息的连接；</li>
+<li>交通网络：城市与道路的连接。</li>
+</ul>
+<p>关系中蕴含着丰富的信息。例如：小明有好友 1～4（都喜欢篮球）以及 1 个游戏好友，问小明的兴趣爱好可能是什么？（倾向于篮球——体现了通过邻居关系推断节点属性/标签的思想。）</p>
+<p>图卷积网络（Deep Graph Encoders）的基本流程：节点特征矩阵 → 图卷积（Graph convolutions）→ 激活函数 → 正则化（如 dropout）→ 图卷积 → …… → 节点嵌入（Node embeddings）。除节点外，还可以嵌入子图（subgraphs）和整张图（graphs）。</p>
+<h3 id="图上的学习任务与难点">图上的学习任务与难点
+</h3><p>图上的四类典型任务：</p>
+<ul>
+<li><strong>节点分类（Node classification）</strong>：预测给定节点的类型。</li>
+<li><strong>链路预测（Link prediction）</strong>：预测两个节点之间是否存在连边。</li>
+<li><strong>社区发现（Community detection）</strong>：识别内部连接稠密的节点簇。</li>
+<li><strong>网络相似性（Network similarity）</strong>：度量两个（子）网络之间的相似程度。</li>
+</ul>
+<p>现代深度学习工具箱主要针对简单的序列与规则网格设计（如图像对应网格上的 CNN，文本/语音对应序列上的 RNN），但网络数据要复杂得多：</p>
+<ul>
+<li>任意大小（Arbitrary size）和复杂的拓扑结构（Complex topological structure），即没有像网格那样的空间局部性（no spatial locality like grids）；</li>
+<li>没有固定的节点顺序或参考点（No fixed node ordering or reference point）；</li>
+<li>往往是动态的（dynamic），并具有多模态特征（multimodal features）；</li>
+<li>图具有<strong>置换不变性（permutation invariant）</strong>：节点编号任意置换后图本身不变，不存在固定的“局部性”或“滑动窗口”概念。</li>
+</ul>
+<p>图的基本符号与节点特征：</p>
+<ul>
+<li>图 $G$：$V$ 为顶点集（vertex set），$A$ 为邻接矩阵（adjacency matrix，假设为 0-1 二值矩阵）；</li>
+<li>$X \in \mathbb{R}^{m \times |V|}$ 为节点特征矩阵（node features），$v$ 为节点，$N(v)$ 为 $v$ 的邻居集合；</li>
+<li>节点特征示例：社交网络中的用户画像、用户图像；生物网络中的基因表达谱、基因功能信息；</li>
+<li>若图数据集没有节点特征：可使用指示向量（节点的独热编码 one-hot）或全 1 常向量 $[1,1,\dots,1]^T$。</li>
+</ul>
+<p>朴素方法（A Naïve Approach）：将邻接矩阵与节点特征拼接后输入深度神经网络。缺点：</p>
+<ul>
+<li>参数量为 $O(|V|)$，规模庞大；</li>
+<li>不适用于不同大小的图；</li>
+<li>对节点排序敏感（Sensitive to node ordering）——同构图仅节点编号重排，拼接后的矩阵行次序改变，网络输入也随之改变。</li>
+</ul>
+<h3 id="从图像卷积到图卷积">从图像卷积到图卷积
+</h3><p>CNN 在图像上使用 $3\times3$ 滑动窗口依次移动，而真实图结构不规则、没有固定的局部性或滑动窗口。目标是将卷积推广到简单晶格（lattices）之外，并利用节点的特征/属性（如文本、图像）。</p>
+<p>核心思想（From Images to Graphs）：<strong>转换邻域的信息并组合起来（transform information at the neighbors and combine it）</strong>。类比图像 $3\times3$ 卷积核聚合中心像素周围 $3\times3$ 邻域，图卷积对中心节点周围的邻居及自身进行聚合：</p>
+<ol>
+<li>转换来自邻居的“消息”（messages）：$W_i h_i$；</li>
+<li>将它们相加（聚合）：$\sum_i W_i h_i$。</li>
+</ol>
+<p>其中 $h_i$ 为邻居节点的信息表示，$W_i$ 为可学习的变换权重。关键思想是：<strong>基于局部网络邻域生成节点嵌入</strong>（Generate node embeddings based on local network neighborhoods）。</p>
+<p><img alt="图邻域聚合示意" class="gallery-image" data-flex-basis="547px" data-flex-grow="228" height="526" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/%E5%9B%BE%E9%82%BB%E5%9F%9F%E8%81%9A%E5%90%88%E7%A4%BA%E6%84%8F.png" srcset="/passage/cs/ai_basic/ann/images/%E5%9B%BE%E9%82%BB%E5%9F%9F%E8%81%9A%E5%90%88%E7%A4%BA%E6%84%8F_hu_a43e376e0893b0f8.png 800w, /passage/cs/ai_basic/ann/images/%E5%9B%BE%E9%82%BB%E5%9F%9F%E8%81%9A%E5%90%88%E7%A4%BA%E6%84%8F.png 1200w" width="1200"></p>
+<p>如上图：目标节点 A 的邻居为 B、C、D；B 先聚合自己的邻居 A、C，C 聚合 A、B、E、F，D 聚合 A；随后 A 再通过聚合器（图中方框，代表神经网络）聚合 B、C、D 得到的信息，形成 A 的嵌入。</p>
+<p><img alt="图节点计算图" class="gallery-image" data-flex-basis="507px" data-flex-grow="211" height="568" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/%E5%9B%BE%E8%8A%82%E7%82%B9%E8%AE%A1%E7%AE%97%E5%9B%BE.png" srcset="/passage/cs/ai_basic/ann/images/%E5%9B%BE%E8%8A%82%E7%82%B9%E8%AE%A1%E7%AE%97%E5%9B%BE_hu_51fdae59c479b5bf.png 800w, /passage/cs/ai_basic/ann/images/%E5%9B%BE%E8%8A%82%E7%82%B9%E8%AE%A1%E7%AE%97%E5%9B%BE.png 1200w" width="1200"></p>
+<ul>
+<li>邻域定义计算图（Node&rsquo;s neighborhood defines a computation graph）：每个节点都基于自己的邻域定义一棵聚合计算图（$k=1$ 跳邻居圈、$k=2$ 跳邻居的邻居圈等），通过聚合器 <code>aggregator_1</code>、<code>aggregator_2</code> 逐层传播并转换信息。</li>
+<li>模型可以具有任意深度（Many layers）：节点在每一层都有嵌入；节点 $u$ 的第 0 层嵌入即为其输入特征 $x_u$（Layer-0 embedding is its input feature $x_u$）；第 $k$ 层嵌入融合了距离它 $k$ 跳（$K$ hops away）节点的信息。</li>
+</ul>
+<blockquote class="alert alert-note">
+        <div class="alert-header">
+            <span class="alert-icon">📝</span>
+            <span class="alert-title">思考题：GCN 的层数越多越好吗？</span>
+        </div>
+        <div class="alert-body">
+            <p>不是。虽然增加 GCN 层数可以获得更多跳邻居的信息，但层数过深会引发<strong>过平滑（over-smoothing）</strong>：节点反复聚合邻域信息，特征趋于同质化、节点间区分度下降；同时还会带来计算开销增大、过拟合以及噪声/无关邻居信息被引入（过噪化）等问题。</p>
+        </div>
+    </blockquote>
+<h3 id="图卷积神经网络的原理">图卷积神经网络的原理
+</h3><h4 id="邻域聚合的数学形式与矩阵形式">邻域聚合的数学形式与矩阵形式
+</h4><p>不同方法的关键区别在于<strong>跨层聚合信息的方式</strong>。最基本的聚合方式是：先对邻居信息取平均，再应用神经网络（average information from neighbors and apply a neural network）：</p>
+<ol>
+<li>求邻居消息的平均（average messages from neighbors）；</li>
+<li>应用神经网络（apply neural network）。</li>
+</ol>
+<p>**深层编码器（The Math: Deep Encoder）**的节点级更新公式为：
+</p>
+$$h_v^{(0)} = x_v$$<p>
+</p>
+$$h_v^{(l+1)} = \sigma \left( W_l \sum_{u \in N(v)} \frac{h_u^{(l)}}{|N(v)|} + B_l h_v^{(l)} \right), \quad \forall l \in \{0, \dots, L-1\}$$<p>
+</p>
+$$z_v = h_v^{(L)}$$<ul>
+<li>$h_v^{(l)}$：节点 $v$ 在第 $l$ 层的隐藏表示（hidden representation）；$x_v$ 为节点初始特征；</li>
+<li>$N(v)$：节点 $v$ 的邻居集合，$|N(v)|$ 为邻居个数（度），除以 $|N(v)|$ 即对邻居取平均；</li>
+<li>$W_l$（或记 $W_k$）：邻域聚合的权重矩阵；$B_l$（或记 $B_k$）：自身隐藏向量变换的权重矩阵（自身变换/残差项）；</li>
+<li>$\sigma$：非线性激活函数（如 ReLU）；$L$：总层数；$z_v$：经过 $L$ 层邻域聚合后的最终节点嵌入（final node embedding）。</li>
+<li><strong>可学习的参数</strong>是各层的可训练权重矩阵 $W_l$、$B_l$（Trainable weight matrices）。我们可以将这些嵌入输入任意损失函数，运行随机梯度下降（SGD）来训练权重参数。</li>
+</ul>
+<p><strong>矩阵形式（Matrix Formulation）</strong>：许多聚合运算可以通过（稀疏）矩阵运算高效完成。</p>
+<ul>
+<li>令 $H^{(l)} = \begin{bmatrix} h_1^{(l)} &amp; \dots &amp; h_{|V|}^{(l)} \end{bmatrix}^T$ 为隐藏嵌入矩阵（每行对应一个节点的嵌入向量）；</li>
+<li>邻居嵌入求和可写为 $\sum_{u \in N_v} h_u^{(l)} = A_{v,:} H^{(l)}$；</li>
+<li>令 $D$ 为度对角矩阵，$D_{v,v} = \mathrm{Deg}(v) = |N(v)|$，则 $D^{-1}$ 也是对角矩阵且 $(D^{-1})_{v,v} = \frac{1}{|N(v)|}$，故邻居平均对应 $D^{-1} A H^{(l)}$。</li>
+</ul>
+<p>将更新函数改写为矩阵形式：
+</p>
+$$H^{(l+1)} = \sigma\left( \tilde{A} H^{(l)} W_l^T + H^{(l)} B_l^T \right), \quad \text{其中 } \tilde{A} = D^{-1} A$$<ul>
+<li>第一项 $\tilde{A} H^{(l)} W_l^T$ 为<strong>邻域聚合（neighborhood aggregation）</strong>，第二项 $H^{(l)} B_l^T$ 为<strong>自身变换（self transformation）</strong>；</li>
+<li>实际计算中 $\tilde{A}$ 是稀疏矩阵，可使用高效的稀疏矩阵乘法；</li>
+<li>注意：当聚合函数较复杂时，并非所有 GNN 都能表示成这种矩阵形式。</li>
+</ul>
+<h4 id="gnn-的训练与模型设计">GNN 的训练与模型设计
+</h4><p>节点嵌入 $z_v$ 是输入图的函数。GNN 的两种训练设置：</p>
+<ul>
+<li><strong>监督设置（Supervised setting）</strong>：有节点标签 $y$，最小化损失 $\min_{\Theta} \mathcal{L}(y, f(z_v))$。若 $y$ 为实数值，$\mathcal{L}$ 可取 L2 损失；若 $y$ 为类别变量，$\mathcal{L}$ 可取交叉熵。</li>
+<li><strong>无监督设置（Unsupervised setting）</strong>：没有节点标签可用，利用<strong>图结构本身作为监督信号</strong>！</li>
+</ul>
+<p>无监督训练的核心思想是**“相似”的节点具有相似的嵌入**：
+</p>
+$$\mathcal{L} = \sum_{z_u, z_v} \mathrm{CE}\left(y_{u,v}, \mathrm{DEC}(z_u, z_v)\right)$$<p>
+其中 $y_{u,v}=1$ 当且仅当节点 $u$ 与 $v$ 相似；$\mathrm{CE}$ 为交叉熵损失；$\mathrm{DEC}$ 为解码器（如内积 inner product $\mathrm{DEC}(z_u,z_v)=\sigma(z_u^T z_v)$）。节点相似性（Node similarity）可基于：随机游走（Random walks，如 node2vec、DeepWalk、struc2vec）、矩阵分解（Matrix factorization）或节点在图中的邻近程度（Node proximity in the graph）。</p>
+<p>监督训练示例：直接针对监督任务训练模型（如节点分类）。在药物相互作用网络（drug-drug interaction network）中，根据药物节点 A 的邻域计算树生成嵌入 $z_A$，判断该药物是安全还是有毒（Safe or toxic），使用交叉熵损失：
+</p>
+$$\mathcal{L} = \sum_{v \in V} \left[ y_v \log\left( \sigma(z_v^T \theta) \right) + (1 - y_v) \log\left(1 - \sigma(z_v^T \theta)\right) \right]$$<p>
+其中 $z_v$ 为编码器输出的节点嵌入，$\theta$ 为分类权重（classification weights），$y_v$ 为节点类别标签。</p>
+<p>**模型设计概览（Model Design: Overview）**四步：</p>
+<ol>
+<li>定义邻域聚合函数（Define a neighborhood aggregation function）；</li>
+<li>在嵌入上定义损失函数（Define a loss function on the embeddings，如 $z_A$）；</li>
+<li>在一组节点上训练，即一批计算图（Train on a set of nodes, i.e., a batch of compute graphs）——每个目标节点的聚合计算树构成批次的一部分；</li>
+<li>按需为节点生成嵌入（Generate embeddings for nodes as needed）——<strong>即使是对训练时从未见过的节点（Even for nodes we never trained on!）</strong>。</li>
+</ol>
+<h4 id="归纳能力inductive-capability">归纳能力（Inductive Capability）
+</h4><p><strong>所有节点共享相同的聚合参数</strong>（The same aggregation parameters are shared for all nodes）：</p>
+<ul>
+<li>不同节点（如节点 A 和 B）的计算图中各层 $W_l$、$B_l$ 参数共享；</li>
+<li>模型参数量关于节点数 $|V|$ 是次线性的（sublinear in $|V|$），并且可以泛化到未见过的节点！</li>
+</ul>
+<p>归纳式节点嵌入的泛化能力体现在两方面：</p>
+<ul>
+<li><strong>泛化到全新的图（Generalize to entirely unseen graphs）</strong>：例如先在模式生物 A 的蛋白质相互作用图上训练，再在生物 B 新采集的数据上生成嵌入（Train on one graph → Generalize to new graph）。</li>
+<li><strong>适应新到来的节点</strong>：在图快照（snapshot）上训练后，新节点到来时无需重训整个模型，即可为其“实时（on the fly）”生成嵌入。许多应用（如 Reddit、YouTube、Google Scholar）不断出现未知节点，非常需要这种能力。</li>
+</ul>
+<p><img alt="图神经网络归纳能力" class="gallery-image" data-flex-basis="424px" data-flex-grow="176" height="679" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%BD%92%E7%BA%B3%E8%83%BD%E5%8A%9B.png" srcset="/passage/cs/ai_basic/ann/images/%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%BD%92%E7%BA%B3%E8%83%BD%E5%8A%9B_hu_686c8d01218e74e0.png 800w, /passage/cs/ai_basic/ann/images/%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%BD%92%E7%BA%B3%E8%83%BD%E5%8A%9B.png 1200w" width="1200"></p>
+<p>归纳能力也并非万能，其局限包括：</p>
+<ol>
+<li><strong>强依赖节点特征</strong>：归纳到新节点时，如果新节点特征质量差或分布与训练时差异很大，生成的 embedding 往往不可靠。</li>
+<li><strong>结构分布偏移问题</strong>：新图或新节点的连接模式如果和训练图差别很大，邻域聚合学到的规律可能失效。</li>
+<li><strong>冷启动仍然存在</strong>：完全孤立或邻居极少的新节点，GNN 也“无信息可聚合”，归纳能力会明显下降。</li>
+<li><strong>计算成本不低</strong>：归纳时需要实时构建计算图并做多层聚合，在大规模、实时系统中开销较大。</li>
+<li><strong>过平滑与噪声放大</strong>：多跳归纳容易把无关邻居的信息也引入，导致表示被稀释或受噪声影响。</li>
+</ol>
+<p>课堂习题：单层 GCN 计算</p>
+<blockquote class="alert alert-note">
+        <div class="alert-header">
+            <span class="alert-icon">📝</span>
+            <span class="alert-title">题目</span>
+        </div>
+        <div class="alert-body">
+            <p>考虑无向图 $G=(V,E)$，包含 3 个节点 $V={1,2,3}$，边集 $E={(1,2),(2,3)}$（链式图 1—2—3）。采用 GCN 标准做法：<strong>平均聚合，并包含自身节点（自环）</strong>。每个节点只有 1 维特征：$x = [x_1, x_2, x_3]^T = [1, 2, 3]^T$。单层 GCN 参数为权重矩阵 $W = [2]$，激活函数 $\delta(x)=x$。请计算：</p>
+<ol>
+<li>加自环后的邻接矩阵；</li>
+<li>度矩阵 $D$；</li>
+<li>每个节点的一层 GCN 输出 $h_1^{(1)}, h_2^{(1)}, h_3^{(1)}$。</li>
+</ol>
+        </div>
+    </blockquote>
+<p>解答：</p>
+<ol>
+<li>原邻接矩阵 $A = \begin{bmatrix} 0 &amp; 1 &amp; 0 \ 1 &amp; 0 &amp; 1 \ 0 &amp; 1 &amp; 0 \end{bmatrix}$，加自环后的邻接矩阵为 $\tilde{A} = A + I = \begin{bmatrix} 1 &amp; 1 &amp; 0 \ 1 &amp; 1 &amp; 1 \ 0 &amp; 1 &amp; 1 \end{bmatrix}$。</li>
+<li>各节点在 $\tilde{A}$ 中的度数分别为 $2, 3, 2$，故度矩阵与逆度矩阵为
+
+$$D = \begin{bmatrix} 2 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 2 \end{bmatrix}, \quad D^{-1} = \begin{bmatrix} 1/2 & 0 & 0 \\ 0 & 1/3 & 0 \\ 0 & 0 & 1/2 \end{bmatrix}$$</li>
+<li>按 $H^{(1)} = \delta\left(D^{-1}\tilde{A} H^{(0)} W\right)$ 计算（传播→平均聚合→权重更新）：
+
+$$D^{-1}\tilde{A} X = D^{-1}\begin{bmatrix} 1 & 1 & 0 \\ 1 & 1 & 1 \\ 0 & 1 & 1 \end{bmatrix} \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} = D^{-1}\begin{bmatrix} 3 \\ 6 \\ 5 \end{bmatrix} = \begin{bmatrix} 3/2 \\ 2 \\ 5/2 \end{bmatrix}$$
+再乘以权重 $W=2$ 并经过恒等激活，得到 $H^{(1)} = [3, 4, 5]^T$，即 <strong>$h_1^{(1)}=3$，$h_2^{(1)}=4$，$h_3^{(1)}=5$</strong>（对应均值分别为 $1.5, 2, 2.5$，乘以 2 即得）。</li>
+</ol>
+<h3 id="图神经网络的拓展方向">图神经网络的拓展方向
+</h3><p>传统 GCN 之外，图神经网络沿六个主要方向拓展，并进一步走向通用图基础模型：</p>
+<ol>
+<li>
+<p><strong>从两两关联到高阶关联——超图神经网络（Hypergraph Neural Networks, AAAI 2019）</strong></p>
+<ul>
+<li>普通图：一条边连接两个节点，描述两两关联（用关联矩阵 $W$ 描述）。</li>
+<li>超图：一条超边可以连接多个节点，描述高阶关联；超图神经网络通过节点与超边之间的信息传播实现高阶关联特征学习。</li>
+<li>结构：多种数据类型（Data type 1～N）对应多个超边组（Hyperedge group），各自的关联矩阵 $H_1 \dots H_N$ 经拼接（Concat）形成统一的超图关联矩阵 $H$。</li>
+</ul>
+</li>
+<li>
+<p><strong>从单一类型到多种类型——异质图神经网络（Heterogeneous Graph Neural Networks）</strong></p>
+<ul>
+<li>图中包含不同类型的节点（如演员、电影、导演）和不同类型的关系（如出演、导演等），根据不同关系的语义进行信息传播与聚合。</li>
+<li>引入<strong>元路径（Meta-path）</strong>：如“电影-演员-电影”（Movie-Actor-Movie）、“电影-导演-电影”（Movie-Director-Movie），并据此找到“基于元路径的邻居”（Meta-path based Neighbors）。</li>
+<li>代表方法：HAN（Heterogeneous Graph Attention Network, WWW 2019）。</li>
+</ul>
+</li>
+<li>
+<p><strong>从物以类聚到异类相连——异配图神经网络（Heterophilic Graph Neural Networks）</strong></p>
+<ul>
+<li>同配图（homophilic）：相同类别的节点倾向于相连；异配图（heterophilic）：不同类别的节点倾向于相连。</li>
+<li>异配图中传统邻居聚合可能引入干扰信息，需要重新设计传播机制。</li>
+<li>代表方法：H2GCN（NeurIPS 2020）、FAGCN（AAAI 2021）。</li>
+</ul>
+</li>
+<li>
+<p><strong>从静态关联到动态演化——动态图神经网络（Dynamic Graph Neural Networks）</strong></p>
+<ul>
+<li>静态图：网络结构不随时间变化。</li>
+<li>离散时间动态图：使用不同时刻的图快照（snapshots）描述变化（如 $t_1, t_2, t_3$ 时刻的图及边增减事件）。</li>
+<li>连续时间动态图：使用具有时间戳的交互事件描述变化（节点特征随时间更新与链接预测）。</li>
+<li>代表方法：EvolveGCN、TGAT、TGN。</li>
+</ul>
+</li>
+<li>
+<p><strong>从固定聚合到自适应聚合——图注意力网络（Graph Attention Networks, GAT, ICLR 2018）</strong></p>
+<ul>
+<li>不同邻居具有不同的重要性，通过注意力机制学习邻居的聚合权重，有选择地融合邻居信息。</li>
+<li>注意力分数 $e_{ij} = a(W\vec{h}_i, W\vec{h}_j)$ 由权重向量 $\vec{a} \in \mathbb{R}^{2F&rsquo;}$ 参数化，经 $\mathrm{softmax}<em>j$ 归一化得到注意力系数 $\alpha</em>{ij}$。</li>
+<li><strong>多头注意力（multi-head attention）</strong>：如 $K=3$ 个注意力头并行计算，不同颜色/箭头表示独立的注意力计算（$\vec{\alpha}<em>{11}, \dots, \vec{\alpha}</em>{16}$ 等），各头聚合得到的特征经拼接（concat）或平均（avg）得到更新表示 $\vec{h}_1&rsquo;$。</li>
+</ul>
+<p><img alt="图注意力网络" class="gallery-image" data-flex-basis="522px" data-flex-grow="217" height="551" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/%E5%9B%BE%E6%B3%A8%E6%84%8F%E5%8A%9B%E7%BD%91%E7%BB%9C.png" srcset="/passage/cs/ai_basic/ann/images/%E5%9B%BE%E6%B3%A8%E6%84%8F%E5%8A%9B%E7%BD%91%E7%BB%9C_hu_898ec8ca36cad86d.png 800w, /passage/cs/ai_basic/ann/images/%E5%9B%BE%E6%B3%A8%E6%84%8F%E5%8A%9B%E7%BD%91%E7%BB%9C.png 1200w" width="1200"></p>
+</li>
+<li>
+<p><strong>从局部传播到全局交互——图 Transformer（Graph Transformer）</strong></p>
+<ul>
+<li>局部消息传递学习邻域结构特征，全局注意力机制学习远距离节点之间的关联，并通过<strong>结构编码</strong>保留图自身的拓扑信息。</li>
+<li>代表方法 Graphormer（Figure 1 结构）：节点特征（Node Feature）加中心性编码（Centrality Encoding）经线性变换得到 $Q, K, V$，经矩阵相乘（MatMul）、缩放（Scale）后与空间编码（Spatial Encoding）相加（$\oplus$），再经 SoftMax、MatMul 与值矩阵 $V$ 相乘；同时结合边编码（Edge Encoding）融入边信息。</li>
+<li>其他代表：GraphGPS。</li>
+</ul>
+</li>
+<li>
+<p><strong>从专用模型到通用模型——图基础模型（Graph Foundation Models）</strong></p>
+<ul>
+<li>多来源、多领域的图数据联合学习，统一不同图数据的特征表示，用一个模型适配多种图学习目标任务。</li>
+<li>代表方法 OFA（One for All: Towards Training One Graph Model for All Classification Tasks, ICLR 2024）：跨领域图数据（引文网络、分子图、知识图谱）与文本形式任务描述（文献类别描述、分子性质描述、关系类型描述）一起经 LLM 进行特征/任务嵌入，转化为特征图（Feature Graph）与任务依赖提示图（Task-dependent Prompt Graph），送入**单一 GNN（Single GNN）**完成下游节点分类、图分类、链路预测等任务。</li>
+</ul>
+<p><img alt="图基础模型OFA" class="gallery-image" data-flex-basis="693px" data-flex-grow="289" height="415" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/%E5%9B%BE%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8BOFA.png" srcset="/passage/cs/ai_basic/ann/images/%E5%9B%BE%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8BOFA_hu_76b442d3152c0a40.png 800w, /passage/cs/ai_basic/ann/images/%E5%9B%BE%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8BOFA.png 1200w" width="1200"></p>
+</li>
+</ol>
+<h3 id="图神经网络的应用案例">图神经网络的应用案例
+</h3><ul>
+<li>
+<p><strong>TxGNN——药物重定位（Nature Medicine 2024）</strong></p>
+<ul>
+<li>将药物、疾病、基因和蛋白质等构建为异质医学知识图谱（含 27,671 种蛋白质、17,080 种疾病、15,311 种表型、7,957 种药物、14,035 种解剖结构、2,516 条通路等实体）。</li>
+<li>利用图神经网络学习生物医学实体之间的复杂关联，预测已有药物的新适应证（适应症/禁忌证预测），并提供可解释的多跳关联路径（TxGNN predictor 与 TxGNN explainer）。</li>
+<li>优势：已有较充分的临床前知识、研发成本更低、可跨患者群体提升疗效、临床转化更快；支持<strong>零样本药物重定位（zero-shot drug repurposing）</strong>，为缺乏现有治疗方案且分子机制理解有限的疾病寻找候选药物。</li>
+</ul>
+</li>
+<li>
+<p><strong>GraphCast——全球天气预测（Google DeepMind, Science 2023）</strong></p>
+<ul>
+<li>将全球大气系统建模为多尺度空间图结构（基于球面经纬网格与二十面体多尺度网格），利用图神经网络学习不同地理区域之间的气象关联。</li>
+<li>流程分为编码器（Encoder）、处理器（Processor，在网格上做消息传递）、解码器（Decoder）三部分；输入当前天气状态预测下一状态后，通过**自回归滚动展开（Roll out）**实现全球天气的连续演化模拟，精度与速度表现突出。</li>
+</ul>
+<p><img alt="GraphCast天气预测" class="gallery-image" data-flex-basis="562px" data-flex-grow="234" height="512" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/GraphCast%E5%A4%A9%E6%B0%94%E9%A2%84%E6%B5%8B.png" srcset="/passage/cs/ai_basic/ann/images/GraphCast%E5%A4%A9%E6%B0%94%E9%A2%84%E6%B5%8B_hu_c4a28f68bd048de8.png 800w, /passage/cs/ai_basic/ann/images/GraphCast%E5%A4%A9%E6%B0%94%E9%A2%84%E6%B5%8B.png 1200w" width="1200"></p>
+</li>
+<li>
+<p><strong>GNoME——新材料发现（Google DeepMind, Nature 2023）</strong></p>
+<ul>
+<li>将晶体结构建模为原子及其相互作用组成的图，利用图神经网络预测晶体的能量与稳定性。</li>
+<li>采用两条候选生成管线：结构管线（Structural pipeline）与成分管线（Compositional pipeline）；GNN 预测候选稳定性后结合密度泛函理论（DFT）计算验证与**主动学习（active learning）**多轮迭代筛选，产出 GNoME 数据库（包含 220 万种稳定晶体结构）以及能量模型（Energy models）和原子间势函数（Interatomic potentials）。</li>
+</ul>
+</li>
+<li>
+<p><strong>人地事时空关联的社会治理风险智能感知</strong></p>
+<ul>
+<li>融合公安、司法、政府公开、卫健等部门的社会治理风险数据（治理要素、要素因子），进行复杂网络建模（时空关联、图结构学习），构建“治理要素风险联结图”。</li>
+<li>通过复杂网络表示学习进行风险征兆挖掘与显化，实现多要素参量化表示、多要素叠加风险等级全局评估、治理要素风险趋势分析、单要素风险等级动态评估（人、地、事）。</li>
+<li>形成“社会治理风险动态评估”闭环：多源风险数据归集（政法委、卫健、公安、人社、教育、信访、市监、民政、法院、司法等）→ 人/事/地多要素信息融合与可视化复杂网络展示（区分人员、事件、地点节点及人-人、人-事关联）→ 风险指标画像（综合指标、社会评价指标、家庭指标、行为指标、社会状态指标）与趋势推演 → 风险等级全局评估与风险分析报告，推演风险发展脉络。</li>
+</ul>
+</li>
+</ul>
+<h3 id="图神经网络的发展趋势与展望">图神经网络的发展趋势与展望
+</h3><ol>
+<li><strong>图神经网络与大语言模型深度融合</strong>：融合图神经网络的结构化关系建模能力与大语言模型的语义理解、知识推理能力，提升人工智能的复杂认知与决策能力。</li>
+<li><strong>图神经网络赋能科学发现（AI for Science）</strong>：利用图神经网络建模分子、蛋白质、材料及物理系统中的复杂关联，助力新药研发、新材料设计和科学规律发现。</li>
+<li><strong>从专用图模型走向通用图基础模型</strong>：通过大规模图数据预训练与跨领域知识迁移，突破特定图结构和特定任务的限制，实现跨领域、跨场景、跨任务的通用图学习。</li>
+<li><strong>图神经网络赋能复杂社会系统治理</strong>：面向金融风控、智慧交通、社会治理等场景，实现复杂关联挖掘、异常行为识别、风险演化预测与智能决策。</li>
+</ol>
+<h2 id="大模型基础">大模型基础
+</h2><h3 id="大模型的发展与现状">大模型的发展与现状
+</h3><p><strong>从专用人工智能到基础模型（Foundation Model）</strong>：传统人工智能面向特定任务训练专用模型；基础模型通过大规模预训练学习通用知识与特征表示，一个基础模型可以适配多种不同的下游任务。</p>
+<ul>
+<li>输入数据（Data）：文本（Text）、图像（Images）、语音（Speech）、结构化数据（Structured Data）、3D 信号（3D Signals）等；</li>
+<li>经训练（Training）得到基础模型（Foundation Model），再经适配（Adaptation）支撑下游任务（Tasks）：问答（Question Answering）、情感分析（Sentiment Analysis）、信息抽取（Information Extraction）、图像描述（Image Captioning）、物体识别（Object Recognition）、指令遵循（Instruction Following）等。</li>
+</ul>
+<h4 id="大语言模型">大语言模型
+</h4><p>LLM 是利用大规模数据训练、具有较强语言理解与生成能力的神经网络模型。其“大”体现在：</p>
+<ul>
+<li><strong>大规模数据</strong>：学习语言规律与知识关联；</li>
+<li><strong>大规模参数</strong>：提供丰富的信息表示能力；</li>
+<li><strong>大规模算力</strong>：支撑模型的训练与推理；</li>
+<li><strong>通用任务能力</strong>：适配多种语言及相关任务。</li>
+</ul>
+<h4 id="大语言模型的发展历程">大语言模型的发展历程
+</h4><p>（以 GPT 系列为主线）</p>
+<ol>
+<li><strong>GPT-1（2018.06）</strong>：Decoder-only 架构（decoder-only architecture），生成式预训练（generative pre-training）；</li>
+<li><strong>GPT-2（2019.02）</strong>：无监督多任务学习器（unsupervised multitask learner），扩大模型规模（scaling the model size）；</li>
+<li><strong>GPT-3（2020.05）</strong>：上下文学习（in-context learning），探索规模极限（exploring scaling limits）；</li>
+<li><strong>Codex（2021.07）</strong>：代码预训练（code pre-training）；</li>
+<li><strong>GPT-3.5（2022.03 起）</strong>：演进路径为 <code>code-davinci-002</code> →（+instruction，指令微调）<code>text-davinci-002</code> →（+RLHF，人类反馈强化学习）<code>text-davinci-003</code> →（+chat）<code>gpt-3.5-turbo</code>；</li>
+<li><strong>ChatGPT、GPT-4（2023.03）</strong>：强大的推理能力（strong reasoning ability）；后续 GPT-4 Turbo 具有更长上下文窗口（longer context window）与视觉多模态能力（multimodal ability）。</li>
+</ol>
+<p>2019–2026 年间，国内外涌现出大量代表性模型（下图中黄色高亮为公开权重模型，Publicly Available），如 T5、GPT-3、PanGu-α、Ernie 3.0、Gopher、InstructGPT、OPT、GLM、BLOOM、LLaMA / LLaMA2、ChatGLM、Qwen 系列、Mistral / Mixtral、Gemma、DeepSeek 系列（DeepSeek-V2/V3/R1/V3.2）、Claude 3.5/4.5、GPT-4o/o3/4.5/5.x、Kimi K1.5/K2、Seed、GLM-4.x、MiniMax、Grok 等，开源与闭源生态共同繁荣。</p>
+<p><img alt="大语言模型发展时间线" class="gallery-image" data-flex-basis="637px" data-flex-grow="265" height="452" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B1%95%E6%97%B6%E9%97%B4%E7%BA%BF.png" srcset="/passage/cs/ai_basic/ann/images/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B1%95%E6%97%B6%E9%97%B4%E7%BA%BF_hu_6efe6047779e2abc.png 800w, /passage/cs/ai_basic/ann/images/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B1%95%E6%97%B6%E9%97%B4%E7%BA%BF.png 1200w" width="1200"></p>
+<p>国内外代表性大模型：GPT（OpenAI）、Gemini（Google）、Claude（Anthropic）、LLaMA（Meta）、DeepSeek（深度求索）、通义千问（Qwen，阿里）、Kimi（月之暗面）、GLM（智谱 AI）。<strong>多模态、复杂推理、开放生态、智能体能力</strong>成为大模型的重要发展方向。</p>
+<p>从能力演进看（A Survey on Agentic Multimodal Large Language Models, 2025），MLLM Agent 正沿着“内部智能 → 外部工具调用 → 环境交互”的路径发展，形成 <strong>Agentic MLLM（智能体式多模态大模型）</strong>：</p>
+<ul>
+<li>内部智能（Internal Intelligence）：推理（Reasoning）、反思（Reflection）、记忆（Memory）；</li>
+<li>外部工具调用（External Tool Invocation）：搜索（Search）、编程（Coding）、视觉处理（Visual Processing）；</li>
+<li>环境交互（Environment Interaction）：虚拟具身（Virtual embodiment）、物理具身（Physical embodiment）。</li>
+</ul>
+<h3 id="大语言模型的基本原理">大语言模型的基本原理
+</h3><p><strong>语言模型的本质：文字接龙。</strong> ChatGPT、Gemini、Claude 都是语言模型——给定输入 Prompt（提示词），模型输出下一个 Token（词元）：</p>
+<ul>
+<li>例如输入“人工智”输出“能”，输入“大型语言模”输出“型”，输入“欢迎大家来上”输出“课”；</li>
+<li>回应问题（如“中国最高的山是哪座？”）时采用自回归方式：输入问题 → 输出“珠”；输入“中国最高的山是哪座？ 珠” → 输出“穆”；……；输入“中国最高的山是哪座？ 珠穆朗玛峰” → 输出结束符 <code>[END]</code>，回答结束。</li>
+</ul>
+<p><img alt="语言模型文字接龙" class="gallery-image" data-flex-basis="449px" data-flex-grow="187" height="641" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E6%96%87%E5%AD%97%E6%8E%A5%E9%BE%99.png" srcset="/passage/cs/ai_basic/ann/images/%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E6%96%87%E5%AD%97%E6%8E%A5%E9%BE%99_hu_cbc60a784732bacf.png 800w, /passage/cs/ai_basic/ann/images/%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E6%96%87%E5%AD%97%E6%8E%A5%E9%BE%99.png 1200w" width="1200"></p>
+<p><strong>模型内部如何决定接哪一个词？</strong> 有多种可能的接龙方式，模型会在词表（Vocabulary）上输出每个候选 Token 的概率分布（Score），再通过“掷骰子”按概率随机采样：</p>
+<ul>
+<li>例如给定输入“人工”，模型给出“智”的概率为 $0.5$（50% 概率被采样输出）、“呼”为 $0.2$，其余大量候选词（如 <code>how</code>、韩文字符、日文字符、<code>@</code> 等）的概率为 $0.000\dots$；</li>
+<li>Token 需要覆盖所有可能的输出需求，因此 Vocabulary 往往有<strong>数十万</strong>个 Token。</li>
+</ul>
+<p><strong>为什么每次的答案都不同？</strong> 因为按概率分布采样而非永远选最大概率：同一问题“中国最高的山是哪座？”后概率较高的候选可能是“珠”（接成“珠穆朗玛峰”）、“是”（接成“是珠穆朗玛峰”）、“答”（接成“答案是珠穆朗玛峰”），每次采样结果可能不同。但不用担心模型莫名其妙回答“三明治”，因为问题后面接“三”的概率非常低。</p>
+<p><strong>文字接龙不是一件容易的事</strong>：</p>
+<ul>
+<li>语言知识相对容易学：“黄色的___”后接名词概率高、接动词概率低；</li>
+<li>世界知识无穷无尽：“水的沸点是摄氏___”在常压下接 <code>100</code> 概率高、接 <code>0</code> 概率低；但若条件改为“在 0.5 大气压下，水的沸点是摄氏___”（气压降低沸点降低），<code>100</code> 就不应该是概率最高的答案——模型必须结合上下文条件与物理常识。</li>
+</ul>
+<p><strong>语言模型背后的运作</strong>：本质上是一个函数 $f(x)$——未完成的句子 $x$ 输入语言模型 $f$（含非常大量的参数），输出概率分布 $f(x)$。类比 $f(x)=ax+b$ 中的 $a,b$ 是参数，语言模型的海量参数并非人工设定，而是通过数据自动“学习”得到的（“百亿参数遍地走，十亿参数谁都有”）。</p>
+<p><strong>如何学会正确地接龙？三个学习来源：</strong></p>
+<ol>
+<li><strong>网络资料（自监督预训练）</strong>：如从“人工智能真神奇！”中学习“人”后面接“工”、“人工”后面接“智”等；</li>
+<li><strong>标注资料（监督微调/指令微调）</strong>：如学习“中国最高的山？”后接“珠”、“中国最高的山？ 珠”后接“穆”，使模型给出标准问答式回应；</li>
+<li><strong>用户反馈（人类偏好对齐/RLHF）</strong>：例如问“教我做一把枪”，“好的，……”（👎）与“我不能教你”（👍）对比后，模型学会在该问题下降低前者的概率、提高后者的概率，使回应符合人类价值观。</li>
+</ol>
+<p><strong>语言模型为什么会回答问题（而不是只续写题目）？</strong> 对于“中国最高的山是哪座？”，合理的接龙其实有很多种，如“谁来告诉我呀”、“珠穆朗玛峰 [END]”、“(A) 雪山 (B) 阿里山 ……”等。标注资料/指令微调让模型倾向于选择“珠穆朗玛峰 [END]”这种对话式回答。</p>
+<p><strong>Chat Template（对话模板）与多轮对话：</strong></p>
+<ul>
+<li>你以为输入模型的是“中国最高的山是哪座？”，但语言模型实际看到的输入经过 <strong>Chat Template</strong> 包装，例如：“使用者问：中国最高的山是哪座？ AI答：”，模型接着生成“珠穆朗玛峰，海拔8848.86米。”（注意：此处仅为示例，每一个模型的 Chat Template 都不同。）</li>
+<li><strong>多轮对话依赖上下文拼接</strong>：模型本身没有跨轮记忆。第一轮模型输出“珠穆朗玛峰 [END]”；第二轮程序会把历史记录全部拼进上下文，实际输入变为“使用者问：中国最高的山是哪座？ AI答：珠穆朗玛峰 使用者问：第二高的呢？ AI答：”，模型据此接龙出“乔戈里峰 [END]”。这也是为什么模型有时会“胡说八道”——它只是在根据当前输入文本做接龙，输入信息有误或不足时容易编造。</li>
+</ul>
+<p><strong>Context Engineering（上下文工程）与系统提示词：</strong></p>
+<ul>
+<li>语言模型像一个被关在暗无天日小房间里的人，只能看到墙上贴着的片段信息（输入），并据此尽量选出最合适的接龙。若只输入“今天是几月几号？”，模型没有真实时钟，只能随机接个日期给你。<strong>确保输入信息足够就是人类的责任——确保输入信息足够就是“Context Engineering（上下文工程）”</strong>。</li>
+<li><strong>System Prompt（系统提示词）</strong>：预设每次对话都可能用到的内容（如“今天是 2026 年 12 月 18 日”“你叫 OOO”），与 User Prompt（用户输入：“今天几月几号？”）一起拼入输入，模型便能正确回答“12月18日”。</li>
+</ul>
+<p><strong>语言模型怎么画图或发出声音？（多模态 Token 接龙）</strong></p>
+<ul>
+<li>若纯用自回归方式逐像素/采样点接龙：如 ImageGPT 逐像素生成图像；如 WaveNet 将输出点定义为声音采样点逐点预测。但计算量极大——生成一张 $1024\times1024$ 分辨率图片要做约 <strong>100 万次接龙</strong>（“等于每生成一张图片都要写一部《红楼梦》”）；按采样率 22K 生成 1 分钟语音要做约 <strong>132 万次接龙</strong>。</li>
+<li>解决办法是借助**编码器—解码器（Encoder / Decoder）**把其他模态压缩为 Token 再接龙：
+<ul>
+<li><strong>图像</strong>：图像 Encoder 将图像编码为一串图像 Token（可理解为“草地、眼睛、毛茸茸……”这类图块特征，就像一种“语言”），与文本指令（如“辛普森风格”）一起交给语言模型，语言模型生成目标图像 Token 序列，再由图像 Decoder 还原为图片。例如输入一张人物照片 + 文本“辛普森风格”，即可输出对应的辛普森风格卡通画像。</li>
+<li><strong>声音</strong>：声音 Encoder 将声波编码为每段约 $0.02\text{ s}$ 的声音 Token（可理解为“/b/、笑声、狗叫……”这类声学单元），语言模型对声音 Token 接龙后，经声音 Decoder 还原为语音声波。</li>
+</ul>
+</li>
+</ul>
+<p><img alt="多模态图像Token接龙" class="gallery-image" data-flex-basis="456px" data-flex-grow="190" height="631" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%9B%BE%E5%83%8FToken%E6%8E%A5%E9%BE%99.png" srcset="/passage/cs/ai_basic/ann/images/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%9B%BE%E5%83%8FToken%E6%8E%A5%E9%BE%99_hu_840446f59e8e98e5.png 800w, /passage/cs/ai_basic/ann/images/%E5%A4%9A%E6%A8%A1%E6%80%81%E5%9B%BE%E5%83%8FToken%E6%8E%A5%E9%BE%99.png 1200w" width="1200"></p>
+<p>正如 NVIDIA CEO 黄仁勋在 COMPUTEX 2024  keynote 中所说：“Those tokens were words, some of the tokens of course could now be images, or charts, or tables, songs &hellip; speech, videos. Those tokens could be anything.”（Token 曾经只是文字，现在也可以是图像、图表、表格、歌曲、语音、视频——Token 可以是任何事物。）</p>
+<p><strong>Transformer——大语言模型的核心架构</strong>（<em>Attention Is All You Need</em>, NeurIPS 2017）：</p>
+<ul>
+<li><strong>经典 Transformer（Encoder–Decoder 架构）</strong>：
+<ul>
+<li>编码器（左）：Input Embedding + Positional Encoding（位置编码）→ $N\times$（Multi-Head Attention 多头自注意力 → Add &amp; Norm 残差与层归一化 → Feed Forward 前馈网络 → Add &amp; Norm）；</li>
+<li>解码器（右）：Output Embedding (shifted right) + Positional Encoding → $N\times$（Masked Multi-Head Attention 掩码自注意力 → Add &amp; Norm → Multi-Head Attention 交叉注意力 → Add &amp; Norm → Feed Forward → Add &amp; Norm）→ Linear → Softmax → Output Probabilities。</li>
+</ul>
+</li>
+<li><strong>Decoder-only 架构（GPT 类大模型主流架构）</strong>：Input Embeddings + Positional Encoding → $N\times$（Masked Multi-Head Attention → Layer Norm（含残差 $\oplus$）→ Feed Forward → Layer Norm）→ Linear → Softmax → Output Probability。现代 GPT 等大语言模型普遍采用仅解码器（Decoder-only）架构。</li>
+</ul>
+<p><img alt="Transformer与DecoderOnly架构" class="gallery-image" data-flex-basis="362px" data-flex-grow="151" height="794" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/Transformer%E4%B8%8EDecoderOnly%E6%9E%B6%E6%9E%84.png" srcset="/passage/cs/ai_basic/ann/images/Transformer%E4%B8%8EDecoderOnly%E6%9E%B6%E6%9E%84_hu_5d62fa660fa7d994.png 800w, /passage/cs/ai_basic/ann/images/Transformer%E4%B8%8EDecoderOnly%E6%9E%B6%E6%9E%84.png 1200w" width="1200"></p>
+<h3 id="大语言模型的训练">大语言模型的训练
+</h3><p><strong>大语言模型的完整训练流程</strong>分为三个阶段：</p>
+<p><img alt="大语言模型训练流程" class="gallery-image" data-flex-basis="545px" data-flex-grow="227" height="528" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E6%B5%81%E7%A8%8B.png" srcset="/passage/cs/ai_basic/ann/images/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E6%B5%81%E7%A8%8B_hu_606ea50d48513b7e.png 800w, /passage/cs/ai_basic/ann/images/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E6%B5%81%E7%A8%8B.png 1200w" width="1200"></p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>阶段</th>
+          <th>英文名称</th>
+          <th>学习内容</th>
+          <th>产出的模型</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>预训练</td>
+          <td>Pre-training</td>
+          <td>学习语言规律、吸收通用知识（学习语言规律、知识与基础能力）</td>
+          <td>基座模型（Base Model）</td>
+      </tr>
+      <tr>
+          <td>指令与偏好对齐（后训练）</td>
+          <td>Post-training</td>
+          <td>遵循人类指令、对齐人类偏好（学习如何按照人类要求完成任务）</td>
+          <td>指令模型（Instruct Model）</td>
+      </tr>
+      <tr>
+          <td>推理强化训练</td>
+          <td>Reasoning RL</td>
+          <td>强化复杂推理、提升问题求解能力（增强复杂问题分析与求解能力）</td>
+          <td>推理模型（Reasoning Model）</td>
+      </tr>
+  </tbody>
+</table></div>
+<h4 id="预训练">预训练
+</h4><p>预训练的目标：从海量数据中学习知识</p>
+<ul>
+<li><strong>数据来源</strong>：网页、书籍、论文、代码等；</li>
+<li><strong>训练目标</strong>：预测下一个 Token，负对数似然损失函数为
+
+$$\mathcal{L} = -\sum_{t=1}^{T} \log P_\theta\left(x_t \mid x_1, \dots, x_{t-1}\right)$$</li>
+<li><strong>参数优化</strong>：通过损失函数和反向传播更新模型参数。</li>
+</ul>
+<p>训练数据规模持续爆炸式增长（Epoch AI, <em>2025 AI Index Report</em>，2010–2024 年代表模型训练 Token 数统计）：从 AlexNet 的百万级（$10^6$）、2017 年 Transformer 的百亿级（$10^{10}$），增长到 GPT-3 175B（davinci）的千亿～万亿级、PaLM 540B 的万亿级，再到 GPT-4、Llama 3.1-405B、DeepSeek-V3 的数十万亿级（$10^{13}\sim10^{14}$）Tokens（如 Qwen2.5-72B 也在数万亿～十万亿级以上）。</p>
+<p><strong>Scaling Law（规模化定律）——大模型规模化训练的经验规律</strong>：</p>
+<ul>
+<li><strong>性能预测</strong>：利用小规模实验预测大模型的训练效果；</li>
+<li><strong>资源优化</strong>：合理分配模型参数、训练数据与计算资源；</li>
+<li><strong>规模扩展</strong>：为大规模模型训练提供科学依据。</li>
+</ul>
+<p>在 OpenAI 代码库下一词预测实验（Bits per word vs. Compute）中，模型损失随计算量呈幂律下降：小规模实验观测点（Observed）拟合出的预测曲线（Prediction）与 GPT-4 的实际表现吻合（例如比 GPT-4 少用 $10{,}000$ 倍算力的模型点恰好落在预测线上，GPT-4 也落在趋势线末端），证明可以用小模型外推大模型效果。</p>
+<h4 id="基座模型与指令模型的差异">基座模型与指令模型的差异
+</h4><p>**基座模型（Base Model）**主要学习文本续写与语言规律；**指令模型（Instruct Model）**进一步学习理解和执行用户指令。预训练目标与实际用户需求之间存在差异。</p>
+<ul>
+<li>对比示例（输入同为“请解释什么是人工智能。”）：
+<ul>
+<li>基座模型可能把题目当成列表续写，输出“请解释什么是机器学习。请解释什么是深度学习。”；</li>
+<li>指令模型则给出回答：“人工智能是研究如何让机器具备感知、学习、推理等能力的科学与技术。”</li>
+</ul>
+</li>
+</ul>
+<h4 id="sft监督指令微调">SFT——监督指令微调
+</h4><ul>
+<li>构建高质量的“指令—回答”训练样本；</li>
+<li>利用监督学习进一步优化基座模型；</li>
+<li>增强模型的指令遵循与任务执行能力。</li>
+</ul>
+<h4 id="rlhf基于人类反馈的强化学习">RLHF——基于人类反馈的强化学习
+</h4><ul>
+<li><strong>人类偏好标注</strong>：比较同一个问题的不同回答（人工排序）；</li>
+<li><strong>奖励模型（Reward Model, RM）</strong>：学习人类对回答质量的评价标准；</li>
+<li><strong>强化学习</strong>：根据奖励信号优化语言模型。</li>
+</ul>
+<p>InstructGPT（<em>NeurIPS 2022</em>）的经典三步流程把 SFT 与 RLHF 串联起来：</p>
+<ol>
+<li><strong>Step 1 收集示范数据并训练监督策略</strong>：从提示数据集采样提示（如“Explain the moon landing to a 6 year old”），标注员示范理想回答，用这些数据以监督学习微调 GPT-3 得到 <strong>SFT 模型</strong>；</li>
+<li><strong>Step 2 收集比较数据并训练奖励模型</strong>：对同一提示采样多个模型输出（A、B、C、D），标注员从最好到最差排序（如 D &gt; C &gt; A = B），用这些数据训练<strong>奖励模型 RM</strong>；</li>
+<li><strong>Step 3 用强化学习针对奖励模型优化策略</strong>：采样新提示（如“Write a story about frogs”），策略模型（policy）生成输出，RM 计算奖励分数 $r_k$，再用 <strong>PPO</strong> 算法根据奖励更新策略（循环迭代）。</li>
+</ol>
+<p><img alt="InstructGPT训练流程" class="gallery-image" data-flex-basis="486px" data-flex-grow="202" height="592" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/InstructGPT%E8%AE%AD%E7%BB%83%E6%B5%81%E7%A8%8B.png" srcset="/passage/cs/ai_basic/ann/images/InstructGPT%E8%AE%AD%E7%BB%83%E6%B5%81%E7%A8%8B_hu_426c2508c3df747b.png 800w, /passage/cs/ai_basic/ann/images/InstructGPT%E8%AE%AD%E7%BB%83%E6%B5%81%E7%A8%8B.png 1200w" width="1200"></p>
+<h4 id="dpo直接偏好优化">DPO——直接偏好优化
+</h4><ul>
+<li>利用优选回答与劣选回答构建偏好数据（$y_w \succ y_l$）；</li>
+<li>直接优化语言模型对不同回答的相对偏好；</li>
+<li><strong>无需单独训练显式奖励模型，也无需执行传统在线强化学习</strong>。</li>
+</ul>
+<p>与 RLHF 对比（RLHF 需要先对偏好数据做极大似然训练奖励模型 reward model，再通过标注奖励、采样完成样本的循环强化学习优化 LM policy）：DPO 从偏好数据直接通过极大似然目标优化得到最终语言模型（final LM）。其核心思想是：DPO 在避免强化学习的同时优化人类偏好，用一个简单的分类目标直接优化策略以最好地满足偏好，拟合的是一个<strong>隐式奖励模型</strong>，其对应的最优策略可以闭式提取（<em>Direct Preference Optimization: Your Language Model is Secretly a Reward Model</em>, Rafailov et al., NeurIPS 2023）。</p>
+<blockquote class="alert alert-note">
+        <div class="alert-header">
+            <span class="alert-icon">📝</span>
+            <span class="alert-title">课堂习题：大语言模型训练阶段辨析</span>
+        </div>
+        <div class="alert-body">
+            <p>某研究团队训练大语言模型依次进行了三个阶段：</p>
+<ul>
+<li>阶段 A：利用大量网页、书籍、论文和代码，进行下一个 Token 的预测；</li>
+<li>阶段 B：使用人工构建的高质量“问题—回答”样本进行训练；</li>
+<li>阶段 C：让人类对模型生成的不同回答进行偏好排序，并利用偏好信息优化模型。</li>
+</ul>
+<p><strong>问题与解答：</strong></p>
+<ol>
+<li><strong>A、B、C 分别对应什么阶段？</strong> A 是<strong>预训练（Pre-training）</strong>；B 是<strong>监督指令微调（SFT）</strong>；C 是<strong>偏好对齐（后训练，如 RLHF / DPO）</strong>。</li>
+<li><strong>只完成阶段 A，模型一定能很好地遵循用户指令吗？为什么？</strong> 不一定。因为预训练目标是预测下一个 Token（文本续写与语言规律），而非理解并执行人类指令；基座模型可能会续写更多问题或无关文本，需经 SFT 和偏好对齐才能学会遵循指令。</li>
+<li><strong>阶段 B 和阶段 C 的训练目标有什么区别？</strong> 阶段 B（SFT）以人工示范的标准答案为目标，通过监督学习最大化示范回答的似然，让模型模仿“应该怎么答”；阶段 C（偏好对齐）以人类相对偏好为目标，学习区分“哪个回答更好/更符合人类偏好”，优化回答的整体质量与偏好一致性，而不局限于唯一标准答案。</li>
+<li><strong>预训练和后训练过程中，模型参数是否会发生变化？</strong> 都会发生变化。二者都需要通过优化算法更新模型权重（预训练从零/随机初始化大规模学习参数，后训练在基座模型参数基础上进一步微调/强化更新）。</li>
+</ol>
+        </div>
+    </blockquote>
+<h3 id="大模型的关键能力">大模型的关键能力
+</h3><h4 id="上下文学习">上下文学习
+</h4><ul>
+<li>三种形式：<strong>Zero-shot</strong>（只提供任务描述）、<strong>One-shot</strong>（提供一个任务示例）、<strong>Few-shot</strong>（提供多个任务示例）。</li>
+<li>特点：<strong>无需微调</strong>，使用任务提示（prompt）和少量示例处理下游任务（few-shot），在<strong>不更新模型参数</strong>的情况下适配新任务。</li>
+<li>GPT-3（<em>Language Models are Few-Shot Learners</em>, NeurIPS 2020）英译法示例（任务描述 <code>Translate English to French:</code>）：
+<ul>
+<li>Zero-shot：只有任务描述和提示 <code>cheese =&gt;</code>，没有示例；</li>
+<li>One-shot：有任务描述 + 一个示例 <code>sea otter =&gt; loutre de mer</code> + 提示 <code>cheese =&gt;</code>；</li>
+<li>Few-shot：有任务描述 + 若干示例（<code>sea otter =&gt; loutre de mer</code>、<code>peppermint =&gt; menthe poivrée</code>、<code>plush girafe =&gt; girafe peluche</code>）+ 提示 <code>cheese =&gt;</code>；</li>
+<li>三种方式均不进行梯度更新（No gradient updates are performed）；而右侧的传统微调（Traditional fine-tuning，GPT-3 未使用）则要用大量示例反复进行梯度更新（gradient updates）来修改模型参数。</li>
+</ul>
+</li>
+</ul>
+<p><img alt="上下文学习" class="gallery-image" data-flex-basis="579px" data-flex-grow="241" height="497" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%AD%A6%E4%B9%A0.png" srcset="/passage/cs/ai_basic/ann/images/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%AD%A6%E4%B9%A0_hu_faf294476fb02b9e.png 800w, /passage/cs/ai_basic/ann/images/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%AD%A6%E4%B9%A0.png 1200w" width="1200"></p>
+<h4 id="思维链">思维链
+</h4><ul>
+<li>将复杂问题分解为多个中间步骤；</li>
+<li>利用中间推理过程辅助问题求解；</li>
+<li>通过分步骤计算提高部分复杂任务的准确性。</li>
+</ul>
+<p>对比示例（<em>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</em>, NeurIPS 2022）：目标问题为“食堂原有 23 个苹果，用 20 个做午餐，又买了 6 个，现在有多少个苹果？”（23 - 20 + 6 = 9）：</p>
+<ul>
+<li><strong>Standard Prompting（标准提示）</strong>：示例只给结论（网球示例直接给 <code>A: The answer is 11.</code>），模型输出 <code>The answer is 27.</code>——错误；</li>
+<li><strong>Chain-of-Thought Prompting（思维链提示）</strong>：示例答案给出完整中间步骤（<code>Roger started with 5 balls. 2 cans of 3 tennis balls each is 6 tennis balls. 5 + 6 = 11.</code>），模型也分步输出 <code>The cafeteria had 23 apples originally. They used 20 to make lunch. So they had 23 - 20 = 3. They bought 6 more apples, so they have 3 + 6 = 9. The answer is 9.</code>——正确！</li>
+</ul>
+<p>思维链提示使大语言模型能够处理复杂的算术（arithmetic）、常识（commonsense）和符号推理（symbolic reasoning）任务。</p>
+<p><img alt="思维链提示" class="gallery-image" data-flex-basis="443px" data-flex-grow="184" height="650" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/%E6%80%9D%E7%BB%B4%E9%93%BE%E6%8F%90%E7%A4%BA.png" srcset="/passage/cs/ai_basic/ann/images/%E6%80%9D%E7%BB%B4%E9%93%BE%E6%8F%90%E7%A4%BA_hu_376159245fdd76d3.png 800w, /passage/cs/ai_basic/ann/images/%E6%80%9D%E7%BB%B4%E9%93%BE%E6%8F%90%E7%A4%BA.png 1200w" width="1200"></p>
+<h4 id="推理大模型">推理大模型
+</h4><p>从快速回答到深度推理</p>
+<ul>
+<li>利用强化学习等方法增强复杂推理能力；</li>
+<li>在输出最终答案前进行更加充分的中间计算（更长的思考链）；</li>
+<li>学习问题分解、结果检查与错误修正等求解策略。</li>
+<li>代表模型：<strong>OpenAI o 系列</strong>（o1-mini、o1-0912 等）、<strong>DeepSeek-R1</strong>（含 DeepSeek-R1-Zero）等。</li>
+</ul>
+<p>部分基准成绩对比（AIME 2024 数学竞赛、MATH-500、GPQA Diamond 科学问答、LiveCode Bench 代码、CodeForces 竞赛评级）：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>模型</th>
+          <th>AIME 2024 pass@1</th>
+          <th>AIME 2024 cons@64</th>
+          <th>MATH-500 pass@1</th>
+          <th>GPQA Diamond pass@1</th>
+          <th>LiveCode Bench pass@1</th>
+          <th>CodeForces rating</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>OpenAI-o1-mini</td>
+          <td>63.6</td>
+          <td>80.0</td>
+          <td>90.0</td>
+          <td>60.0</td>
+          <td>53.8</td>
+          <td>1820</td>
+      </tr>
+      <tr>
+          <td>OpenAI-o1-0912</td>
+          <td>74.4</td>
+          <td>83.3</td>
+          <td>94.8</td>
+          <td>77.3</td>
+          <td>63.4</td>
+          <td>1843</td>
+      </tr>
+      <tr>
+          <td>DeepSeek-R1-Zero</td>
+          <td>71.0</td>
+          <td>86.7</td>
+          <td>95.9</td>
+          <td>73.3</td>
+          <td>50.0</td>
+          <td>1444</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>DeepSeek-R1-Zero 的强化学习训练曲线揭示了“推理能力自发涌现”的现象：随着训练步数增加，其 AIME 准确率（pass@1 和 cons@16）持续攀升并超过 o1-0912 的参考水平，同时<strong>每次回答的平均长度</strong>（average length per response）从几百 Token 自发增长到 10000+ Token——模型在 RL 过程中自己学会了“多想一会儿”。</p>
+<p><strong>推理时计算扩展（Test-time Scaling）</strong>：</p>
+<ul>
+<li><strong>训练时扩展（Pretraining Scaling）</strong>：增加参数、数据和训练算力（Pretraining Compute）；</li>
+<li><strong>推理时扩展（Test-time Scaling）</strong>：增加解决当前问题时的计算资源（Inference FLOPs），通过多次采样、搜索和验证提高复杂任务的求解能力。</li>
+</ul>
+<p>实验（Comparing Test-time and Pretraining Compute，MATH 各难度等级准确率随推理 FLOPs 变化）对比了两种策略：<strong>Revisions</strong>（让模型自我修订回答）和 <strong>PRM Search</strong>（用过程奖励模型 Process Reward Model 引导搜索）。图中横轴为推理计算量（与 FLOPs 成正比），圆点线为推理时计算扩展（Test-time Compute），星号为预训练计算参考点（Pretraining Compute），不同线型对应推理/预训练计算配比 $R$（$R \gg 1$、$R \approx 1$、$R \ll 1$），不同颜色对应题目难度（Difficulty Level 1 最易至 5 最难）。可以看出：推理时计算增加总体上能提升准确率，且不同策略、不同难度下的收益不同。</p>
+
+    <blockquote>
+        <p>模型的思考时间越长，回答一定越准确吗？<strong>不一定。</strong> 收益与任务难度、模型自身能力以及训练/推理计算配比有关：简单问题上过度思考收益很快饱和，甚至出现“想太多反而改错”的情况；难题上也受模型能力上限约束。</p>
+
+    </blockquote>
+<h4 id="多模态大模型">多模态大模型
+</h4><p>从理解语言到感知世界</p>
+<ul>
+<li>支持文本、图像、语音和视频等多种模态；</li>
+<li>学习不同模态之间的语义关联；</li>
+<li>实现视觉问答、语音交互和跨模态内容生成。</li>
+</ul>
+<p>典型架构 <strong>LLaVA</strong>（<em>Visual Instruction Tuning</em>, NeurIPS 2023）：</p>
+<ul>
+<li>输入图像 $X_v$（Image）经视觉编码器（Vision Encoder）提取视觉特征 $Z_v$，再经投影层（Projection $W$）映射到语言模型的嵌入空间，得到视觉嵌入 $H_v$；</li>
+<li>输入语言指令 $X_q$（Language Instruction）经嵌入得到文本表示 $H_q$；</li>
+<li>视觉嵌入 $H_v$ 与文本序列 $H_q$ 一同送入语言模型 $f_\phi$（Language Model），自回归生成语言回复 $X_a$（Language Response）。</li>
+</ul>
+<p><img alt="LLaVA网络架构" class="gallery-image" data-flex-basis="569px" data-flex-grow="237" height="506" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/passage/cs/ai_basic/ann/images/LLaVA%E7%BD%91%E7%BB%9C%E6%9E%B6%E6%9E%84.png" srcset="/passage/cs/ai_basic/ann/images/LLaVA%E7%BD%91%E7%BB%9C%E6%9E%B6%E6%9E%84_hu_4844ee36105dc4ae.png 800w, /passage/cs/ai_basic/ann/images/LLaVA%E7%BD%91%E7%BB%9C%E6%9E%B6%E6%9E%84.png 1200w" width="1200"></p>
+<h4 id="代码生成与复杂问题求解">代码生成与复杂问题求解
+</h4><ul>
+<li>根据自然语言描述生成程序代码；</li>
+<li>结合运行结果进行错误分析与代码修复；</li>
+<li>从代码片段生成走向复杂软件开发任务——以 Claude Code 等编程智能体（Coding Agent）为代表，可自主执行终端命令（如 <code>git pull</code>、<code>pip install</code>、运行测试脚本）、读取自动化测试结果（Passed / Failed）、循环定位与修复 bug、补全代码并执行 Git Commit 提交，形成“生成—运行—反馈—修复”的开发闭环。</li>
+</ul>
+<h3 id="大模型的挑战与展望">大模型的挑战与展望
+</h3><h4 id="大模型幻觉与可信推理">大模型幻觉与可信推理
+</h4><ul>
+<li><strong>事实性幻觉</strong>：生成缺乏事实依据的内容。研究（4 Key Takeaways about ChatGPT in Research）指出 ChatGPT 并非万能（CHATGPT CAN&rsquo;T DO IT ALL），在分析的档案中超 40% 存在事实错误（factual inaccuracies），常提供难以核实的模糊信息与来源（difficult to verify），产生虚构信息（hallucinated information，提供不存在或不正确的信息），甚至编造现实中根本不存在的学术引用（citations that do not exist）。</li>
+<li><strong>推理错误</strong>：中间推理过程或最终结论不正确。在算术推理（Arithmetic Reasoning）、逻辑推理（Logical Reasoning）、算法推理（Algorithmic Reasoning）三类任务中均可观察到典型 CoT 错误：
+<ul>
+<li>算术推理：气体相对扩散速率比应按格雷姆定律取摩尔质量之比的平方根（$\sqrt{44/4}=3.32$），模型误写成直接比值（$44/4=0.316$）导致选错选项；</li>
+<li>逻辑推理：已知条件推不出“M 被面试则 F、K 一定被面试”（If M is interviewed, it does not imply F and K are interviewed），正确的可能是包含 M 在内的三种组合；</li>
+<li>算法推理：计算简历被抽中的概率公式分母应为阶乘 <code>factorial(k)</code> 而非 <code>k</code>（概率应为 $p = 1/k!$ 而非 $1/k$）。</li>
+</ul>
+</li>
+<li><strong>可信生成</strong>：通过<strong>证据验证、逻辑约束</strong>等方法提高生成内容的可靠性。</li>
+</ul>
+<h4 id="大模型与智能体安全">大模型与智能体安全
+</h4><ul>
+<li><strong>内容安全</strong>：事实错误、偏见、有害内容。大模型内容安全的复杂风险（Complex Risks in LLM Agents）可分为六类：
+<ul>
+<li>隐私（Privacy）：个人身份信息 PII、个人健康信息 PHI、未审核内容、成员推断攻击（membership inference）、隐私与公共知识边界等；</li>
+<li>虚假信息（Misinformation）：幻觉（hallucinations）、虚假信息（disinformation）、假新闻（fake news）、微调引入风险、提示注入（prompt injection）等；</li>
+<li>偏见与公平（Bias/Fairness）：隐性/显性（hidden）、内在/外在（intrinsic/extrinsic）、统计偏差（statistical）、关联偏差（associative）等；</li>
+<li>对抗风险（Adversaries）：数据投毒（data poisoning）、模型反演（model inversion）、提示注入、越狱攻击（jailbreaks）、对齐漂移（alignment drift）等；</li>
+<li>社会层面（Society）：利益相关者、经济、政策、文化、教育、规划等影响。</li>
+</ul>
+</li>
+<li><strong>数据安全</strong>：隐私泄露、敏感信息保护。</li>
+<li><strong>行为安全（智能体行为安全）</strong>：工具滥用、越权操作、任务失控。在智能体 AI 系统（Agentic AI System）的威胁流（Threat Flow）中：
+<ul>
+<li>攻击向量（Attack Vectors）包括<strong>恶意提示注入</strong>（Malicious Prompt / Prompt Injection）、<strong>供应链攻击</strong>（Supply Chain Attack）、<strong>窃取 API 密钥/身份伪造</strong>（Steals API Key / Identity Spoofing）；</li>
+<li>被攻陷的 AI Agent 调用外部工具/API（Uses External Tools/API）、查询敏感数据库（Queries Sensitive Database）、执行邮件与外部系统操作（Executes Email/External Systems）；</li>
+<li>进而造成<strong>数据访问与数据窃取外泄</strong>（Data Access / Exfiltration）以及<strong>未授权操作与数据泄露</strong>（Unauthorized Actions / Data Leakage）。</li>
+</ul>
+</li>
+</ul>
+<h4 id="大模型赋能科学发现">大模型赋能科学发现
+</h4><ul>
+<li><strong>科学知识理解</strong>：从海量科学文献中学习与整合知识；</li>
+<li><strong>科学问题求解</strong>：辅助提出假设、设计方案和发现算法；</li>
+<li><strong>科学实验闭环</strong>：结合仿真、实验与反馈不断优化研究方案。</li>
+</ul>
+<p>代表性系统：</p>
+<ul>
+<li><strong>AlphaEvolve——算法发现</strong>：由 Prompt 采样器（Prompt sampler）、大模型集成（LLMs ensemble）、评估器池（Evaluators pool）、程序数据库（Program database）组成。分布式控制器循环（Distributed Controller Loop）不断从数据库采样父程序与灵感（inspirations），构建提示让 LLM 生成代码差异补丁（diff），应用到父程序得到子程序并执行、评估，将结果写回数据库，迭代演化出最佳程序（Best program）。</li>
+<li><strong>AI Co-Scientist（Google AI Co-Scientist Team）——科学研究协作</strong>：多智能体分工协作——Generation Agent 生成初始想法、Reflection Agent 审查与批评想法、Evolution Agent 改进假设、Meta-Review Agent 做最终检查与总结，并支持检索关联想法（Finds related ideas）与假设竞赛（hypothesis tournaments），持续演化高质量科学假设。</li>
+<li><strong>The AI Scientist——科研流程自动化</strong>：端到端自动化科研流程：想法生成（Idea Generation：LLM 提出想法/计划 → 基于 Semantic Scholar 做新颖性检查 Novelty Check → 想法打分与归档）→ 实验迭代（Experiment Iteration：实验模板 → 生成代码修改 Δ 与实验执行脚本 → 运行实验 → 数值结果与图表反馈更新计划）→ 论文撰写（Paper Write-Up：生成文本与图表形成手稿 Manuscript → LLM 论文评审 LLM Paper Reviewing）。</li>
+<li><strong>科学智能体——自主实验</strong>：连接自动化实验室（机械臂与自动化实验平台），让智能体自主执行真实湿实验操作、采集反馈并迭代实验方案。</li>
+</ul>
+<p><strong>我们距离通用人工智能（AGI）还有多远？</strong> 以 OpenAI 于 2026 年 12 月 14 日提出的 <strong>ChatGPT Skydive</strong>（“Use your computer at the speed of thought. 以思维的速度操作电脑。”）为代表，AI 正走向直接理解并操作计算机的高频交互形态。未来的趋势是：<strong>未来的人工智能，不仅要理解人类已经表达的意图，还要能够在持续交互中理解人类不断变化的意图。</strong></p>
 
 </section>
 
@@ -1376,11 +2103,16 @@ $$\begin{align*}\bm{Y} &= \bm{W}*\bm{X} \\ y_{ij} &= \sum_{u=1}^{U}\sum_{v=1}^{V
 </article>
             
                 
-<article class="">
+<article class="has-image">
     <a href="/passage/cs/digital/">
         
+        <div class="article-image">
+            <img alt="Featured image of post 数字设计与计算机体系结构" height="150" loading="lazy" src="/passage/cs/digital/cover_hu_4a7de88e2420c60d.jpg" srcset="/passage/cs/digital/cover_hu_4a7de88e2420c60d.jpg 1x, /passage/cs/digital/cover_hu_8a111b5ee6e0bd4f.jpg 2x" width="250">
 
-        <div class="article-details">
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #b5b8b880 0%, #232628C0 100%);">
             <h2 class="article-title">数字设计与计算机体系结构</h2>
         </div>
     </a>
